@@ -1,0 +1,119 @@
+---
+title: 'Will One Power BI Subscription Cover Every Client’s Monthly PDF?'
+description: 'Count monthly PDF deliveries by client and inbox, then test whether one Power BI dynamic subscription sends the right report to every intended address.'
+pubDate: 2026-12-02
+category: 'Product planning'
+heroImage: '../../assets/blog/power-bi-monthly-client-pdfs.svg'
+heroImageAlt: '540 clients need 1,020 PDF deliveries when 480 clients each use two inboxes and 60 each use one. That is 20 above the 1,000-row limit.'
+socialImage: '/images/blog/power-bi-monthly-client-pdfs.png'
+---
+
+A business with 540 clients can outgrow a Power BI subscription by adding backup contacts, without signing a single new client. Try one **Dynamic per recipient** subscription before paying for a custom reporting app if your workspace can send to your external clients and your monthly list fits within **1,000 recipient rows**. Keep the manual send until a scheduled test puts the right PDF in each intended inbox. Above 1,000 rows, one subscription cannot cover the batch. [Microsoft’s dynamic subscription limits](https://learn.microsoft.com/en-us/power-bi/collaborate-share/power-bi-dynamic-report-subscriptions#considerations-and-limitations)
+
+This is for businesses that already produce a monthly PDF from a standard Power BI report. In a dynamic subscription, Power BI reads which address to send to and which report filter to apply from a table in its data model. In this example the filter is a single client ID, and the email includes the report as a PDF attachment. Ask your Power BI admin to confirm that the report is in paid Power BI Premium or Microsoft Fabric capacity and that your tenant allows the subscription owner to send subscription email to external users. Trial and Premium Per User (PPU) workspaces cannot send Power BI subscriptions to external addresses. In the test subscription, check that **Attach full report** offers PDF and select it. [How Power BI maps recipients, filters and attachments](https://learn.microsoft.com/en-us/power-bi/collaborate-share/power-bi-dynamic-report-subscriptions), [Microsoft’s external recipient requirements](https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe#subscribe-external-users), [subscription tenant settings](https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe#fabric-previously-power-bi-administrators), [PDF attachment options](https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe#subscribe-to-a-report-or-dashboard)
+
+## Count the PDF deliveries
+
+Start with the approved contact list for the upcoming reporting period. Write one row for each client ID and email address that must receive that client’s PDF. If the primary and backup contacts both need a copy, plan two rows with the same client ID and different addresses. Count the intended deliveries for each month, then use the test below to confirm that Power BI delivers both copies.
+
+Take a fictional maintenance company with 540 clients. Every client must get a PDF and each mailbox on the list belongs to just one client. The company starts with 420 clients on two addresses and 120 on one.
+
+<table role="table" tabIndex={0} aria-label="Monthly recipient rows for 540 clients">
+  <thead>
+    <tr>
+      <th scope="col">Monthly list</th>
+      <th scope="col">Clients with two inboxes</th>
+      <th scope="col">Clients with one inbox</th>
+      <th scope="col">Recipient rows</th>
+      <th scope="col">Can the list fit in one subscription?</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <th scope="row">Starting list</th>
+      <td>420</td>
+      <td>120</td>
+      <td>(420 × 2) + 120 = 960</td>
+      <td>Yes, with room for 40 more rows</td>
+    </tr>
+
+    <tr>
+      <th scope="row">40 extra contacts</th>
+      <td>460</td>
+      <td>80</td>
+      <td>(460 × 2) + 80 = 1,000</td>
+      <td>Yes, at the limit</td>
+    </tr>
+
+    <tr>
+      <th scope="row">20 more after that</th>
+      <td>480</td>
+      <td>60</td>
+      <td>(480 × 2) + 60 = 1,020</td>
+      <td>No, 20 rows are over the limit</td>
+    </tr>
+
+  </tbody>
+</table>
+
+Microsoft says Power BI sends to the first 1,000 recipients when the list exceeds that limit and emails an error to the subscription creator. On the final list, the extra 20 rows cannot be covered by that single run. The arithmetic cannot identify which clients will miss a copy. With 540 clients and one required delivery each, the 1,000-row ceiling leaves room for **460 second deliveries**. Hold the move to one subscription as soon as the next confirmed contact takes the list past that point. [Microsoft’s row limit and error behavior](https://learn.microsoft.com/en-us/power-bi/collaborate-share/power-bi-dynamic-report-subscriptions#considerations-and-limitations)
+
+## Use two clients and change one inbox
+
+A row count tells you how many deliveries you expect. It stays the same when a client replaces its backup email. If Power BI holds separate imported copies of the report data and the recipient list, refreshing the report data alone can put current figures in a PDF addressed to the old contact. Microsoft’s Import mode uses the data the model last fetched. Check both versions with a scheduled test. [Power BI’s use of recipient data](https://learn.microsoft.com/en-us/power-bi/collaborate-share/power-bi-dynamic-report-subscriptions#connect-to-recipient-data), [Microsoft’s Import mode refresh explanation](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data#semantic-models-in-import-mode)
+
+Ask the report owner to make a test copy of the report and recipient list using only fictional data and four inboxes the team controls, including test addresses outside the organization. Map the recipient table’s email field to the email address and its client ID to the report’s client ID filter. For this PDF-only setup, turn off **Link to report in Power BI** and **Report page preview**. Use two distinct job references in the report so a correct-looking email subject or total cannot hide the wrong client’s data. In each PDF check the reporting month, the client name and the job reference on every applicable page. Use this specimen for two scheduled test sends.
+
+<table role="table" tabIndex={0} aria-label="Expected PDF deliveries across two scheduled sends">
+  <thead>
+    <tr>
+      <th scope="col">Test inbox</th>
+      <th scope="col">First send, October</th>
+      <th scope="col">Second send, November</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <th scope="row">Alder primary</th>
+      <td>Alder PDF with job A-11</td>
+      <td>Alder PDF with job A-12</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Alder old backup</th>
+      <td>Alder PDF with job A-11</td>
+      <td>No new email</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Alder new backup</th>
+      <td>No email</td>
+      <td>Alder PDF with job A-12</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Cedar primary</th>
+      <td>Cedar PDF with job C-21</td>
+      <td>Cedar PDF with job C-22</td>
+    </tr>
+
+  </tbody>
+</table>
+
+Between sends, replace the Alder backup address in the source list, advance the report month and update the job references. If the models use Import mode, refresh both. Before the second scheduled send, have the report owner check that the configured recipient model contains the new address and the report shows the new month and job references. Expect three deliveries each time. Compare what actually landed in all four inboxes, including the PDF contents, with the table. If the old backup gets the new PDF, keep the live schedule off and open the recipient model selected in the subscription and check its address row and latest successful refresh. If a current inbox gets the other client’s job reference or both clients’ data, check the mapping and report pages. Rerun the test after a fix.
+
+## When to keep the manual send
+
+Keep sending manually with a reviewed client-to-inbox list if the team can meet the reporting deadline that way and the workspace lacks eligible external delivery capacity. If you already have eligible capacity and have outgrown one subscription, ask the report owner to try separate sends with independently bounded recipient lists. Compare the rows from all lists with the approved list for that month. Every intended client-and-address pair should appear once across the sends, each list must fit the limit, and the test PDFs still need to match. Keep the current process until the split has passed those checks.
+
+If withdrawing future access is part of the job, scope a sign-in view that checks permissions each time it displays the report. An emailed PDF gives the recipient a copy they can keep. Use our [permissions guide for exports and emailed reports](/blog/user-permissions-matrix/#treat-exports-and-other-routes-as-separate-decisions) to decide what data can leave the system.
+
+## Sources and further reading
+
+- [Microsoft’s dynamic per recipient subscription guide](https://learn.microsoft.com/en-us/power-bi/collaborate-share/power-bi-dynamic-report-subscriptions) covers mapping, scheduling and recipient limits.
+- [Microsoft’s report subscription guide](https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe) covers PDF attachments and external delivery requirements.
+- [Microsoft’s Power BI refresh guide](https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data) explains when an imported data model picks up source changes.
+
+Sources checked 2 December 2026. The client counts and inbox specimen are illustrative. The scheduled-send specimen gives expected results from the setup described, with no Power BI tenant trial.
