@@ -1,0 +1,82 @@
+---
+title: 'A Better PageSpeed Origin Result Can Hide a Slower Booking Page'
+description: 'Check whether your booking page got faster before accepting a website speed fix. See what PageSpeed Insights origin data can hide.'
+pubDate: 2026-12-03
+category: 'Websites & search'
+heroImage: '../../assets/blog/pagespeed-origin-booking-page.svg'
+heroImageAlt: 'In a fictional example, mobile loading time at the 75th percentile drops from 4.4 to 2.2 seconds across the origin while the booking page rises from 4.4 to 4.8 seconds.'
+socialImage: '/images/blog/pagespeed-origin-booking-page.png'
+---
+
+In a fictional mobile example, the PageSpeed Insights origin result improves from 4.4 to 2.2 seconds. The booking page slows from 4.4 to 4.8. Both numbers are 75th-percentile loading times. More of the measured loads came from the faster page in the second window.
+
+Before signing off a booking-page speed fix, compare mobile field readings for the booking URL against the agreed target and check that a customer can still complete a booking. If the supplier promised to make that page faster for visitors, the comparable page reading needs to fall. PageSpeed Insights **Origin** data combines measured loads across pages. If the job only promised a controlled test result, sign off that narrower result when the agreed test passes and leave the visitor improvement open. [Google's guide to PageSpeed Insights field and lab data](https://developers.google.com/speed/docs/insights/v5/about)
+
+## Read the report for the booking URL
+
+Enter the exact booking address in PageSpeed Insights, choose **Mobile** and look at the real-user section. **This URL** gives you readings for the page when there's enough data. If that option is unavailable and the report shows **Origin**, you're seeing eligible Chrome experiences combined across pages on the same scheme, host and port. Record the address, scope and collection dates beside the result. Google's Chrome User Experience Report (CrUX) uses a rolling 28-day window, so an origin or URL result collected a few days after release can still include visits from before the change. If you use URL field data for a before-and-after decision, compare windows from before and after the release that exclude the rollout and check for major changes in the measured audience. [Chrome's guide to the PageSpeed Insights controls](https://developer.chrome.com/docs/crux/guides/pagespeed-insights) · [CrUX eligibility and aggregation](https://developer.chrome.com/docs/crux/methodology) · [CrUX collection windows](https://web.dev/articles/crux-and-rum-differences)
+
+Use **Largest Contentful Paint (LCP)** to measure how long the largest visible content element takes to appear after navigation. It can be an image, text block or video. PageSpeed Insights shows the 75th percentile, or p75, a time that about three in four measured loads reach or beat. Google classifies an LCP of **2.5 seconds or less** at that percentile as good. If that mobile p75 falls for the booking URL, you can report that the largest visible content appeared sooner at the 75th percentile of measured mobile loads. The booking completion check tells you separately whether a customer can finish the task. The Lighthouse performance score in the diagnostic section comes from a simulated run. [Google's LCP definition and threshold](https://web.dev/articles/lcp) · [PageSpeed Insights lab diagnostics](https://developers.google.com/speed/docs/insights/v5/about)
+
+## Why a better origin result can hide a slower page
+
+Take a fictional site with a services page and a booking page. In each window, the example has 100 measured mobile page loads with an LCP reading. Every load for the same page in one window has the same value to keep the arithmetic visible. Sort the 100 readings from fastest to slowest and take the 75th reading for the pooled p75.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Fictional mobile LCP observations before and after the speed fix"
+>
+  <thead>
+    <tr>
+      <th scope="col">Page</th>
+      <th scope="col">Before</th>
+      <th scope="col">After</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Services</th>
+      <td>70 loads at 1.9 s</td>
+      <td>80 loads at 2.2 s</td>
+    </tr>
+    <tr>
+      <th scope="row">Booking</th>
+      <td>30 loads at 4.4 s</td>
+      <td>20 loads at 4.8 s</td>
+    </tr>
+    <tr>
+      <th scope="row">Origin p75</th>
+      <td>4.4 s</td>
+      <td>2.2 s</td>
+    </tr>
+  </tbody>
+</table>
+
+Before, the first 70 loads are from Services, so the 75th reading is a Booking load at 4.4 seconds. After, the first 80 are from Services, so the 75th is a Services load at 2.2 seconds. The pooled LCP moves into Google's good range while both pages are slower in the example. Reuse the original counts with the new speeds to see what the mix did. Put 70 at 2.2 seconds and 30 at 4.8 seconds. The 75th reading is 4.8 seconds. That calculation uses the individual observations, since an average of two page percentiles cannot give the pooled percentile.
+
+A better origin result alone leaves the cause unknown. Researchers have observed a similar reversal for a different web performance measure when they split traffic by geography. [Cito and colleagues' real-user monitoring study, Figure 10](https://dsg.tuwien.ac.at/Staff/sd/papers/Zeitschriftenartikel%20S.%20Dustdar%202015%20Identifying%20Web%20Performance.pdf#page=25)
+
+## What to put in the sign-off record
+
+Ask the supplier for one before-and-after line for the booking page. It should name the URL, mobile audience, release or dates, measurement method and agreed target. In the fictional example, a completed record would read:
+
+> Booking page `https://example.com/book/`. PageSpeed Insights, This URL, Mobile. Release on 1 September. The agreed field target is p75 LCP of 2.5 s or less. In the 4–31 August window it was 4.4 s, and in the 2–29 September window it was 4.8 s. The booking check passed. Hold the speed sign-off and ask the supplier to trace what delays the largest visible element on `/book/`, then repeat the page check after a fix.
+
+A comparable booking reading of 2.4 seconds with a passed booking would meet the example target and show an improvement over the 4.4-second baseline. If your agreement specifies a reduction as well as a ceiling, check both. A change in campaign, country or device mix can affect a page's own field numbers too. If those conditions changed substantially, ask for a comparable slice from existing real-user monitoring or flag the comparison as inconclusive. [What affects comparisons in real-user data](https://web.dev/articles/crux-and-rum-differences)
+
+If comparable booking-page field readings are missing for either period, check whether your existing monitoring has enough samples for that page in both periods. New monitoring can collect evidence for the next change. If field evidence is still missing, keep the field result open and have the supplier test the booking page on both builds with the same phone profile, network, cache and consent settings. Save the runs and check that the booking works in the test environment. If controlled testing was the agreed deliverable, use those runs to decide it. If the baseline build is unavailable, a run can show whether the current page meets an agreed lab target, but cannot establish how much the fix improved it. [What lab and field measurements can establish](https://web.dev/articles/lab-and-field-data-differences)
+
+Put the booking URL, mobile test conditions and rules for missing field data into your next [website performance brief](/blog/website-performance-budget/).
+
+## Sources and further reading
+
+Sources checked on **3 December 2026**. The two-page example and sign-off record are illustrative and derived from the inputs shown.
+
+- [Google: About PageSpeed Insights](https://developers.google.com/speed/docs/insights/v5/about) — field and lab data, percentile and assessment behavior.
+- [Chrome: How to view CrUX data on PageSpeed Insights](https://developer.chrome.com/docs/crux/guides/pagespeed-insights) — URL and origin views.
+- [Chrome: CrUX methodology](https://developer.chrome.com/docs/crux/methodology) — eligibility and aggregation.
+- [web.dev: Why CrUX data differs from first-party monitoring](https://web.dev/articles/crux-and-rum-differences) — collection dates, samples and comparisons.
+- [web.dev: Largest Contentful Paint](https://web.dev/articles/lcp) — what LCP times and the good threshold.
+- [Cito et al.: Identifying Web Performance Degradations through Synthetic and Real-User Monitoring](https://dsg.tuwien.ac.at/Staff/sd/papers/Zeitschriftenartikel%20S.%20Dustdar%202015%20Identifying%20Web%20Performance.pdf#page=25) — aggregate reversal in a different performance metric.
+- [web.dev: Why lab and field data can be different](https://web.dev/articles/lab-and-field-data-differences) — controlled tests and visitor observations.
