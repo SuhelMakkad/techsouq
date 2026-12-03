@@ -42,11 +42,9 @@ src/
 ├── modules/
 │   ├── marketing/
 │   │   ├── assets/
-│   │   ├── pages/landing/
-│   │   │   ├── index.astro
-│   │   │   └── components/
-│   │   └── utils/
-│   │       └── __test__/
+│   │   └── pages/landing/
+│   │       ├── index.astro
+│   │       └── components/
 │   └── blog/
 │       ├── components/
 │       ├── covers/
@@ -72,7 +70,7 @@ Shared components such as the brand, monogram, arrow icon, and formatted date be
 
 Headings are set in Roobert and body text in Inter. Roobert is a licensed typeface, so its files are not in the repository: put the licensed `.woff2` files in `src/assets/fonts/roobert/` and they are served automatically. Without them, headings fall back to Figtree.
 
-Feature implementations live in `src/modules/`. Keep landing-page sections in the landing page's `components/` directory, reusable blog components in the blog module's `components/` directory, and article layout components beside the detail page. Collection and reading-time helpers belong in `modules/blog/lib/posts.ts`, and the kit that draws blog covers in `modules/blog/lib/covers/`, with one design per article in `modules/blog/covers/`; pure calculation and validation helpers belong in each module's `utils/` directory, such as `modules/blog/utils/` and `modules/marketing/utils/`, with colocated tests under `__test__/`. Add directories only when they contain an implementation.
+Feature implementations live in `src/modules/`. Keep landing-page sections in the landing page's `components/` directory, reusable blog components in the blog module's `components/` directory, and article layout components beside the detail page. Collection and reading-time helpers belong in `modules/blog/lib/posts.ts`, and the kit that draws blog covers in `modules/blog/lib/covers/`, with one design per article in `modules/blog/covers/`; pure calculation and validation helpers belong in the module's `utils/` directory, such as `modules/blog/utils/`, or in `common/utils/` when more than one area uses them, with colocated tests under `__test__/`. Add directories only when they contain an implementation.
 
 Keep `src/pages/` thin: route files import module page entrypoints directly, and the dynamic article route owns `getStaticPaths()` and URL parameter mapping. Avoid barrel files. Content collections, cover assets, and public files retain their Astro locations.
 
@@ -82,7 +80,7 @@ Use `@/` for shared imports, such as `@/components/layout/header.astro` and `@/s
 
 Run `pnpm lint` to check JavaScript, TypeScript, and Astro files. Use `pnpm lint:fix` to apply available automatic fixes.
 
-Run `pnpm test` for module utilities: blog tool calculations, brief generation, redirect validation, post features, sitemap dates, and blog covers in `src/modules/blog/utils/__test__/`, and the isometric projection helpers in `src/modules/marketing/utils/__test__/`. These use Node's built-in test runner and TypeScript stripping; no test framework is required. Tests import helpers with relative `.ts` paths so they run without resolving Astro's aliases.
+Run `pnpm test` for module utilities: blog tool calculations, brief generation, redirect validation, post features, sitemap dates, and blog covers in `src/modules/blog/utils/__test__/`, and the isometric projection helpers and licensed font loading in `src/common/utils/__test__/`. These use Node's built-in test runner and TypeScript stripping; no test framework is required. Tests import helpers with relative `.ts` paths so they run without resolving Astro's aliases.
 
 Run `pnpm format` to format the project, or `pnpm format:check` to check formatting without changing files. Prettier supports Astro components and sorts Tailwind classes using the site's stylesheet. Markdown prose stays on one source line per paragraph.
 

@@ -13,7 +13,7 @@ Follow Hostleaf's shared-code and feature-module conventions while preserving As
 - Put shared UI in `src/common/components/`, including arrow-icon, brand, formatted-date, and monogram. Put base-head, header, and footer in `src/common/components/layout/`. Put shared helpers in `src/common/utils/`.
 - Keep site constants in `src/common/constants/site.ts` and global styles in `src/common/styles/global.css`.
 - Implement the homepage in `src/modules/marketing/pages/landing/index.astro`; colocate approach, capabilities-marquee, contact, hero, hero-graphic, inquiry-form, and services in its `components/` directory. Keep the service and process photographs in `src/modules/marketing/assets/`.
-- Keep the isometric projection helpers for the hero block field in `src/modules/marketing/utils/isometric.ts`.
+- Keep the isometric projection helpers, shared by the hero block field and the footer skyline, in `src/common/utils/isometric.ts`.
 - Headings use Roobert, body text uses Inter, and nothing is set in italics. Roobert is a licensed typeface: its `.woff2` files go in `src/assets/fonts/roobert/` and are picked up automatically; without them headings fall back to Figtree.
 - Keep reusable blog components in `src/modules/blog/components/`, collection and reading-time helpers in `src/modules/blog/lib/posts.ts`, and calculation or validation helpers in `src/modules/blog/utils/`.
 - Draw blog covers with the kit in `src/modules/blog/lib/covers/`, from one design per article in `src/modules/blog/covers/<slug>.ts`. `pnpm covers` writes `src/assets/blog/<slug>.svg` and `public/images/blog/<slug>.png` from the design and needs Chrome; never edit those two files by hand. Cover styles live in the kit's `cover.css`, which `global.css` imports. Section 6 of `docs/blog-generation-guide.md` holds the rules for what a cover shows.
@@ -24,7 +24,7 @@ Follow Hostleaf's shared-code and feature-module conventions while preserving As
 
 ## Tests
 
-Colocate calculation and validation tests under each module's `utils/__test__/` directory, such as `src/modules/blog/utils/__test__/`, with `.test.ts` filenames. Use relative `.ts` imports in tests for compatibility with Node's built-in test runner and TypeScript stripping. Run them with `pnpm test`.
+Colocate calculation and validation tests under the `utils/__test__/` directory beside the helpers they cover, such as `src/modules/blog/utils/__test__/` or `src/common/utils/__test__/`, with `.test.ts` filenames. Use relative `.ts` imports in tests for compatibility with Node's built-in test runner and TypeScript stripping. Run them with `pnpm test`.
 
 ## Development
 
