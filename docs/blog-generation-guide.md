@@ -1,6 +1,6 @@
 # Techsouq blog generation guide
 
-Use this guide to research, write, implement, and review future Techsouq articles. Read [AGENTS.md](../AGENTS.md) and the [README](../README.md) first for current repository conventions and development commands. The repository paths and behavior described here were last checked against the source on 2 December 2026. Where the guide and the source differ, the source is right; report the difference.
+Use this guide to research, write, implement, and review future Techsouq articles. Read [AGENTS.md](../AGENTS.md) and the [README](../README.md) first for current repository conventions and development commands. The repository paths and behavior described here were last checked against the source on 2 December 2026, and the cover workflow in section 6 on 3 December 2026. Where the guide and the source differ, the source is right; report the difference.
 
 Apply the [quality bar](#the-quality-bar), Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) to every new article and substantive revision, including scheduled publications. For Techsouq, AEO means giving readers a direct answer they can find and understand quickly. GEO means making that answer, its supporting evidence, and Techsouq's original contribution accessible to search systems that retrieve sources for generated responses, in passages they can reuse accurately. Use the [editorial gate](#editorial-gate) and the [prepublication checklist](#8-review-and-validate-before-delivery) on every run.
 
@@ -157,7 +157,8 @@ Planned tests: what each exercises (the named product or a stand-in), what it co
 Worked example: the normal case, the case that changes the answer, and labelled assumptions:
 Interactive tool, if useful; inputs, outputs, rules, and limits:
 Static explanation and example that work without JavaScript:
-Cover and explanatory graphic:
+Cover: the layout from section 6, the headline, and the facts from the worked example it will show:
+Other explanatory graphics, if any:
 
 Relevant internal links, including existing articles that should link to this one:
 Useful next step and restrained service link:
@@ -223,8 +224,10 @@ The [Techsouq migration checklist](../src/content/blog/business-data-migration-c
 | --- | --- |
 | Article content | `src/content/blog/<slug>.mdx` |
 | Frontmatter schema | `src/content.config.ts` |
-| Original cover SVG | `src/assets/blog/<slug>.svg` |
-| Social preview PNG | `public/images/blog/<slug>.png` |
+| Cover design | `src/modules/blog/covers/<slug>.ts` |
+| Cover file, written by `pnpm covers` | `src/assets/blog/<slug>.svg` |
+| Social preview PNG, written by `pnpm covers` | `public/images/blog/<slug>.png` |
+| Cover kit, layouts, and styles | `src/modules/blog/lib/covers/` |
 | Downloadable worksheet or test fixture | `public/downloads/` |
 | Reusable interactive or explanatory components | `src/modules/blog/components/` |
 | Pure calculation, generation, or validation helpers | `src/modules/blog/utils/` |
@@ -251,7 +254,7 @@ socialImage: '/images/blog/article-slug.png'
 
 The current categories are `Business systems`, `Product planning`, and `Websites & search`. Reuse an appropriate category; add another only when it represents a meaningful editorial grouping. The schema accepts a string rather than enforcing a fixed category list.
 
-The filename supplies the slug, which becomes `/blog/<slug>/`. Do not add a `slug` field to the frontmatter: the content loader would use it in place of the filename. The schema checks only that `socialImage` starts with `/images/blog/`, so confirm the PNG exists at that path. An `updatedDate` earlier than `pubDate` fails a build that has a configured origin.
+The filename supplies the slug, which becomes `/blog/<slug>/`. Do not add a `slug` field to the frontmatter: the content loader would use it in place of the filename. The schema checks only that `socialImage` starts with `/images/blog/`. Both image paths must use the article's slug: `pnpm covers` writes the two files as described in [section 6](#6-create-graphics-that-explain-something), and `pnpm test` fails when either is missing. An `updatedDate` earlier than `pubDate` fails a build that has a configured origin.
 
 The layout supplies the title as the page's `h1`, the Techsouq byline, dates, cover, reading time, and related articles. Start the MDX body with prose and use `##` for main sections and `###` for subsections. The linked contents list is generated from level-two headings. Do not add another `h1`, a duplicate contents list, or a second page layout.
 
@@ -296,26 +299,106 @@ Write meaningful tests for new or changed logic. Cover normal cases, boundary va
 
 ## 6. Create graphics that explain something
 
-Use the site's palette and typefaces from the `@theme` tokens in `src/common/styles/global.css`, such as `--color-brand`, `--color-ink`, and `--color-canvas`. Read the current values there instead of copying hex codes from this guide or an older cover, because the tokens change when the site is restyled. Reuse the supplied brand assets when a logo is needed rather than drawing a replacement.
+Every article has a cover. It appears on the blog index, at the top of the article, on the homepage while the article is among the latest three, and as the social preview. One kit draws every cover so that they match the site and each other. Do not draw a cover SVG by hand, copy an older cover, or make one in a design tool or with an image generator.
 
-Prefer original SVGs for diagrams, comparisons, and labelled workflows because their text and geometry can be reviewed precisely. Show responsibilities, decision branches, units, or relationships that clarify the article. Include the failure or request-changes path when it matters. Charts must reflect the example data and use honest scales. Use generated or licensed raster imagery only when it adds something a diagram cannot, and verify its rights and visual accuracy. Never present a generated image as evidence of a real client, interface, or result.
+### What a cover shows
 
-Create a 1200 × 630 cover with an appropriate `viewBox`, readable labels, and room around the edges. Write alt text that describes the useful content, not a string of keywords. Ensure the same description makes sense for its social preview. Inline SVG diagrams need accessible names or equivalent adjacent text; keep their meaning available without JavaScript. Do not make tiny embedded text the reader's only source of a conclusion.
+A cover is one small diagram of the article's worked example or main rule: the sequence, comparison, decision, or quantities the article explains. Take every name, number, and unit on it from the article. A reader who sees only the cover should learn which question the article answers and roughly what the answer looks like, and should not be able to take a conclusion from it that the article does not support.
 
-Store the cover source in `src/assets/blog/` and its social PNG in `public/images/blog/`. Generate the PNG using the installed Sharp dependency, replacing `article-slug` with the real slug:
+A cover has up to four parts:
 
-```sh
-node --input-type=module <<'JS'
-import sharp from 'sharp';
+- **Headline.** A plain statement or question about the reader's problem, in sentence case, of about 30 characters or fewer. It is not the article title. End a sentence with a full stop or a question mark. A longer headline wraps onto two lines, and a line break in the text sets where.
+- **Subtitle (optional).** One plain sentence that names the example or the scope, such as “Both people open v7. Only one saves it first.”
+- **Diagram.** One layout from the table below.
+- **Note (optional).** One line at the foot for a qualification the article depends on, such as “Illustrative counts, not a forecast.” State here, or in the subtitle, that an example is fictional or illustrative.
 
-await sharp('src/assets/blog/article-slug.svg')
-  .resize(1200, 630)
-  .png()
-  .toFile('public/images/blog/article-slug.png');
-JS
+### The visual system
+
+Covers sit on the blue field of the homepage hero, with the Techsouq mark at the top right. The headline is set in the display typeface (Roobert when its files are installed, otherwise Figtree) and everything else in Inter. The kit places the mark, sets the type, and takes every colour from the `@theme` tokens in `src/common/styles/global.css`, so a design never names a colour, a font, or a size.
+
+Each card, row, pill, or bar has a tone. Choose it by meaning:
+
+| Tone | Use it for |
+| --- | --- |
+| White (the default) | Ordinary steps, cases, and panels. |
+| Ink | The one step, case, or result the reader should look at first. Use it at most once on a cover. |
+| Saffron | What needs attention: a hold, a warning, a conflict, or the path back after a failed check. Use it for one card or for the labels on a path, not both. |
+| Glass | Secondary items drawn straight on the field, such as a denied permission or a background outcome. |
+
+Bars follow the same idea with their own fills: brand blue for the measure, a lighter blue for a second measure, ink for something outside the comparison such as an existing reservation, and saffron for the part that breaks a limit.
+
+Keep to these rules:
+
+- Use no kicker labels, category tags, article or step numbers, small capitals, italics, or decorative shapes.
+- Use plain words a business owner would use. Prefer two or three words to a sentence inside a card.
+- Do not rely on colour alone. A saffron or ink item also says in words what it is.
+- Write only characters the site's fonts can draw: Latin letters, digits, and common punctuation, including `×`, `–`, `—`, curly quotes, `…`, `€`, `↑`, and `↓`. The layouts draw arrows, ticks, and crosses as shapes. The kit rejects other characters, such as `→` or `✓`, with a message naming the text.
+- The smallest text is 21 units on the 1200 × 630 canvas, which is about 6 pixels tall on a phone's blog card. Treat details and the note as secondary: the headline and the card titles must make the point without them.
+- Charts use the example's real data. Bars share one scale that starts at zero.
+
+### Choose a layout
+
+Each layout is one file in `src/modules/blog/lib/covers/`. Its options are documented in that file, and the designs named here show them in use.
+
+| Layout | Use it for | Options | Designs to read |
+| --- | --- | --- | --- |
+| `flow` | Three or four steps in order. With `arrows: false`, three cases side by side. | Each step has a `title` and may have a `detail`, a large `figure`, an `icon`, and a `tone`. `back` draws a dotted path to an earlier step. `drops` hang a label under one step. `under` ties one bar to every step. `statement` adds a sentence below. | `software-handover-checklist`, `csv-import-requirements`, `website-lead-tracking-plan`, `multilingual-website-launch-plan` |
+| `rows` | Two to four cases that each end in an outcome. | Each row has a `title` and may have a `detail`, an `icon`, a `result` after an arrow, and a `status`. | `user-permissions-matrix`, `stripe-payment-link-project-deposits`, `website-performance-budget` |
+| `compare` | Two results of the same test, or two versions of the same list. | Each panel has a `heading` and short `lines`. A line can be `quiet` or carry a `flag`. `arrow` shows that one panel produces the other. | `google-forms-iframe-conversion-tracking`, `shopify-engraving-order-export` |
+| `branch` | One starting point that leads to three or four outcomes. | `start` and `options`, each with a `title` and a `detail`. | `website-redesign-seo-checklist` |
+| `bars` | Quantities on a shared scale: totals, a limit, or a timeline. | Each row has `segments` and may have a `total`. `legend` names the fills, `marker` draws a limit across the bars, and `ticks` name points on a timeline, where a `gap` segment starts a bar late. | `custom-software-vs-off-the-shelf-cost`, `appsheet-user-pass-budget`, `online-booking-availability-requirements` |
+
+If no layout fits, look first for a simpler way to show the idea. Add a layout only when an article's main idea cannot be shown with these. Build it in its own file from the kit's `slab`, `route`, `pill`, `badge`, and `text` helpers, use the classes already in `cover.css`, and add a row to this table.
+
+### Write the design
+
+Save the design as `src/modules/blog/covers/<slug>.ts`, using the article's filename. The site finds it by that name. This is the complete design for the handover checklist:
+
+```ts
+import { flow } from '../lib/covers/flow.ts';
+import { cover } from '../lib/covers/frame.ts';
+
+export default cover({
+  title: 'Prove the handover.',
+  subtitle: 'Can your next developer ship a working change?',
+  note: 'Accept after the agreed checks pass.',
+
+  body: flow({
+    steps: [
+      { title: 'Control', detail: 'Business accounts' },
+      { title: 'Build', detail: 'Next maintainer', tone: 'ink' },
+      { title: 'Verify', detail: 'A working change' },
+    ],
+    back: { from: 2, to: 0, text: 'Gaps? Close them and repeat.' },
+  }),
+});
 ```
 
-Inspect the SVG in the article and the generated PNG independently. Check wrapping, clipping, contrast, data labels, and mobile legibility. Regenerate the PNG whenever its source changes. Commit intentional article assets; keep temporary screenshots and build artifacts out of source commits.
+The kit sets each piece of text at the largest size that fits and shrinks it only as far as stays readable. When text still does not fit, the command stops with a message that names the text. Shorten the wording, or leave out the note or a detail; do not look for a way to make the type smaller.
+
+### Draw and check the cover
+
+```sh
+pnpm covers article-slug
+```
+
+The command writes `src/assets/blog/article-slug.svg` and `public/images/blog/article-slug.png`, which are the files the frontmatter names. It opens the cover in a headless browser to confirm that every piece of text fits as measured, then captures the 1200 × 630 social image there, because only a browser draws the site's fonts. It needs Chrome, Chromium, Edge, or Brave; set `CHROME_PATH` if the browser is somewhere unusual. Without a browser it writes the cover file, reports that the social image was not drawn, and exits with an error. Do not make the PNG another way: Sharp and other converters replace the site's fonts with a fallback.
+
+The site draws each cover into the page from its design, so covers follow the page's fonts and theme tokens. The SVG file is a self-contained copy for the frontmatter schema and for previews, and the PNG is the social image. Never edit either by hand. `pnpm test` fails when an article has no design, when a cover file no longer matches its design, or when a social image is missing or the wrong size.
+
+Run `pnpm covers` with no slug to redraw every cover after changing the kit, `cover.css`, or a theme token the covers use. Run `pnpm covers --metrics` after the fonts change, for example when the Roobert files are added: it measures the fonts again and redraws every cover, and reports any text that no longer fits so that it can be shortened.
+
+Write `heroImageAlt` as one or two sentences that state what the cover shows, with the same names and numbers. Screen readers announce it in place of the drawing, and it also describes the social image. Do not write a string of keywords.
+
+Then inspect the result. Open the blog index and the article at desktop and phone widths, and open the PNG. Confirm that the headline and card titles read easily at blog-card size, that nothing is crowded or cut off, and that every fact matches the article and the alt text.
+
+### Other graphics in an article
+
+Add a diagram inside an article only when it explains something the prose, a table, or the cover does not. Build it as an inline SVG in a component under `src/modules/blog/components/`, styled with the site's theme tokens and typefaces, never with copied hex codes. Show responsibilities, decision branches, units, or relationships, and include the failure or request-changes path when it matters. Give the diagram an accessible name or equivalent adjacent text, keep its meaning available without JavaScript, and do not make small embedded text the reader's only source of a conclusion. Follow the same rules as the covers: plain labels, no kickers or numbering, and honest scales.
+
+Use generated or licensed raster imagery only when it adds something a diagram cannot, and verify its rights and visual accuracy. Never present a generated image as evidence of a real client, interface, or result. Reuse the supplied brand assets when a logo is needed.
+
+The cover design and both generated files are part of the article's changes. Keep temporary screenshots and build artifacts out of source commits.
 
 ## 7. Use the SEO foundations for answer discovery
 
@@ -389,7 +472,7 @@ These are editorial tests of whether people and retrieval systems can find and c
 
 ### Repository checks
 
-For an article implementation, run the repository checks from the root:
+For an article implementation, run `pnpm covers <slug>` after the last change to the cover design, then run the repository checks from the root:
 
 ```sh
 pnpm build
@@ -416,7 +499,8 @@ Apply feature-specific checks only where the feature exists. Record checks for a
 ### Rendering and behavior
 
 - [ ] Inspect the article and blog index on desktop and mobile. Check the homepage preview if the article appears among the latest three.
-- [ ] Check headings, contents links, readable tables, diagrams, cover, and social PNG. Confirm there is no unintended page-wide horizontal overflow. At a narrow viewport, tab to any table that overflows and scroll to its last column.
+- [ ] The cover comes from `src/modules/blog/covers/<slug>.ts` and was drawn with `pnpm covers`. Its headline and card titles read easily on a phone's blog card, its facts match the article and `heroImageAlt`, and the social PNG shows the same drawing.
+- [ ] Check headings, contents links, readable tables, and diagrams. Confirm there is no unintended page-wide horizontal overflow. At a narrow viewport, tab to any table that overflows and scroll to its last column.
 - [ ] Use the tool with a keyboard. Check focus, labels, errors, announcements, reset or preset behavior, and editing without unexpected data loss.
 - [ ] Exercise normal, empty, zero, invalid, and boundary inputs as applicable. Verify copy and download contents, filenames, escaping, and failure behavior.
 - [ ] Reload with JavaScript disabled and confirm the article, worked example, formulas, and explanatory graphics remain useful.
@@ -460,7 +544,7 @@ End every run with one report, whatever the outcome. Include it in the final res
 
 ## 9. Maintain existing articles
 
-Recheck sources when a product, policy, or technical behavior changes. When a run checks a product rule or source that an existing article also relies on, compare that article's claim with what the source now says and note any difference in the run report. For a substantive revision, update `updatedDate`, explain changed assumptions where readers need that context, and synchronize examples, tool rules, tests, and graphics. Keep the original `pubDate`.
+Recheck sources when a product, policy, or technical behavior changes. When a run checks a product rule or source that an existing article also relies on, compare that article's claim with what the source now says and note any difference in the run report. For a substantive revision, update `updatedDate`, explain changed assumptions where readers need that context, and synchronize examples, tool rules, tests, and graphics. When a revision changes a fact the cover shows, update the design and `heroImageAlt` and run `pnpm covers <slug>`. Redrawing a cover without changing what it says is not a substantive revision. Keep the original `pubDate`.
 
 Preserve stable URLs. Renaming or removing a published article requires an explicit URL and redirect decision; changing its filename does not create a redirect automatically. Review contextual links when a new article is added, since the automatic related-post selection is chronological rather than editorial.
 

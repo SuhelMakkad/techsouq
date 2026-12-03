@@ -49,7 +49,10 @@ src/
 │   │       └── __test__/
 │   └── blog/
 │       ├── components/
-│       ├── lib/posts.ts
+│       ├── covers/
+│       ├── lib/
+│       │   ├── covers/
+│       │   └── posts.ts
 │       ├── utils/
 │       │   └── __test__/
 │       └── pages/
@@ -69,7 +72,7 @@ Shared components such as the brand, monogram, arrow icon, and formatted date be
 
 Headings are set in Roobert and body text in Inter. Roobert is a licensed typeface, so its files are not in the repository: put the licensed `.woff2` files in `src/assets/fonts/roobert/` and they are served automatically. Without them, headings fall back to Figtree.
 
-Feature implementations live in `src/modules/`. Keep landing-page sections in the landing page's `components/` directory, reusable blog components in the blog module's `components/` directory, and article layout components beside the detail page. Collection and reading-time helpers belong in `modules/blog/lib/posts.ts`; pure calculation and validation helpers belong in each module's `utils/` directory, such as `modules/blog/utils/` and `modules/marketing/utils/`, with colocated tests under `__test__/`. Add directories only when they contain an implementation.
+Feature implementations live in `src/modules/`. Keep landing-page sections in the landing page's `components/` directory, reusable blog components in the blog module's `components/` directory, and article layout components beside the detail page. Collection and reading-time helpers belong in `modules/blog/lib/posts.ts`, and the kit that draws blog covers in `modules/blog/lib/covers/`, with one design per article in `modules/blog/covers/`; pure calculation and validation helpers belong in each module's `utils/` directory, such as `modules/blog/utils/` and `modules/marketing/utils/`, with colocated tests under `__test__/`. Add directories only when they contain an implementation.
 
 Keep `src/pages/` thin: route files import module page entrypoints directly, and the dynamic article route owns `getStaticPaths()` and URL parameter mapping. Avoid barrel files. Content collections, cover assets, and public files retain their Astro locations.
 
@@ -79,7 +82,7 @@ Use `@/` for shared imports, such as `@/components/layout/header.astro` and `@/s
 
 Run `pnpm lint` to check JavaScript, TypeScript, and Astro files. Use `pnpm lint:fix` to apply available automatic fixes.
 
-Run `pnpm test` for module utilities: blog tool calculations, brief generation, redirect validation, post features, and sitemap dates in `src/modules/blog/utils/__test__/`, and the isometric projection helpers in `src/modules/marketing/utils/__test__/`. These use Node's built-in test runner and TypeScript stripping; no test framework is required. Tests import helpers with relative `.ts` paths so they run without resolving Astro's aliases.
+Run `pnpm test` for module utilities: blog tool calculations, brief generation, redirect validation, post features, sitemap dates, and blog covers in `src/modules/blog/utils/__test__/`, and the isometric projection helpers in `src/modules/marketing/utils/__test__/`. These use Node's built-in test runner and TypeScript stripping; no test framework is required. Tests import helpers with relative `.ts` paths so they run without resolving Astro's aliases.
 
 Run `pnpm format` to format the project, or `pnpm format:check` to check formatting without changing files. Prettier supports Astro components and sorts Tailwind classes using the site's stylesheet. Markdown prose stays on one source line per paragraph.
 
@@ -128,18 +131,13 @@ Use the actual publication date. Add `updatedDate` only after a substantive revi
 
 Explain assumptions, label fictional examples, and cite original sources beside factual claims. Add useful graphics and preserve complete explanations without JavaScript. Interactive components live in `src/modules/blog/components/`, with tested calculation and validation helpers in `src/modules/blog/utils/`. Tools run entirely in the browser and do not send or retain reader input after a refresh.
 
-Original cover SVGs live in `src/assets/blog/`, with matching 1200 × 630 PNG social images in `public/images/blog/`. If you change a cover, regenerate its PNG using the installed Sharp package:
+Each article's cover is drawn from a short design in `src/modules/blog/covers/<slug>.ts`, which names a layout and the words to show. After adding or changing a design, draw it:
 
 ```sh
-node --input-type=module <<'JS'
-import sharp from 'sharp';
-
-await sharp('src/assets/blog/article-slug.svg')
-  .resize(1200, 630)
-  .png()
-  .toFile('public/images/blog/article-slug.png');
-JS
+pnpm covers article-slug
 ```
+
+The command writes the cover file in `src/assets/blog/` and the matching 1200 × 630 social image in `public/images/blog/`; do not edit either by hand. It needs Chrome, Chromium, Edge, or Brave to draw the social image in the site's fonts, and reads `CHROME_PATH` when the browser is not in a usual place. `pnpm covers` with no slug redraws every cover, and `pnpm covers --metrics` measures the fonts again first, which is needed after the Roobert files are added or a font package changes. The guide's section 6 covers the layouts and the rules for what a cover shows.
 
 ## Production URLs and search indexing
 

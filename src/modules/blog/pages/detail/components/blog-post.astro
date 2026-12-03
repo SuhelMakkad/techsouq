@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 
@@ -10,6 +9,7 @@ import BaseHead from '@/components/layout/base-head.astro';
 import Footer from '@/components/layout/footer.astro';
 import Header from '@/components/layout/header.astro';
 import BlogCard from '@/modules/blog/components/blog-card.astro';
+import BlogCover from '@/modules/blog/components/blog-cover.astro';
 
 import { readingMinutes } from '@/modules/blog/lib/posts';
 import {
@@ -26,8 +26,7 @@ interface Props {
 }
 
 const { post, headings, relatedPosts } = Astro.props;
-const { title, description, pubDate, updatedDate, category, heroImage, heroImageAlt, socialImage } =
-  post.data;
+const { title, description, pubDate, updatedDate, category, heroImageAlt, socialImage } = post.data;
 const contents = headings.filter((heading) => heading.depth === 2);
 const features = postFeatures(post.body);
 const worksheet = worksheetPath(post.body);
@@ -182,18 +181,10 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
           </dl>
 
           <div
-            class="mt-10 overflow-hidden rounded-[1.25rem] border border-line bg-white lg:mt-12 lg:rounded-[2rem]"
+            class="mt-10 overflow-hidden rounded-[1.25rem] bg-brand-dark lg:mt-12 lg:rounded-[2rem]"
             style={`view-transition-name: ${transitionName}`}
           >
-            <Image
-              src={heroImage}
-              alt={heroImageAlt}
-              width={1200}
-              height={630}
-              loading="eager"
-              fetchpriority="high"
-              class="h-auto w-full"
-            />
+            <BlogCover post={post} loading="eager" />
           </div>
         </header>
 

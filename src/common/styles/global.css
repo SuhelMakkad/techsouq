@@ -4,6 +4,9 @@
 @import '@fontsource-variable/geist-mono';
 @import 'tailwindcss';
 
+/* Blog covers are drawn into the page, so their styles load with the rest of the site's. */
+@import '../../modules/blog/lib/covers/cover.css';
+
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 

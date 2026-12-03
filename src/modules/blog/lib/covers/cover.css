@@ -1,0 +1,276 @@
+/*
+ * Styles for blog covers. The kit in this folder draws each cover as SVG that names these classes
+ * and carries no colours or fonts of its own, so every cover follows the site's tokens. The site
+ * loads this file through global.css, and `pnpm covers` uses it to draw the social images.
+ */
+
+.blog-cover {
+  /* The blue field of the homepage hero. */
+  --cover-field-top: #1c58e6;
+  --cover-field-bottom: #0f3db8;
+  --cover-field-glow: #2a6bff;
+
+  /* Colours for anything drawn straight on the field. Cards and pills replace them below. */
+  --cover-text: white;
+  --cover-quiet: var(--color-brand-soft);
+  --cover-accent: white;
+
+  --cover-line: white;
+  --cover-rule: rgb(255 255 255 / 0.28);
+  --cover-disc: rgb(255 255 255 / 0.16);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+
+  background:
+    radial-gradient(90% 70% at 78% 18%, var(--cover-field-glow) 0%, transparent 62%),
+    linear-gradient(
+      165deg,
+      var(--cover-field-top) 0%,
+      var(--color-brand-dark) 48%,
+      var(--cover-field-bottom) 100%
+    );
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Text. Sizes are set by the kit; the letter spacing here has to match the roles in text.ts. */
+
+.cover-headline,
+.cover-figure,
+.cover-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.cover-subtitle,
+.cover-statement,
+.cover-note,
+.cover-detail,
+.cover-strong {
+  font-family: var(--font-sans);
+}
+
+.cover-headline {
+  fill: white;
+  letter-spacing: -0.035em;
+}
+
+.cover-subtitle {
+  fill: var(--color-brand-soft);
+  font-weight: 400;
+  letter-spacing: -0.011em;
+}
+
+.cover-statement {
+  fill: white;
+  font-weight: 500;
+  letter-spacing: -0.011em;
+}
+
+.cover-note {
+  fill: var(--color-brand-soft);
+  font-weight: 400;
+  letter-spacing: -0.006em;
+}
+
+.cover-figure {
+  fill: var(--cover-text);
+  letter-spacing: -0.04em;
+}
+
+.cover-title {
+  fill: var(--cover-text);
+  letter-spacing: -0.03em;
+}
+
+.cover-detail {
+  fill: var(--cover-quiet);
+  font-weight: 400;
+  letter-spacing: -0.011em;
+}
+
+.cover-strong {
+  fill: var(--cover-text);
+  font-weight: 600;
+  letter-spacing: -0.011em;
+}
+
+.blog-cover .is-quiet {
+  fill: var(--cover-quiet);
+}
+
+/* Cards: a face over a shaded lower edge, lit like the towers in the hero. */
+
+.cover-slab-face {
+  fill: white;
+}
+
+.cover-slab-edge {
+  fill: color-mix(in srgb, var(--color-brand) 41%, white);
+}
+
+.cover-slab.is-white {
+  --cover-text: var(--color-ink);
+  --cover-quiet: var(--color-muted);
+  --cover-accent: var(--color-brand);
+
+  --cover-line: var(--color-ink);
+  --cover-rule: var(--color-line);
+  --cover-disc: var(--color-brand-soft);
+}
+
+.cover-slab.is-ink {
+  --cover-text: white;
+  --cover-quiet: var(--color-mist);
+  --cover-accent: white;
+
+  --cover-line: white;
+  --cover-rule: rgb(255 255 255 / 0.16);
+  --cover-disc: rgb(255 255 255 / 0.14);
+}
+
+.cover-slab.is-ink > .cover-slab-face {
+  fill: var(--color-ink);
+}
+
+.cover-slab.is-ink > .cover-slab-edge {
+  fill: color-mix(in srgb, var(--color-ink) 55%, black);
+}
+
+.cover-slab.is-saffron {
+  --cover-text: var(--color-ink);
+  --cover-quiet: color-mix(in srgb, var(--color-ink) 80%, var(--color-saffron));
+  --cover-accent: var(--color-ink);
+
+  --cover-line: var(--color-ink);
+  --cover-rule: rgb(14 20 40 / 0.2);
+  --cover-disc: rgb(255 255 255 / 0.5);
+}
+
+.cover-slab.is-saffron > .cover-slab-face {
+  fill: var(--color-saffron);
+}
+
+.cover-slab.is-saffron > .cover-slab-edge {
+  fill: color-mix(in srgb, var(--color-saffron) 72%, #7a3200);
+}
+
+.cover-slab.is-glass > .cover-slab-face {
+  fill: rgb(255 255 255 / 0.13);
+  stroke: rgb(255 255 255 / 0.3);
+  stroke-width: 1.5;
+}
+
+/* Connectors, rules and icons. */
+
+.cover-line {
+  fill: none;
+  stroke: var(--cover-line);
+  stroke-width: 2.5;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cover-line.is-dashed {
+  stroke-dasharray: 1 9;
+}
+
+.cover-rule {
+  fill: none;
+  stroke: var(--cover-rule);
+  stroke-width: 1.5;
+}
+
+.cover-marker {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+
+  stroke-dasharray: 1 8;
+  stroke-linecap: round;
+}
+
+.cover-icon {
+  fill: none;
+  stroke: var(--cover-accent);
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cover-badge > circle {
+  fill: var(--cover-disc);
+}
+
+.cover-mark {
+  fill: white;
+}
+
+/* Pills: saffron unless the kit asks for another surface. */
+
+.cover-pill {
+  --cover-text: var(--color-ink);
+}
+
+.cover-pill > rect {
+  fill: var(--color-saffron);
+}
+
+.cover-pill.is-white > rect {
+  fill: white;
+}
+
+.cover-pill.is-ink,
+.cover-pill.is-glass {
+  --cover-text: white;
+}
+
+.cover-pill.is-ink > rect {
+  fill: var(--color-ink);
+}
+
+.cover-pill.is-glass > rect {
+  fill: rgb(255 255 255 / 0.16);
+  stroke: rgb(255 255 255 / 0.3);
+  stroke-width: 1.5;
+}
+
+/* Bars: brand blue unless the kit asks for another fill. */
+
+.cover-bar {
+  --cover-text: white;
+}
+
+.cover-bar > rect,
+.cover-bar > circle {
+  fill: var(--color-brand);
+}
+
+.cover-bar.is-soft {
+  --cover-text: var(--color-ink);
+}
+
+.cover-bar.is-soft > rect,
+.cover-bar.is-soft > circle {
+  fill: color-mix(in srgb, var(--color-brand) 26%, white);
+}
+
+.cover-bar.is-ink > rect,
+.cover-bar.is-ink > circle {
+  fill: var(--color-ink);
+}
+
+.cover-bar.is-saffron {
+  --cover-text: var(--color-ink);
+}
+
+.cover-bar.is-saffron > rect,
+.cover-bar.is-saffron > circle {
+  fill: var(--color-saffron);
+}
