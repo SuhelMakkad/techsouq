@@ -1,0 +1,121 @@
+---
+import Monogram from '@/components/monogram.astro';
+
+const capabilities = [
+  'Company websites',
+  'Landing pages',
+  'Blogs and guides',
+  'Customer portals',
+  'Booking systems',
+  'Internal tools',
+  'Automated workflows',
+  'System integrations',
+  'Custom business software',
+];
+
+// Two rows that drift in opposite directions; each is short enough to show every item as it passes.
+const split = Math.ceil(capabilities.length / 2);
+const rows = [capabilities.slice(0, split), capabilities.slice(split)];
+---
+
+<section
+  aria-label="Examples of what we build"
+  class="marquee-band border-b border-line py-7 lg:py-9"
+>
+  <ul class="sr-only">
+    {capabilities.map((capability) => (
+      <li>{capability}</li>
+    ))}
+  </ul>
+
+  <div class="marquee" aria-hidden="true">
+    {rows.map((row, rowIndex) => (
+      <div class="marquee-row">
+        {row.map((capability, index) => (
+          <span class="marquee-item">
+            <span class={(rowIndex * split + index) % 2 === 1 ? 'text-brand-dark' : undefined}>
+              {capability}
+            </span>
+            <Monogram class="size-[0.5em] shrink-0 text-saffron" />
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* Clipped, not hidden: a hidden overflow would make this the scroller the drift is timed against. */
+  .marquee-band {
+    overflow: clip;
+  }
+
+  .marquee {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.6vw, 3rem);
+    font-weight: 500;
+
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+  }
+
+  .marquee-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    padding-inline: 1.25rem;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+
+    gap: 0.55em;
+    padding-right: 0.55em;
+    white-space: nowrap;
+  }
+
+  /*
+   * Each row slides from its first item to its last as it crosses the screen, so it only moves
+   * while the reader scrolls and nothing stays cut off. A row that already fits stays centred.
+   * Browsers without scroll-driven animations, and reduced motion, keep the wrapped list above.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .marquee-row {
+        width: max-content;
+        flex-wrap: nowrap;
+        margin-inline: auto;
+
+        animation: marquee-forward linear both;
+        animation-timeline: view();
+      }
+
+      .marquee-row:nth-child(even) {
+        animation-name: marquee-back;
+      }
+    }
+  }
+
+  @keyframes marquee-forward {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(min(0px, calc(100vw - 100%)));
+    }
+  }
+
+  @keyframes marquee-back {
+    from {
+      transform: translateX(min(0px, calc(100vw - 100%)));
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+</style>

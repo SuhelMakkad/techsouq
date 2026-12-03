@@ -3,13 +3,21 @@ import { Image } from 'astro:assets';
 import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 
-import BaseHead from '@/components/layout/base-head.astro';
-import BlogCard from '@/modules/blog/components/blog-card.astro';
-import Footer from '@/components/layout/footer.astro';
-
+import ArrowIcon from '@/components/arrow-icon.astro';
 import FormattedDate from '@/components/formatted-date.astro';
+import BaseHead from '@/components/layout/base-head.astro';
+
+import Footer from '@/components/layout/footer.astro';
 import Header from '@/components/layout/header.astro';
+import BlogCard from '@/modules/blog/components/blog-card.astro';
+
 import { readingMinutes } from '@/modules/blog/lib/posts';
+import {
+  postFeatures,
+  TOOL_ANCHOR,
+  topicSlug,
+  worksheetPath,
+} from '@/modules/blog/utils/post-features';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -21,6 +29,11 @@ const { post, headings, relatedPosts } = Astro.props;
 const { title, description, pubDate, updatedDate, category, heroImage, heroImageAlt, socialImage } =
   post.data;
 const contents = headings.filter((heading) => heading.depth === 2);
+const features = postFeatures(post.body);
+const worksheet = worksheetPath(post.body);
+
+// Matches the name on this post's card so the artwork morphs in from the list.
+const transitionName = `post-art-${post.id.replace(/[^a-z0-9]+/gi, '-')}`;
 
 const canonical = Astro.site ? new URL(`/blog/${post.id}/`, Astro.site).href : undefined;
 const home = Astro.site?.href;
@@ -83,76 +96,121 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
 
   <body>
     <Header />
+    <div class="reading-progress" aria-hidden="true"></div>
 
     <main id="main-content" tabindex="-1" class="outline-none">
-      <article class="page-container pt-10 pb-16 sm:pt-14 sm:pb-22">
-        <header class="mx-auto max-w-[980px]">
-          <nav aria-label="Breadcrumb" class="mb-10 text-xs text-muted">
-            <ol class="flex flex-wrap items-center gap-2.5">
+      <article class="pb-20 lg:pb-28">
+        <header class="page-container pt-8 lg:pt-14">
+          <nav aria-label="Breadcrumb" class="eyebrow text-muted">
+            <ol class="flex flex-wrap items-center gap-x-3">
               <li>
-                <a href="/" class="hover:text-brand">
-                  Home
+                <a href="/blog/" class="crumb">
+                  <ArrowIcon class="size-3.5 rotate-180" />
+                  All guides
                 </a>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <a href="/blog/" class="hover:text-brand">
-                  Blog
+                <a href={`/blog/?topic=${topicSlug(category)}`} class="crumb text-ink">
+                  {category}
                 </a>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" class="max-w-full truncate text-ink">
-                {title}
               </li>
             </ol>
           </nav>
 
-          <p class="eyebrow text-brand">{category}</p>
-          <h1 class="mt-5 max-w-[940px] text-[clamp(2.15rem,4.2vw,3.7rem)] leading-[1.15] font-semibold tracking-[-0.045em]">
+          <h1 class="display-heading mt-5 max-w-[62rem] text-[clamp(2.3rem,5.4vw,4.75rem)] leading-[1.03] text-balance lg:mt-9">
             {title}
           </h1>
-          <p class="mt-6 max-w-3xl text-base leading-8 text-muted sm:text-lg">{description}</p>
+          <p class="mt-6 max-w-3xl text-lg leading-8 text-muted sm:mt-7 sm:text-xl sm:leading-9">
+            {description}
+          </p>
 
-          <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
-            <span class="font-semibold text-ink">
-              By{' '}
-              <a href="/" class="hover:text-brand">
-                Techsouq
-              </a>
-            </span>
-            <FormattedDate date={pubDate} />
-            <span>{readingMinutes(post.body)} min read</span>
+          {(features.tool || worksheet) && (
+            <ul class="mt-7 flex flex-wrap gap-2" aria-label="Included with this guide">
+              {features.tool && (
+                <li>
+                  <a
+                    href={`#${TOOL_ANCHOR}`}
+                    class="chip feature-link border-brand/30 bg-brand-soft text-brand-deep"
+                  >
+                    Interactive tool
+                    <ArrowIcon class="size-3.5" direction="down" />
+                  </a>
+                </li>
+              )}
+              {worksheet && (
+                <li>
+                  <a href={worksheet} download class="chip feature-link border-field">
+                    Download worksheet
+                    <ArrowIcon class="size-3.5" direction="down" />
+                  </a>
+                </li>
+              )}
+            </ul>
+          )}
+
+          <dl class="post-meta mt-8 border-y border-line py-4 sm:py-5">
+            <div class="post-meta-item">
+              <dt class="eyebrow text-muted max-sm:sr-only">Written by</dt>
+              <dd>
+                <a href="/" class="transition-colors hover:text-brand-dark">
+                  Techsouq
+                </a>
+              </dd>
+            </div>
+
+            <div class="post-meta-item">
+              <dt class="eyebrow text-muted max-sm:sr-only">Published</dt>
+              <dd>
+                <FormattedDate date={pubDate} />
+              </dd>
+            </div>
+
             {updatedDate && (
-              <span>
-                Updated <FormattedDate date={updatedDate} />
-              </span>
+              <div class="post-meta-item">
+                <dt class="eyebrow text-muted">Updated</dt>
+                <dd>
+                  <FormattedDate date={updatedDate} />
+                </dd>
+              </div>
             )}
-          </div>
 
-          <Image
-            src={heroImage}
-            alt={heroImageAlt}
-            width={1200}
-            height={630}
-            loading="eager"
-            fetchpriority="high"
-            class="mt-10 mb-12 h-auto w-full rounded-xl border border-line sm:mb-16"
-          />
+            <div class="post-meta-item">
+              <dt class="eyebrow text-muted max-sm:sr-only">Reading time</dt>
+              <dd>{readingMinutes(post.body)} min read</dd>
+            </div>
+          </dl>
+
+          <div
+            class="mt-10 overflow-hidden rounded-[1.25rem] border border-line bg-white lg:mt-12 lg:rounded-[2rem]"
+            style={`view-transition-name: ${transitionName}`}
+          >
+            <Image
+              src={heroImage}
+              alt={heroImageAlt}
+              width={1200}
+              height={630}
+              loading="eager"
+              fetchpriority="high"
+              class="h-auto w-full"
+            />
+          </div>
         </header>
 
-        <div class="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
+        <div class="page-container mt-12 grid gap-10 lg:mt-20 lg:grid-cols-[15rem_minmax(0,45rem)] lg:justify-center lg:gap-16 xl:gap-24">
           <aside class="min-w-0">
             <nav aria-label="Table of contents" class="contents-nav">
-              <details class="rounded-lg border border-line p-5 lg:border-0 lg:p-0" open>
-                <summary class="cursor-pointer text-xs font-bold tracking-[0.1em] uppercase">
-                  In this guide
-                </summary>
-                <ol class="mt-5 space-y-3 border-l border-line text-xs leading-6">
+              <details
+                class="rounded-2xl border border-line bg-card p-5 lg:border-0 lg:bg-transparent lg:p-0"
+                open
+              >
+                <summary class="eyebrow cursor-pointer text-ink">In this guide</summary>
+                <ol class="mt-5 space-y-3 border-l border-line text-sm leading-6">
                   {contents.map(({ slug, text }) => (
                     <li>
                       <a
                         href={`#${slug}`}
-                        class="-ml-px block border-l-2 border-transparent pl-4 text-muted transition-colors hover:text-brand aria-[current=location]:border-brand aria-[current=location]:text-brand-dark"
+                        class="-ml-px block border-l-2 border-transparent pl-4 text-muted transition-colors hover:text-ink aria-[current=location]:border-brand aria-[current=location]:font-semibold aria-[current=location]:text-ink"
                       >
                         {text}
                       </a>
@@ -168,27 +226,55 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
               <slot />
             </div>
 
-            <div class="mt-12 border-t border-line pt-6 text-sm leading-7 text-muted">
-              <p class="font-semibold text-ink">Thoughtful decisions. Thoughtful builds.</p>
-              <p class="mt-2">
-                Techsouq brings design and engineering together for websites, web applications, and
-                custom software.{' '}
-                <a href="/#services" class="text-brand underline underline-offset-4">
-                  Explore our services
-                </a>
-                .
+            <aside
+              class="surface-ink mt-16 rounded-[1.75rem] p-8 sm:p-11"
+              aria-labelledby="article-cta-title"
+            >
+              <h2
+                id="article-cta-title"
+                class="display-heading text-[clamp(1.9rem,3.6vw,2.6rem)] leading-[1.08]"
+              >
+                Need help building this?
+              </h2>
+
+              <p class="mt-5 max-w-lg leading-8 text-mist">
+                Techsouq designs and builds websites, web apps and custom software. Tell us what you
+                are working on and we’ll take it from there.
               </p>
-            </div>
+
+              <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+                <a href="/#contact" class="button button-saffron">
+                  Start a project
+                  <span class="button-icon">
+                    <ArrowIcon class="size-4" direction="diagonal" />
+                  </span>
+                </a>
+
+                <a href="/#services" class="text-link text-white">
+                  See what we build <ArrowIcon class="size-4" />
+                </a>
+              </div>
+            </aside>
           </div>
         </div>
       </article>
 
-      <section aria-labelledby="related-title" class="border-t border-line bg-canvas py-16">
-        <div class="page-container max-w-[1100px]">
-          <h2 id="related-title" class="text-2xl font-semibold tracking-tight">
-            Keep thinking it through.
-          </h2>
-          <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <section
+        aria-labelledby="related-title"
+        class="border-t border-line bg-canvas py-16 lg:py-24"
+      >
+        <div class="page-container">
+          <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <h2 id="related-title" class="section-heading">
+              Related guides
+            </h2>
+
+            <a href="/blog/" class="text-link text-brand-dark">
+              All guides <ArrowIcon class="size-4" />
+            </a>
+          </div>
+
+          <div class="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
             {relatedPosts.map((related) => (
               <BlogCard post={related} />
             ))}
@@ -270,6 +356,102 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
 </script>
 
 <style>
+  .crumb {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+
+    gap: 0.5rem;
+    transition: color 0.3s;
+  }
+
+  .crumb:hover {
+    color: var(--color-brand-dark);
+  }
+
+  .feature-link {
+    min-height: 2.5rem;
+    transition: border-color 0.3s;
+  }
+
+  .feature-link:hover {
+    border-color: currentColor;
+  }
+
+  /* One compact byline on phones; labelled columns from tablets up. */
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+
+    gap: 0.25rem 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .post-meta-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .post-meta-item + .post-meta-item::before {
+    color: var(--color-muted);
+    content: '·';
+  }
+
+  @media (min-width: 40rem) {
+    .post-meta {
+      gap: 1.25rem 2.5rem;
+      font-size: 1rem;
+    }
+
+    .post-meta-item {
+      display: block;
+    }
+
+    .post-meta-item + .post-meta-item::before {
+      content: none;
+    }
+
+    .post-meta dd {
+      margin-top: 0.375rem;
+    }
+  }
+
+  /* A scroll-linked bar where the browser supports scroll timelines; otherwise it stays hidden. */
+  .reading-progress {
+    display: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reading-progress {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 50;
+
+        display: block;
+        height: 3px;
+        background: var(--color-brand);
+
+        transform-origin: left;
+        animation: reading-progress linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @keyframes reading-progress {
+    from {
+      transform: scaleX(0);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
   @media (min-width: 64rem) {
     .contents-nav {
       position: sticky;
@@ -281,9 +463,16 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
 
   .article-body {
     color: var(--color-ink);
-    font-size: 1rem;
-    line-height: 1.9;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+
     overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 40rem) {
+    .article-body {
+      font-size: 1.125rem;
+    }
   }
 
   .article-body > :global(:first-child) {
@@ -296,28 +485,44 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
     margin-block: 1.5rem;
   }
 
+  /* The opening paragraph carries the article's direct answer, so it reads as a standfirst. */
+  .article-body > :global(p:first-of-type) {
+    color: var(--color-ink);
+    font-size: 1.2em;
+    line-height: 1.6;
+
+    letter-spacing: -0.012em;
+  }
+
   .article-body > :global(h2),
   .article-body > :global(h3),
   .article-body > :global(h4) {
-    margin-top: 3rem;
     margin-bottom: 1rem;
-    font-weight: 650;
+    font-family: var(--font-display);
+    font-weight: 500;
 
-    line-height: 1.35;
-    letter-spacing: -0.025em;
-    text-wrap: pretty;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
   .article-body > :global(h2) {
-    font-size: clamp(1.5rem, 3vw, 1.85rem);
+    margin-top: 4rem;
+    border-top: 1px solid var(--color-line);
+    padding-top: 2.25rem;
+
+    font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+    font-weight: 400;
   }
 
   .article-body > :global(h3) {
-    font-size: 1.25rem;
+    margin-top: 2.75rem;
+    font-size: 1.5rem;
   }
 
   .article-body > :global(h4) {
-    font-size: 1.1rem;
+    margin-top: 2.25rem;
+    font-size: 1.25rem;
   }
 
   .article-body :global(p a),
@@ -325,7 +530,17 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
   .article-body :global(td a) {
     color: var(--color-brand-dark);
     text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.3s;
+  }
+
+  .article-body :global(p a:hover),
+  .article-body :global(li a:hover),
+  .article-body :global(td a:hover) {
+    text-decoration-color: currentColor;
   }
 
   .article-body > :global(ul) {
@@ -343,32 +558,46 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
     margin-top: 0.65rem;
   }
 
-  .article-body > :global(blockquote) {
-    margin-block: 2rem;
-    border-left: 3px solid var(--color-brand);
-    padding: 1rem 1.5rem;
+  .article-body > :global(ul li::marker),
+  .article-body > :global(ol li::marker) {
+    color: var(--color-brand);
+    font-weight: 600;
+  }
 
-    border-radius: 0 0.5rem 0.5rem 0;
-    background: var(--color-canvas);
+  .article-body > :global(blockquote) {
+    margin-block: 2.25rem;
+    border-left: 3px solid var(--color-saffron);
+    padding: 0.25rem 0 0.25rem 1.5rem;
+
+    color: var(--color-ink);
+    font-size: 1.15em;
+    font-weight: 500;
+
+    line-height: 1.55;
+    letter-spacing: -0.012em;
   }
 
   .article-body :global(p code),
   .article-body :global(li code),
   .article-body :global(td code) {
-    border-radius: 0.25rem;
-    background: var(--color-canvas);
-    padding: 0.15em 0.35em;
+    border: 1px solid var(--color-line);
+    border-radius: 0.4rem;
+    background: var(--color-card);
 
-    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    font-family: var(--font-mono);
+    font-size: 0.82em;
   }
 
   .article-body > :global(pre) {
     margin-block: 2rem;
     overflow-x: auto;
-    border-radius: 0.75rem;
+    border-radius: 1rem;
 
     padding: 1.25rem;
-    font-size: 0.85em;
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+
     line-height: 1.65;
   }
 
@@ -378,33 +607,44 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
     max-width: 100%;
     height: auto;
 
-    border-radius: 0.75rem;
+    border-radius: 1rem;
   }
 
   .article-body > :global(table) {
     display: block;
     width: 100%;
-    margin-block: 2rem;
+    margin-block: 2.25rem;
 
     overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+
     border-collapse: collapse;
-    font-size: 0.875rem;
+    background: var(--color-card);
+    font-size: 0.9375rem;
   }
 
   .article-body > :global(table th),
   .article-body > :global(table td) {
     min-width: 8rem;
     border-bottom: 1px solid var(--color-line);
-    padding: 0.9rem 1rem;
+    padding: 0.9rem 1.1rem;
 
     text-align: left;
     vertical-align: top;
-    line-height: 1.7;
+    line-height: 1.65;
+  }
+
+  .article-body > :global(table tr:last-child td) {
+    border-bottom: 0;
   }
 
   .article-body > :global(table th) {
     background: var(--color-canvas);
-    font-weight: 650;
+    font-size: 0.8125rem;
+    font-weight: 700;
+
+    letter-spacing: 0.01em;
   }
 
   .article-body > :global(table [align='right']) {
@@ -412,7 +652,7 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
   }
 
   .article-body > :global(hr) {
-    margin-block: 2.5rem;
+    margin-block: 3rem;
     border-color: var(--color-line);
   }
 </style>

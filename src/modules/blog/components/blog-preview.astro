@@ -1,39 +1,71 @@
 ---
 import ArrowIcon from '@/components/arrow-icon.astro';
 import BlogCard from '@/modules/blog/components/blog-card.astro';
-import SectionLabel from '@/components/section-label.astro';
 
 import { getPosts } from '@/modules/blog/lib/posts';
+import { postFeatures } from '@/modules/blog/utils/post-features';
 
-const posts = (await getPosts()).slice(0, 3);
+const posts = await getPosts();
+const [lead, ...recent] = posts.slice(0, 3);
+const toolCount = posts.filter((post) => postFeatures(post.body).tool).length;
 ---
 
-<section aria-labelledby="guides-title" class="border-b border-line py-20 lg:py-25">
+<section aria-labelledby="guides-title" class="py-20 lg:py-32">
   <div class="page-container">
-    <SectionLabel number="03" label="A little clarity" />
+    <div class="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+      <div data-reveal>
+        <h2 id="guides-title" class="section-heading">
+          Free guides for planning your project
+        </h2>
+      </div>
 
-    <div class="mt-7 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-      <h2 id="guides-title" class="section-heading">
-        Make a more
-        <br />
-        informed next move.
-      </h2>
-      <a
-        href="/blog/"
-        class="inline-flex min-h-11 items-center gap-3 text-xs font-semibold text-brand"
-      >
-        Explore the blog <ArrowIcon class="size-3.5" />
-      </a>
+      <div class="lg:pb-2" data-reveal style="--reveal-delay: 0.1s">
+        <p class="max-w-md text-lg leading-8 text-muted">
+          Checklists, calculators and worked examples for the questions that come up before a
+          project starts, such as what to include in a first version, or whether to buy or build.
+        </p>
+
+        <a href="/blog/" class="text-link mt-4 text-brand-dark">
+          Read all {posts.length} guides <ArrowIcon class="size-4" />
+        </a>
+      </div>
     </div>
 
-    <p class="mt-6 max-w-xl text-sm leading-7 text-muted">
-      Practical guides and useful tools for the decisions that come before a great build.
-    </p>
+    <div class="mt-12 grid gap-x-14 gap-y-12 lg:mt-20 lg:grid-cols-[1.15fr_1fr]">
+      {lead && (
+        <div data-reveal>
+          <BlogCard post={lead} size="large" />
+        </div>
+      )}
 
-    <div class="mt-10 grid gap-6 lg:grid-cols-3">
-      {posts.map((post) => (
-        <BlogCard post={post} />
-      ))}
+      <div class="flex flex-col gap-10">
+        {recent.map((post, index) => (
+          <div
+            class:list={[index > 0 && 'border-t border-line pt-10']}
+            data-reveal
+            style={`--reveal-delay: ${(index + 1) * 0.1}s`}
+          >
+            <BlogCard post={post} layout="row" />
+          </div>
+        ))}
+
+        {toolCount > 0 && (
+          <a
+            href="/blog/?topic=tools"
+            class="surface-ink group mt-auto flex items-end justify-between gap-6 rounded-[1.5rem] p-7 transition-colors duration-300 [--focus-ring:var(--color-brand)] hover:bg-brand-dark sm:p-8"
+            data-reveal
+            style="--reveal-delay: 0.3s"
+          >
+            <span class="font-display text-[1.6rem] leading-[1.15] font-medium tracking-[-0.03em]">
+              {toolCount} calculators and planners you can use right on the page.
+            </span>
+
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-saffron text-ink transition-transform duration-500 ease-out-expo group-hover:rotate-45">
+              <ArrowIcon direction="diagonal" />
+            </span>
+          </a>
+        )}
+      </div>
     </div>
   </div>
 </section>

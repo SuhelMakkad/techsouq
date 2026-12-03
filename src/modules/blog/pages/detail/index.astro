@@ -11,7 +11,13 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-const relatedPosts = (await getPosts()).filter((entry) => entry.id !== post.id).slice(0, 2);
+
+// Newest first within each group, so same-topic guides lead and recent ones fill the row.
+const others = (await getPosts()).filter((entry) => entry.id !== post.id);
+const relatedPosts = [
+  ...others.filter((entry) => entry.data.category === post.data.category),
+  ...others.filter((entry) => entry.data.category !== post.data.category),
+].slice(0, 3);
 ---
 
 <BlogPost post={post} headings={headings} relatedPosts={relatedPosts}>

@@ -10,17 +10,20 @@ Use `@/` for shared code in `src/common/`, such as `@/components/layout/header.a
 
 Follow Hostleaf's shared-code and feature-module conventions while preserving Astro's routing and content conventions:
 
-- Put shared UI in `src/common/components/`, including arrow-icon, brand, formatted-date, and section-label. Put base-head, header, and footer in `src/common/components/layout/`.
+- Put shared UI in `src/common/components/`, including arrow-icon, brand, formatted-date, and monogram. Put base-head, header, and footer in `src/common/components/layout/`. Put shared helpers in `src/common/utils/`.
 - Keep site constants in `src/common/constants/site.ts` and global styles in `src/common/styles/global.css`.
-- Implement the homepage in `src/modules/marketing/pages/landing/index.astro`; colocate approach, hero-graphic, inquiry-form, services, and service-illustration in its `components/` directory.
+- Implement the homepage in `src/modules/marketing/pages/landing/index.astro`; colocate approach, capabilities-marquee, contact, hero, hero-graphic, inquiry-form, and services in its `components/` directory. Keep the service and process photographs in `src/modules/marketing/assets/`.
+- Keep the isometric projection helpers for the hero block field in `src/modules/marketing/utils/isometric.ts`.
+- Headings use Roobert, body text uses Inter, and nothing is set in italics. Roobert is a licensed typeface: its `.woff2` files go in `src/assets/fonts/roobert/` and are picked up automatically; without them headings fall back to Figtree.
 - Keep reusable blog components in `src/modules/blog/components/`, collection and reading-time helpers in `src/modules/blog/lib/posts.ts`, and calculation or validation helpers in `src/modules/blog/utils/`.
+- Give the root element of every interactive blog tool `id="interactive-tool"` (`TOOL_ANCHOR` in `src/modules/blog/utils/post-features.ts`). The article header links to it, and a test fails when an embedded tool is missing it.
 - Implement blog pages in `src/modules/blog/pages/list/index.astro` and `src/modules/blog/pages/detail/index.astro`. Keep the article layout in the detail page's `components/blog-post.astro`.
 - Keep `src/pages/` as thin route delegates. The dynamic article route retains `getStaticPaths()` and URL parameter mapping; module pages own rendering and related-post preparation.
 - Preserve `src/content.config.ts`, `src/content/blog/`, `src/assets/blog/`, and `public/` in their existing locations. Add directories only when needed by an implementation.
 
 ## Tests
 
-Colocate calculation and validation tests under `src/modules/blog/utils/__test__/` with `.test.ts` filenames. Use relative `.ts` imports in tests for compatibility with Node's built-in test runner and TypeScript stripping. Run them with `pnpm test`.
+Colocate calculation and validation tests under each module's `utils/__test__/` directory, such as `src/modules/blog/utils/__test__/`, with `.test.ts` filenames. Use relative `.ts` imports in tests for compatibility with Node's built-in test runner and TypeScript stripping. Run them with `pnpm test`.
 
 ## Development
 
