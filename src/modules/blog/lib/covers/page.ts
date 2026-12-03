@@ -77,7 +77,7 @@ export function siteStyles(): SiteStyles {
   };
 }
 
-/** The styles a cover file carries so that it previews correctly when opened on its own. */
+/** The tokens and cover styles a cover file carries. Fonts are left out; see `coverSvg`. */
 export function standaloneStylesheet(styles: SiteStyles): string {
   return `:root {\n${styles.tokens}\n}\n\n${styles.cover}`;
 }

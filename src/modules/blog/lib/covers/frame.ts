@@ -106,7 +106,9 @@ const BACKDROP = group(
 
 /**
  * Writes a cover as a file that can be opened on its own. The site draws covers inline, where the
- * page supplies the styles and fonts; this copy carries its own styles so it previews correctly.
+ * page supplies the styles and fonts. This copy carries the colours and layout styles but not the
+ * fonts, since Roobert is licensed and must not be committed, so a preview uses whatever fonts the
+ * viewer has installed. The social PNG is the faithful rendering.
  */
 export function coverSvg(design: CoverDesign, stylesheet: string): string {
   const title = design.title.replace('\n', ' ');

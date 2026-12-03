@@ -146,6 +146,16 @@ const transitionName = `post-art-${post.id.replace(/[^a-z0-9]+/gi, '-')}`;
     outline-offset: 4px;
   }
 
+  /*
+   * The artwork can be off-screen while the title is in view, for example when focus moves back up
+   * a stacked list on a phone, so the title shows focus as well.
+   */
+  .post-card:has(.post-card-link:focus-visible) .post-card-title {
+    border-radius: 0.25rem;
+    outline: 2px solid var(--focus-ring, var(--color-brand));
+    outline-offset: 6px;
+  }
+
   .post-card-description {
     margin-top: 0.75rem;
     color: var(--color-muted);
@@ -183,13 +193,6 @@ const transitionName = `post-art-${post.id.replace(/[^a-z0-9]+/gi, '-')}`;
 
     [data-title-first] .post-card-description {
       margin-top: 1.1rem;
-    }
-
-    /* The artwork may be off-screen while the title is in view, so the title shows focus as well. */
-    [data-title-first]:has(.post-card-link:focus-visible) .post-card-title {
-      border-radius: 0.25rem;
-      outline: 2px solid var(--focus-ring, var(--color-brand));
-      outline-offset: 6px;
     }
   }
 
