@@ -1,5 +1,6 @@
 ---
 import ArrowIcon from '@/components/arrow-icon.astro';
+import { SITE_PHONE, SITE_PHONE_HREF } from '@/constants/site.ts';
 
 const googleForm = {
   responseUrl:
@@ -24,6 +25,15 @@ const inputClass =
   <div>
     <p class="font-display text-[1.75rem] leading-tight font-medium tracking-[-0.03em]">
       Start a project
+    </p>
+    <p class="mt-2 text-sm text-muted">
+      Prefer to call?{' '}
+      <a
+        href={SITE_PHONE_HREF}
+        class="font-semibold whitespace-nowrap text-brand underline underline-offset-4"
+      >
+        {SITE_PHONE}
+      </a>
     </p>
     <p class="mt-2 text-sm text-muted">All fields are required unless marked optional.</p>
   </div>
