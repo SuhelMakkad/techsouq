@@ -1,0 +1,93 @@
+---
+title: 'Can iPhone Web Push Meet Your Booking Reminder Target?'
+description: 'Use a short booking pilot to see whether iPhone web push can meet your confirmation target. Compare it with email before paying to build an app.'
+pubDate: 2026-11-30
+category: 'Product planning'
+heroImage: '../../assets/blog/iphone-web-push-booking-reminders.svg'
+heroImageAlt: 'In a batch of 100 iPhone customers, push can be sent to 48 people, leaving it short of a target of 50 confirmations.'
+socialImage: '/images/blog/iphone-web-push-booking-reminders.png'
+---
+
+An iPhone web app can send booking reminders without an App Store app. Keep your existing reminder while you test whether enough of the **customers due a reminder** actually confirm by your deadline. If an early web push reminder clears that target and your system still sends the normal email to everyone who has yet to confirm, you can use push for this job without building a native app. If an earlier email from your current system meets the same target and you have no other reason to add push, use email and skip the build.
+
+Suppose you need 50 of 100 customers to confirm. A pilot in which 80% of the people who opened the web app opted in sounds promising. If those opt-ins cover just 48 customers, even a perfect response gives you 48 confirmations. Web push falls short of the target for that send.
+
+## What customers have to do on an iPhone
+
+Web push on iPhone is available from iOS 16.4 for websites running as Home Screen web apps. Customers need to add your booking site to their Home Screen, open it as a web app, and take an action such as tapping **Enable reminders** before the app can ask for notification permission. A customer who only books through a browser tab has yet to enter that flow. On iOS 26, **Open as Web App** is on by default when adding a site, and customers can turn it off. [WebKit’s explanation of Home Screen web push](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/), [WebKit’s iOS 26 Home Screen changes](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/)
+
+Ask your developer to complete the path from a normal booking on a test iPhone. Start in a browser, add and open the web app, grant permission and send a test reminder with the web app closed. Tap it and check that it leads to the correct booking. If it fails, have the developer fix that step before you invite customers.
+
+## Count customers from the booking list
+
+Pick one recurring appointment type. Before sending setup instructions, the booking owner lists the iPhone customers due a reminder during the pilot, one booking per customer. Set a target in people and a deadline that gives staff time to act on the replies. Keep every customer on that list, including those who never open the web app or decline permission. Schedule the pilot reminder early enough for the measurement window to close before the usual email is due. Keep the usual email scheduled during the pilot. If you cannot run a separate early window for that appointment type, choose another batch or use the pilot to check setup only.
+
+At send time, count distinct customers you target through an iPhone web push subscription on record. A customer with two subscriptions still contributes one person. Then count distinct customers who use the push reminder’s link and take the **Confirm booking** action by your cutoff. Have your developer record the reminder channel, booking ID and time on the confirmation. This count leaves out anyone who gets a push alert and confirms through a different route. A dashboard’s **Delivered** count can refer to subscriptions accepted by the push service. Acceptance, display on an iPhone and a customer confirmation are separate events. [Web Push service acceptance in RFC 8030](https://www.rfc-editor.org/rfc/rfc8030.html#section-5), [OneSignal’s delivery metrics](https://documentation.onesignal.com/docs/en/push-notification-message-reports#delivery-metrics)
+
+**The number of distinct customers you can target is the most who can confirm via iPhone web push in that send.** If that ceiling is below your customer target, keep your current reminder. If the ceiling is high enough, compare the actual on-time push confirmations with your target. You can work out how much room you have by dividing the target by the number targeted. With 50 needed and 60 targeted, at least 50 of those 60 must confirm, about 83%.
+
+## The same opt-in rate can give three decisions
+
+These are fictional batches for a bike repair shop. In each row, 100 iPhone customers are due one reminder and 50 need to confirm by 30 hours before their appointments. Each early reminder goes out 48 hours before the appointment. The shop keeps its normal 24-hour email during the web push pilot. The web push batches start with no existing web push subscriptions.
+
+<table role="table" tabIndex={0} aria-label="Booking reminder pilot results">
+  <thead>
+    <tr>
+      <th scope="col">Early reminder</th>
+      <th scope="col">Opened Home Screen web app</th>
+      <th scope="col">Targeted via iPhone web push</th>
+      <th scope="col">Confirmed in time via early reminder</th>
+      <th scope="col">Decision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Web push, first batch</th>
+      <td>60</td>
+      <td>48</td>
+      <td>40</td>
+      <td>Ceiling of 48 falls short of 50</td>
+    </tr>
+    <tr>
+      <th scope="row">Web push, second batch</th>
+      <td>75</td>
+      <td>60</td>
+      <td>47</td>
+      <td>Ceiling clears 50, confirmations fall short</td>
+    </tr>
+    <tr>
+      <th scope="row">Web push, third batch</th>
+      <td>75</td>
+      <td>60</td>
+      <td>52</td>
+      <td>Confirmation target met in this batch</td>
+    </tr>
+    <tr>
+      <th scope="row">Existing email, comparable batch</th>
+      <td>—</td>
+      <td>—</td>
+      <td>54</td>
+      <td>Email meets the same target</td>
+    </tr>
+  </tbody>
+</table>
+
+In each web push row, the targeted customer count is 80% of the number who opened the Home Screen web app. The third batch and the earlier email both clear 50. If the current booking system can send email at that earlier time, the shop can meet its target without building an app. These fictional counts measure confirmations through a reminder link by the deadline. They cannot show whether adding push would cause more people to confirm or prevent missed appointments.
+
+## Choose what to keep after the pilot
+
+Measure the early email option in a separate batch with the same type of repeat customer, appointment, send lead time, cutoff and confirmation action. Some booking systems already let you change reminder timing. Square Appointments, for example, documents email and text reminders with configurable lead times on eligible setups. If existing email meets your target and push serves no separate purpose, keep email. [Square Appointments reminder settings](https://squareup.com/help/us/en/article/6729-customer-confirmations-with-square-appointments)
+
+If you have a reason to add push and it meets the target, rehearse the fallback before you make it the first reminder. Ask the booking owner to record the confirmation status of three test bookings at the cutoff. Include a confirmation time exactly at the cutoff and count it as on time. After the normal email time, compare those statuses with the email send records. The booking with an on-time push confirmation should show a skipped fallback. The booking with no subscription and the one with a subscription but no timely confirmation should each show an email send at the scheduled time. If the booking system cannot make that distinction reliably, keep the normal email on for everybody.
+
+If too few customers could be targeted, compare the counts of people who opened the web app and people targeted at send time. If few opened it, improve the instructions and run another batch. If enough opened it and too few were targeted, check where permission or subscription failed before repeating the pilot. If enough could be targeted and confirmations fell short, check that the alert and its link work on a customer’s iPhone and that the confirmation window gives them time to act. For this reminder decision, test a native app if the goal is still unmet and you have a credible way to get customers to install it. Ordinary native alerts also depend on notification authorization and settings. Use the same cohort definition and confirmation deadline for a native pilot. [Apple’s native notification authorization guide](https://developer.apple.com/documentation/UserNotifications/asking-permission-to-use-notifications)
+
+If you need to verify the email fallback first, use the [transactional email checklist](/blog/transactional-email-checklist/) to check what happened between your booking system and the customer’s inbox.
+
+## Sources and further reading
+
+Sources checked 30 November 2026.
+
+- [Apple’s guide to sending web push notifications](https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers) explains what the website and server need to support.
+- [Apple’s iPhone guide to adding a website as a web app](https://support.apple.com/en-ie/guide/iphone/iphea86e5236/27/ios/27) shows the current customer steps.
+- [OneSignal’s confirmed receipt limitations](https://documentation.onesignal.com/docs/en/confirmed-delivery#platform-limitations) explains where a provider’s device receipt evidence is unavailable.

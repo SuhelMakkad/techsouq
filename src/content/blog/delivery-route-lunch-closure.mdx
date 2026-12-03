@@ -1,0 +1,89 @@
+---
+title: 'Can Your Route Planner Handle a Customer’s Lunch Closure?'
+description: 'Test whether your delivery planner can fit unloading into one of two receiving windows. See when a manual check, a setting, or an integration change is enough.'
+pubDate: 2026-12-01
+category: 'Business systems'
+heroImage: '../../assets/blog/delivery-route-lunch-closure.svg'
+heroImageAlt: 'A 25-minute delivery starting at 11:50 runs past the noon closure. Starting at 13:00 after reopening finishes at 13:25.'
+socialImage: '/images/blog/delivery-route-lunch-closure.png'
+---
+
+A planner that checks only the start can show an 11:50 unload as on time when the receiving desk closes at noon. If the handoff lasts 25 minutes, it finishes at 12:15. Keep your current route planner if dispatch can check that every affected delivery starts and finishes in the **same** receiving window. If that check has to happen automatically, try a planner that enforces the full handoff time before commissioning a custom route planner.
+
+Put both receiving windows on one order. Treat lunch as a closure, and count the time from when the customer lets work start through unloading and any required sign-off. A van can reach the site early and wait where permitted. The time the van arrives and the time the handoff can start are separate inputs to the dispatch decision.
+
+## Check the whole handoff against one opening
+
+Suppose a fictional receiving desk accepts deliveries **11:30–12:00** or **13:00–14:00**, local time. The team must complete each handoff in one uninterrupted visit. Finishing exactly when the desk closes is acceptable for this example. Travel time and other stops determine which feasible starts the driver can reach.
+
+For a 25-minute handoff, the latest morning start is **11:35**, since 11:35 plus 25 minutes is 12:00. Hold the proposed 11:50 start. Move the stop earlier if the driver can start by 11:35, or plan an afternoon handoff from 13:00 if the rest of the route allows it. Starting at 13:00 finishes at 13:25. Keep both windows separate when entering or importing the order. One broad 11:30–14:00 window admits a 12:20 start under the receiving-hours rule, when the desk is actually closed.
+
+In a start-only planner, subtract the planned handoff duration from **each** closing time to get that window’s latest start. Keep any window whose latest start is at or after opening. When the duration equals the window’s length, there is exactly one possible start. Use it only if the customer accepts a finish at closing and your planner enforces equal start bounds. Google’s hard bounds let the earliest and latest starts be the same. [Google’s hard time window bounds](https://developers.google.com/maps/documentation/route-optimization/reference/rest/v1/ShipmentModel#timewindow)
+
+<table role="table" tabIndex={0} aria-label="Allowable service starts for a delivery with two separate receiving windows">
+  <thead>
+    <tr>
+      <th scope="col">Handoff</th>
+      <th scope="col">Morning starts</th>
+      <th scope="col">Afternoon starts</th>
+      <th scope="col">Dispatch decision</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <th scope="row">25 min</th>
+      <td>11:30–11:35</td>
+      <td>13:00–13:35</td>
+      <td>Use either window if the driver can reach it.</td>
+    </tr>
+
+    <tr>
+      <th scope="row">30 min</th>
+      <td>11:30 exactly</td>
+      <td>13:00–13:30</td>
+      <td>Use the afternoon if the driver needs any slack at the morning stop.</td>
+    </tr>
+
+    <tr>
+      <th scope="row">35 min</th>
+      <td>No morning start fits</td>
+      <td>13:00–13:25</td>
+      <td>Plan the afternoon or rebook if the route cannot reach it in time.</td>
+    </tr>
+
+    <tr>
+      <th scope="row">65 min</th>
+      <td>No morning start fits</td>
+      <td>No afternoon start fits</td>
+      <td>Hold the order and agree on a longer receiving window.</td>
+    </tr>
+
+  </tbody>
+</table>
+
+The desk is open for 90 minutes across the day. Its longest uninterrupted window is 60 minutes, so even the earliest afternoon start for the 65-minute handoff finishes at 14:05.
+
+## Look at how the planner interprets the windows
+
+**Keep the route list you already use** if dispatch can check the finish reliably on the busiest route day, including after a change in stop order. Use the original customer hours and the handoff duration. For each affected order, add the duration to the planned service start, then mark the order ready only if both times fit a single opening. If no start works with the rest of the route, show the order as held and assign someone to rebook it.
+
+**Try a full-duration setting** if dispatch needs the planner to do that check when it builds or rebuilds a route. OptimoRoute documents a **Service duration** time-window option and multiple windows on one order. Enter the original openings and the full planned handoff duration. Its **Service start time** option allows work to end after the window closes. Test the same order before committing. [OptimoRoute’s time window settings](https://help.optimoroute.com/hc/en-us/articles/28143349194772-Set-up-time-windows)
+
+**Adapt a start-only integration you already use** if it can keep both openings and enforce hard start bounds. Google’s Route Optimization API applies a delivery’s `timeWindows` to when service starts. Send the shortened start intervals for each surviving opening and keep the full planned visit duration in the model. For the 25-minute delivery, that means 11:30–11:35 and 13:00–13:35, plus a 25-minute visit duration. [Google’s time window guide](https://developers.google.com/maps/documentation/route-optimization/concepts/time-windows), [Google’s visit request reference](https://developers.google.com/maps/documentation/route-optimization/reference/rest/v1/ShipmentModel#visitrequest)
+
+If no opening survives, put the order in a dispatch exception queue before building the Google API request. A visit with no time windows has no visit-level time restriction, so submitting that visit with zero time windows can turn a 65-minute impossible handoff into an apparently schedulable stop. Vehicle and route-wide bounds still apply. Also compare the returned route to the original order list so a prefiltered order or a feasible order that could not be routed still appears as an exception. [Google’s visit request reference](https://developers.google.com/maps/documentation/route-optimization/reference/rest/v1/ShipmentModel#visitrequest), [Google’s example of skipped shipments](https://developers.google.com/maps/documentation/route-optimization/time-windows)
+
+## Run the check on one order before paying for routing
+
+Give the dispatcher one test order with the two openings above. Use a test route with no other orders, a driver who can first begin at 11:50, and enough time to finish by 14:00. Run the same order at 25, 35 and 65 minutes. At 25 minutes require a scheduled start between 13:00 and 13:35. At 35 minutes require a start between 13:00 and 13:25. At 65 minutes require the order on the dispatcher’s exception list and off the driver’s route. If you rely on an exact-start bound, make 11:30 reachable and check that a 30-minute handoff can finish at noon without allowing a later morning start.
+
+Match the same order ID across the plan and the exception list. Inspect the planned service start and finish for each scheduled result and the reason for each held order. Repeat with an order imported through your usual workflow or after changing the stop order on a representative route. Use a realistic allowance for unloading and sign-off on live schedules, and have dispatch rebook when a delay uses up the available time. If the current workflow passes and the manual effort fits your team, keep it. If an existing product passes with a setting, price that option first. If the only gap is converting your order data or surfacing held orders, [compare the cost of that integration with a full build](/blog/custom-software-vs-off-the-shelf-cost/).
+
+## Sources and further reading
+
+- [OptimoRoute time windows](https://help.optimoroute.com/hc/en-us/articles/28143349194772-Set-up-time-windows) for multiple openings and the full-duration setting.
+- [Google Route Optimization time windows](https://developers.google.com/maps/documentation/route-optimization/concepts/time-windows) and [visit request reference](https://developers.google.com/maps/documentation/route-optimization/reference/rest/v1/ShipmentModel#visitrequest) for start-time constraints and what happens when they are absent.
+- [Google’s skipped-shipment example](https://developers.google.com/maps/documentation/route-optimization/time-windows) for reading a route response with an unserved order.
+
+Sources checked on 1 December 2026. The receiving windows, durations, and outcomes are an illustrative schedule calculation based on documented settings.
