@@ -1,5 +1,9 @@
 ---
+import fallbackDisplayFont from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import textFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT } from '@/constants/site';
+import { fontFaceRules } from '@/utils/licensed-fonts';
 import '@/styles/global.css';
 
 interface Props {
@@ -12,6 +16,7 @@ interface Props {
   publishedTime?: Date;
 
   modifiedTime?: Date;
+  themeColor?: string;
 }
 
 const {
@@ -22,6 +27,7 @@ const {
   imageAlt,
   publishedTime,
   modifiedTime,
+  themeColor = '#ffffff',
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -30,11 +36,31 @@ const socialImagePath = image ?? SITE_OG_IMAGE;
 const socialImageAlt = imageAlt ?? (image === undefined ? SITE_OG_IMAGE_ALT : '');
 const socialImage =
   Astro.site && socialImagePath ? new URL(socialImagePath, Astro.site).href : undefined;
+
+// Roobert is licensed, so its files stay out of the repository. Any .woff2 placed in
+// src/assets/fonts/roobert/ is served from here; with none, headings use the fallback in the stack.
+const roobertFiles = import.meta.glob<string>('/src/assets/fonts/roobert/*.woff2', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+const roobert = fontFaceRules('Roobert', roobertFiles);
+const displayFont = roobert.preload ?? fallbackDisplayFont;
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content={themeColor} />
+
+<!-- Arms scroll reveals and the fixed header before first paint; without it the page stays static. -->
+<script is:inline>
+  document.documentElement.classList.add('js');
+</script>
+
+<link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+{roobert.css && <style is:inline set:html={roobert.css} />}
 
 <title>{title}</title>
 <meta name="description" content={description} />

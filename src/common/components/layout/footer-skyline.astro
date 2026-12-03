@@ -1,0 +1,264 @@
+---
+/**
+ * A strip of the hero's isometric blocks along the bottom of the footer, with a few white towers
+ * and one saffron block. Blocks near the pointer rise and light up. With reduced motion the strip
+ * stays still.
+ */
+---
+
+<div class="footer-skyline" data-footer-skyline aria-hidden="true">
+  <canvas class="footer-skyline-canvas"></canvas>
+</div>
+
+<style>
+  .footer-skyline {
+    position: relative;
+    height: clamp(9rem, 21vw, 19rem);
+    margin-top: 2rem;
+  }
+
+  .footer-skyline-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+</style>
+
+<script>
+  import { boxFaces, project, type Point } from '@/utils/isometric';
+
+  type Rgb = [number, number, number];
+  type Tone = { top: Rgb; left: Rgb; right: Rgb };
+
+  interface Block {
+    x: number;
+    y: number;
+    centre: Point;
+
+    base: number;
+    height: number;
+    target: number;
+
+    glow: number;
+    glowTarget: number;
+    tone: Tone;
+  }
+
+  // The hero's block colours, so the footer echoes the top of the homepage.
+  const BASE: Tone = { top: [58, 121, 255], left: [26, 82, 218], right: [15, 60, 178] };
+  const LIT: Tone = { top: [190, 213, 255], left: [92, 141, 250], right: [48, 102, 224] };
+  const WHITE: Tone = { top: [255, 255, 255], left: [208, 222, 255], right: [163, 189, 251] };
+  const SAFFRON: Tone = { top: [255, 199, 84], left: [241, 162, 44], right: [204, 131, 22] };
+
+  const ROWS = 6;
+  const GAP = 0.08;
+  const MAX_LIFT = 2;
+
+  // How quickly blocks follow their target height; higher is snappier.
+  const RESPONSE = 9;
+  const SETTLED = 0.002;
+
+  const fract = (value: number) => value - Math.floor(value);
+  const mix = (a: Rgb, b: Rgb, t: number) =>
+    `rgb(${a.map((channel, index) => Math.round(channel + (b[index] - channel) * t)).join(' ')})`;
+
+  for (const skyline of document.querySelectorAll<HTMLElement>('[data-footer-skyline]')) {
+    const canvas = skyline.querySelector('canvas');
+    const context = canvas?.getContext('2d');
+
+    if (!canvas || !context) continue;
+
+    // The whole footer is the hover area, so the blocks respond as soon as the pointer comes near.
+    const area = skyline.closest<HTMLElement>('footer') ?? skyline;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let blocks: Block[] = [];
+    let tile = 48;
+    let origin: Point = { x: 0, y: 0 };
+
+    let size = { width: 0, height: 0 };
+    let frame = 0;
+    let lastTime = 0;
+
+    const layout = () => {
+      const { width, height } = skyline.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+
+      size = { width, height };
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      tile = Math.min(88, Math.max(40, width / 17));
+      origin = { x: width / 2, y: height - ((ROWS + 1) * tile) / 4 + tile * 0.15 };
+
+      // Grid rows run across the screen, where x + y is constant. Only cells whose row and column
+      // share a parity exist, which staggers alternate rows by half a block.
+      const reach = Math.ceil(width / tile) + 2;
+      const saffronRow = 3;
+      let saffronColumn = Math.round((width * 0.12) / (tile / 2));
+
+      if ((saffronRow + saffronColumn) % 2 !== 0) saffronColumn += 1;
+
+      blocks = [];
+
+      for (let row = 0; row < ROWS; row += 1) {
+        for (let column = -reach; column <= reach; column += 1) {
+          if ((row + column) % 2 !== 0) continue;
+
+          const x = (row + column) / 2;
+          const y = (row - column) / 2;
+          const seed = fract(Math.sin(x * 127.1 + y * 311.7) * 43758.5453);
+
+          // Rolling hills across the width, a little lower towards the front rows.
+          const hill = 0.6 * (0.5 + 0.5 * Math.sin(column * 0.33 + 1.3)) * (row < 3 ? 1 : 0.6);
+          let base = 0.2 + seed * 0.45 + hill;
+          let tone = BASE;
+
+          if (row === saffronRow && column === saffronColumn) {
+            tone = SAFFRON;
+            base = 1.2;
+          } else if (seed > 0.955) {
+            tone = WHITE;
+            base = 1.3 + seed * 0.8;
+          }
+
+          const centre = project(x + 0.5, y + 0.5, 0, tile);
+
+          blocks.push({
+            x,
+            y,
+            centre: { x: centre.x + origin.x, y: centre.y + origin.y },
+            base,
+            height: base,
+            target: base,
+            glow: 0,
+            glowTarget: 0,
+            tone,
+          });
+        }
+      }
+
+      draw();
+    };
+
+    const draw = () => {
+      context.clearRect(0, 0, size.width, size.height);
+
+      for (const block of blocks) {
+        const faces = boxFaces(
+          {
+            x: block.x + GAP / 2,
+            y: block.y + GAP / 2,
+            width: 1 - GAP,
+            depth: 1 - GAP,
+            height: block.height,
+          },
+          tile,
+        );
+
+        // Only the blue blocks light up; the white towers and the saffron block keep their colour.
+        const lit = block.tone === BASE ? block.glow : 0;
+
+        for (const face of ['left', 'right', 'top'] as const) {
+          context.beginPath();
+
+          faces[face].forEach((point, index) => {
+            const method = index === 0 ? 'moveTo' : 'lineTo';
+
+            context[method](point.x + origin.x, point.y + origin.y);
+          });
+
+          context.closePath();
+          context.fillStyle = mix(block.tone[face], LIT[face], lit);
+          context.fill();
+        }
+      }
+    };
+
+    const step = (time: number) => {
+      const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 1 / 60;
+      const ease = 1 - Math.exp(-delta * RESPONSE);
+      let moving = false;
+
+      lastTime = time;
+
+      for (const block of blocks) {
+        block.height += (block.target - block.height) * ease;
+        block.glow += (block.glowTarget - block.glow) * ease;
+
+        const heightLeft = Math.abs(block.target - block.height);
+        const glowLeft = Math.abs(block.glowTarget - block.glow);
+
+        if (heightLeft > SETTLED || glowLeft > SETTLED) moving = true;
+      }
+
+      draw();
+
+      if (moving) {
+        frame = requestAnimationFrame(step);
+      } else {
+        frame = 0;
+        lastTime = 0;
+      }
+    };
+
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(step);
+    };
+
+    const raiseAround = (clientX: number, clientY: number) => {
+      const box = skyline.getBoundingClientRect();
+      const pointer = { x: clientX - box.left, y: clientY - box.top };
+      const radius = tile * 3;
+
+      for (const block of blocks) {
+        // Vertical distance counts double to match the flattened isometric plane.
+        const distance = Math.hypot(pointer.x - block.centre.x, (pointer.y - block.centre.y) * 2);
+        const near = Math.max(0, 1 - distance / radius);
+        const lift = near * near * (3 - 2 * near);
+
+        block.target = block.base + lift * MAX_LIFT;
+        block.glowTarget = lift;
+      }
+
+      wake();
+    };
+
+    const settle = () => {
+      for (const block of blocks) {
+        block.target = block.base;
+        block.glowTarget = 0;
+
+        // With reduced motion, blocks drop straight back instead of easing down.
+        if (reducedMotion.matches) {
+          block.height = block.base;
+          block.glow = 0;
+        }
+      }
+
+      wake();
+    };
+
+    area.addEventListener('pointermove', (event) => {
+      if (!reducedMotion.matches) raiseAround(event.clientX, event.clientY);
+    });
+
+    area.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch' && !reducedMotion.matches) {
+        raiseAround(event.clientX, event.clientY);
+      }
+    });
+
+    area.addEventListener('pointerup', (event) => {
+      if (event.pointerType === 'touch') settle();
+    });
+
+    area.addEventListener('pointercancel', settle);
+    area.addEventListener('pointerleave', settle);
+
+    reducedMotion.addEventListener('change', settle);
+    new ResizeObserver(layout).observe(skyline);
+  }
+</script>

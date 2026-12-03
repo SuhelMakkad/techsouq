@@ -32,7 +32,12 @@ const busyFields = [
 const exampleSlots = calculateBookingSlots(BOOKING_SLOT_EXAMPLE);
 ---
 
-<section class="slot-tool" data-booking-slot-planner aria-label="Booking slot planner">
+<section
+  id="interactive-tool"
+  class="slot-tool"
+  data-booking-slot-planner
+  aria-label="Booking slot planner"
+>
   <h3>Booking slot planner</h3>
   <p>
     Try one appointment type with one staff member and one room, using the venue’s local time. The
@@ -267,10 +272,10 @@ const exampleSlots = calculateBookingSlots(BOOKING_SLOT_EXAMPLE);
     gap: 0.9rem;
 
     margin-block: 2rem;
-    border: 1px solid #dce3ee;
+    border: 1px solid var(--color-line);
     border-radius: 1.25rem;
 
-    background: #f7f8fb;
+    background: var(--color-card);
     padding: clamp(1rem, 4vw, 1.75rem);
     color: #18202f;
 

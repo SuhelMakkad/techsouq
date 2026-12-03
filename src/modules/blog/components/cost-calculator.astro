@@ -20,7 +20,7 @@ const fields = [
 ] as const;
 ---
 
-<cost-calculator class="cost-tool">
+<cost-calculator id="interactive-tool" class="cost-tool">
   <div class="tool-heading">
     <span class="tool-kicker">Try your own numbers</span>
     <h3>What does each option really cost?</h3>
@@ -402,9 +402,9 @@ const fields = [
     margin: 2.25rem 0;
     padding: clamp(1.1rem, 3vw, 2rem);
 
-    border: 1px solid #dce4f3;
+    border: 1px solid var(--color-line);
     border-radius: 1.25rem;
-    background: #f7f8fb;
+    background: var(--color-card);
 
     color: #18202f;
     line-height: 1.5;

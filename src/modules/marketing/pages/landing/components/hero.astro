@@ -1,0 +1,55 @@
+---
+import ArrowIcon from '@/components/arrow-icon.astro';
+import HeroGraphic from '@/modules/marketing/pages/landing/components/hero-graphic.astro';
+---
+
+<section
+  aria-labelledby="hero-title"
+  class="hero surface-brand relative isolate overflow-hidden rounded-b-[2rem] lg:rounded-b-[3rem]"
+>
+  <div class="page-container flex flex-col pt-28 pb-8 lg:min-h-[min(100svh,54rem)] lg:pt-32 lg:pb-20">
+    <div class="relative z-10 lg:my-auto lg:max-w-[44rem]">
+      <h1
+        id="hero-title"
+        class="display-heading text-[clamp(2.4rem,10.4vw,4rem)] lg:text-[clamp(3.25rem,min(5.5vw,9vh),5.25rem)]"
+      >
+        <span class="block text-balance">Websites for your customers.</span>
+        <span class="block text-balance text-[#cfe0ff]">Software for your team.</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-[1.05rem] leading-8 text-white/90 lg:mt-8 lg:text-lg">
+        Techsouq designs and builds websites, web apps and custom software for startups and
+        established businesses. Bring an idea or a problem, and we’ll plan it, design it and build
+        it with you.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 lg:mt-10">
+        <a href="#contact" class="button button-saffron">
+          Start a project
+          <span class="button-icon">
+            <ArrowIcon class="size-4" direction="diagonal" />
+          </span>
+        </a>
+
+        <a href="#services" class="text-link hero-secondary">
+          See what we build <ArrowIcon class="size-4" direction="down" />
+        </a>
+      </div>
+    </div>
+
+    <HeroGraphic />
+  </div>
+</section>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(90% 70% at 78% 18%, #2a6bff 0%, transparent 62%),
+      linear-gradient(165deg, #1c58e6 0%, #164dd0 48%, #0f3db8 100%);
+  }
+
+  /* The arrow points down the page, so it should drop on hover instead of sliding sideways. */
+  .hero-secondary:hover > :global(svg) {
+    transform: translateY(0.3rem);
+  }
+</style>

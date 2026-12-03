@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import { coverArt, HEIGHT, WIDTH, type CoverDesign } from '@/modules/blog/lib/covers/frame';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  loading?: 'lazy' | 'eager';
+}
+
+const designs = import.meta.glob<CoverDesign>('/src/modules/blog/covers/*.ts', {
+  eager: true,
+  import: 'default',
+});
+
+const { post, loading = 'lazy' } = Astro.props;
+const { heroImage, heroImageAlt } = post.data;
+
+// Covers are drawn into the page so they use its fonts and colours. An article that has no design
+// yet shows the image named in its frontmatter instead.
+const design = designs[`/src/modules/blog/covers/${post.id}.ts`];
+---
+
+{design ? (
+  <svg
+    class="blog-cover"
+    viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+    role="img"
+    aria-label={heroImageAlt}
+    set:html={coverArt(design)}
+  />
+) : (
+  <Image
+    src={heroImage}
+    alt={heroImageAlt}
+    width={WIDTH}
+    height={HEIGHT}
+    loading={loading}
+    fetchpriority={loading === 'eager' ? 'high' : undefined}
+    class="aspect-[1200/630] h-auto w-full"
+  />
+)}

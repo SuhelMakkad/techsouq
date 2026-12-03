@@ -1,0 +1,59 @@
+---
+import Monogram from '@/components/monogram.astro';
+import InquiryForm from '@/modules/marketing/pages/landing/components/inquiry-form.astro';
+---
+
+<section id="contact" aria-labelledby="contact-title" class="px-2 pb-2 sm:px-3 sm:pb-3">
+  <div class="contact-panel surface-brand relative isolate overflow-hidden rounded-[2rem] py-16 lg:rounded-[3rem] lg:py-28">
+    <Monogram class="contact-mark" />
+
+    <div class="page-container grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+      <div class="flex flex-col" data-reveal>
+        <h2 id="contact-title" class="section-heading">
+          What are you
+          <span class="block">
+            working on<span class="text-saffron">?</span>
+          </span>
+        </h2>
+
+        <p class="mt-7 max-w-md text-lg leading-8 text-white/90">
+          A new idea, a tool that is holding you back, or a website that needs replacing. Tell us a
+          little about it and we’ll reply by email.
+        </p>
+
+        <div class="mt-10 border-t border-white/22 pt-6 lg:mt-auto">
+          <p class="font-display text-2xl font-medium tracking-[-0.03em]">
+            You don’t need a finished brief.
+          </p>
+          <p class="mt-2 text-white/90">A few sentences about the problem are enough to start.</p>
+        </div>
+      </div>
+
+      <div
+        class="rounded-[1.75rem] bg-paper p-6 text-ink [--focus-ring:var(--color-brand)] shadow-[0_40px_80px_-40px_rgb(8_20_70/0.7)] sm:p-9 lg:p-11"
+        data-reveal
+        style="--reveal-delay: 0.12s"
+      >
+        <InquiryForm />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-panel {
+    background:
+      radial-gradient(80% 60% at 12% 100%, #2a6bff 0%, transparent 60%),
+      linear-gradient(200deg, #1c58e6 0%, #164dd0 50%, #0f3db8 100%);
+  }
+
+  .contact-panel :global(.contact-mark) {
+    position: absolute;
+    right: -6rem;
+    bottom: -8rem;
+
+    z-index: -1;
+    width: 30rem;
+    color: rgb(255 255 255 / 0.05);
+  }
+</style>

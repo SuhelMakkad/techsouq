@@ -1,68 +1,247 @@
 ---
-import SectionLabel from '@/components/section-label.astro';
-import ServiceIllustration from '@/modules/marketing/pages/landing/components/service-illustration.astro';
+import { Image } from 'astro:assets';
 
+import ArrowIcon from '@/components/arrow-icon.astro';
+import customSoftwareImage from '@/modules/marketing/assets/service-custom-software.webp';
+import webAppImage from '@/modules/marketing/assets/service-web-app.webp';
+
+import websiteImage from '@/modules/marketing/assets/service-website.webp';
+import { getPosts } from '@/modules/blog/lib/posts';
+
+const posts = await getPosts();
+
+// Each service points at one guide that shows the kind of thinking behind it.
 const services = [
   {
-    number: '01',
-    kind: 'website' as const,
-    title: 'Websites with purpose.',
+    theme: 'plain' as const,
+    title: 'Websites',
     description:
-      'A clear story, a considered experience, and a strong first impression. Websites that help people understand you and take the next step.',
-    examples: 'Company websites · Landing pages · Content platforms',
+      'Company websites, landing pages and blogs that explain what you do and make it easy for people to get in touch. Built to load quickly and work well on phones.',
+    image: websiteImage,
+    guide: 'website-redesign-seo-checklist',
   },
   {
-    number: '02',
-    kind: 'application' as const,
-    title: 'Applications that work.',
+    theme: 'tint' as const,
+    title: 'Web apps',
     description:
-      'Turn complex tasks into intuitive experiences. Useful web applications built around the people who use them, every day.',
-    examples: 'Customer portals · SaaS products · Internal tools',
+      'Customer portals, booking systems and dashboards that people log in to and use. We help you decide what the first version needs, then build it so it is easy to use every day.',
+    image: webAppImage,
+    guide: 'customer-portal-mvp-scope',
   },
   {
-    number: '03',
-    kind: 'software' as const,
-    title: 'Software that fits.',
+    theme: 'mist' as const,
+    title: 'Custom software',
     description:
-      'When off-the-shelf gets in the way, build around your business. Connected systems and custom tools that make work flow better.',
-    examples: 'Business workflows · Integrations · Custom platforms',
+      'Tools built around the way your business already works. We replace spreadsheets and manual steps, and connect the systems you already use so nothing has to be typed in twice.',
+    image: customSoftwareImage,
+    guide: 'custom-software-vs-off-the-shelf-cost',
   },
-];
+].map((service) => ({ ...service, guide: posts.find(({ id }) => id === service.guide) }));
 ---
 
-<section id="services" aria-labelledby="services-title" class="border-t border-line py-20 lg:py-25">
+<section id="services" aria-labelledby="services-title" class="py-20 lg:py-32">
   <div class="page-container">
-    <SectionLabel number="01" label="What we do" />
-
-    <div class="mt-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-12">
-      <h2 id="services-title" class="section-heading max-w-lg">
-        Good ideas deserve
-        <br class="hidden sm:block" /> a great build.
+    <div class="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+      <h2 id="services-title" class="section-heading" data-reveal>
+        What we build
       </h2>
-      <p class="max-w-sm text-sm leading-7 text-muted">
-        From your first digital presence to the software your business runs on. We bring clarity,
-        care, and craft to every build.
+
+      <p
+        class="max-w-md text-lg leading-8 text-muted lg:pb-2"
+        data-reveal
+        style="--reveal-delay: 0.1s"
+      >
+        From a first website to the software your whole team works in. We plan it, design it and
+        build it.
       </p>
     </div>
 
-    <div class="mt-11 grid gap-5 lg:grid-cols-3">
-      {services.map((service) => (
-        <article class="flex flex-col rounded-xl border border-line bg-white p-5 transition-colors hover:border-brand/35 sm:grid sm:grid-cols-[0.8fr_1fr] sm:items-center sm:gap-6 lg:flex lg:items-stretch lg:gap-0 lg:p-6">
-          <ServiceIllustration kind={service.kind} />
+    <div class="service-stack mt-10 lg:mt-16">
+      {services.map((service, index) => (
+        <article
+          class:list={['service-card', `service-card-${service.theme}`]}
+          style={`--index: ${index}`}
+          data-reveal
+        >
+          <div class="flex flex-col p-7 sm:p-10 lg:p-14">
+            <h3 class="display-heading text-[clamp(2.25rem,4vw,3.5rem)]">{service.title}</h3>
 
-          <div class="mt-7 flex flex-1 flex-col sm:mt-0 lg:mt-7">
-            <div class="flex items-center justify-between gap-4">
-              <h3 class="text-[19px] font-semibold tracking-[-0.04em]">{service.title}</h3>
-              <span class="font-mono text-[10px] text-muted">{service.number}</span>
-            </div>
-
-            <p class="mt-3 mb-7 text-[13px] leading-[1.9] text-muted">{service.description}</p>
-            <p class="mt-auto border-t border-line pt-4 text-[10px] leading-5 font-medium text-muted">
-              {service.examples}
+            <p class="service-description mt-5 max-w-md text-[1.05rem] leading-8 lg:mt-7">
+              {service.description}
             </p>
+
+            {service.guide && (
+              <a href={`/blog/${service.guide.id}/`} class="service-guide group">
+                <span class="eyebrow service-guide-label">Related guide</span>
+
+                <span class="service-guide-title">
+                  {service.guide.data.title}
+                  <ArrowIcon class="size-4 shrink-0 transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
+                </span>
+              </a>
+            )}
+          </div>
+
+          <div class="service-art">
+            <Image
+              src={service.image}
+              alt=""
+              widths={[480, 720, 960, service.image.width]}
+              sizes="(min-width: 64rem) min(46vw, 40rem), 90vw"
+              loading="lazy"
+            />
           </div>
         </article>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .service-stack {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .service-card {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+
+    border-radius: 2rem;
+    background: var(--card-bg);
+    color: var(--color-ink);
+  }
+
+  .service-card-plain {
+    --card-bg: var(--color-card);
+    --card-border: var(--color-line);
+    --card-rule: rgb(14 20 40 / 0.14);
+  }
+
+  .service-card-tint {
+    --card-bg: #edf2ff;
+    --card-border: #d3defc;
+    --card-rule: rgb(15 55 168 / 0.2);
+  }
+
+  .service-card-mist {
+    --card-bg: var(--color-canvas);
+    --card-border: var(--color-line);
+    --card-rule: rgb(14 20 40 / 0.16);
+  }
+
+  .service-guide-label {
+    color: var(--color-brand-dark);
+  }
+
+  .service-description {
+    color: #4a5266;
+  }
+
+  .service-guide {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 2rem;
+
+    border-top: 1px solid var(--card-rule);
+    padding-top: 1.25rem;
+  }
+
+  .service-guide-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    gap: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-decoration: underline transparent;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.3s;
+  }
+
+  .service-guide:hover .service-guide-title {
+    text-decoration-color: currentColor;
+  }
+
+  /* The photograph sits in its own rounded frame, inset from the card's edge. */
+  .service-art {
+    order: -1;
+    padding: 0.625rem 0.625rem 0;
+  }
+
+  .service-art :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+
+    border-radius: 1.5rem;
+    object-fit: cover;
+  }
+
+  @media (min-width: 64rem) {
+    .service-card {
+      grid-template-columns: 1fr 1.05fr;
+      border-radius: 2.5rem;
+    }
+
+    .service-guide {
+      margin-top: auto;
+    }
+
+    .service-description {
+      margin-bottom: 2.5rem;
+    }
+
+    .service-art {
+      position: relative;
+      order: 0;
+      min-height: 28rem;
+    }
+
+    /* Out of flow, so the photograph fills whatever height the text gives the card. */
+    .service-art :global(img) {
+      position: absolute;
+      inset: 0.75rem;
+      width: calc(100% - 1.5rem);
+
+      height: calc(100% - 1.5rem);
+      aspect-ratio: auto;
+      border-radius: 1.875rem;
+    }
+  }
+
+  /* On roomy screens the cards pin and pile up like sheets on a desk as the page scrolls. */
+  @media (min-width: 64rem) and (min-height: 46rem) {
+    .service-stack {
+      gap: 2rem;
+    }
+
+    .service-card {
+      position: sticky;
+      top: calc(6.25rem + var(--index) * 1.25rem);
+      min-height: min(33rem, calc(100vh - 11rem));
+
+      box-shadow: 0 -18px 50px -30px rgb(14 20 40 / 0.35);
+    }
+
+    /*
+     * While a guide link has keyboard focus the pile lays flat: the link cannot be covered, and
+     * scrolling on still brings the next card into view. Browsers without `:has()` fall back to
+     * lifting the focused card to the front.
+     */
+    .service-stack:has(:focus-visible) .service-card {
+      position: static;
+    }
+
+    .service-card:focus-within {
+      z-index: 1;
+    }
+
+    .service-art {
+      min-height: 0;
+    }
+  }
+</style>

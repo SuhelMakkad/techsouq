@@ -1,4 +1,6 @@
 ---
+import ArrowIcon from '@/components/arrow-icon.astro';
+
 const googleForm = {
   responseUrl:
     'https://docs.google.com/forms/d/e/1FAIpQLSfarfqAQz8B0tYfhcw9bPqcGNjmEdp8b_CyID4hnY-3ymW4HA/formResponse',
@@ -15,11 +17,16 @@ const googleForm = {
 };
 
 const inputClass =
-  'mt-2.5 w-full rounded-lg border border-line bg-white px-4 py-3.5 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand';
+  'mt-2.5 w-full rounded-xl border border-field bg-white px-4 py-3.5 text-base text-ink transition-colors placeholder:text-muted hover:border-ink focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand';
 ---
 
 <form id="inquiry-form" class="space-y-6" action={googleForm.responseUrl} method="post">
-  <p class="text-sm text-muted">All fields are required unless marked optional.</p>
+  <div>
+    <p class="font-display text-[1.75rem] leading-tight font-medium tracking-[-0.03em]">
+      Start a project
+    </p>
+    <p class="mt-2 text-sm text-muted">All fields are required unless marked optional.</p>
+  </div>
 
   <div class="grid gap-6 sm:grid-cols-2">
     <div>
@@ -83,19 +90,12 @@ const inputClass =
 
   <button
     type="submit"
-    class="inline-flex min-h-13 w-full items-center justify-center gap-8 rounded-lg bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+    class="button button-brand w-full justify-between disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:justify-center"
   >
     <span data-submit-label>Send enquiry</span>
-    <svg
-      class="size-4"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.7"
-      aria-hidden="true"
-    >
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"></path>
-    </svg>
+    <span class="button-icon">
+      <ArrowIcon class="size-4" />
+    </span>
   </button>
 
   <noscript>
@@ -110,7 +110,7 @@ const inputClass =
 
   <p
     id="inquiry-status"
-    class="min-h-6 text-sm leading-6 text-ink"
+    class="min-h-6 text-sm leading-6 font-medium text-ink"
     role="status"
     aria-live="polite"
     aria-atomic="true"
