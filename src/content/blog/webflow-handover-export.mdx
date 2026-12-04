@@ -1,0 +1,93 @@
+---
+title: 'Webflow Handover: When to Transfer, Archive, or Rebuild'
+description: 'Choose the right Webflow handover. Compare a transfer to your Workspace, an archive of existing pages, and a publishing workflow that works outside Webflow.'
+pubDate: 2026-12-04
+category: 'Websites & search'
+heroImage: '../../assets/blog/webflow-handover-export.svg'
+heroImageAlt: 'Three Webflow handovers compared. Moving to your Workspace keeps Webflow, a static copy keeps existing guides and files, and a new workflow lets your team publish outside Webflow.'
+socialImage: '/images/blog/webflow-handover-export.png'
+---
+
+If your agency is leaving and you’re happy to stay on Webflow, ask it to transfer the site to your business’s Webflow Workspace. Buy a static copy if you need to leave Webflow and only need to keep the existing public guides and their required files online. If your team must still publish new guides after leaving Webflow, put the replacement publishing workflow in the quote. Ask your own editor to publish one new guide in a test environment before you accept that part of the work. [Webflow’s site ownership guidance](https://help.webflow.com/hc/en-us/articles/46084277246483-Site-ownership)
+
+Treat the code ZIP and content spreadsheet as inputs for an off-Webflow move. The staff editor, guide template and publishing step still need to be set up if you want the team to add guides. [Webflow’s code export guide](https://help.webflow.com/hc/en-us/articles/33961386739347-How-do-I-export-my-Webflow-site-code) · [Webflow’s guide to CSV export fields](https://help.webflow.com/hc/en-us/articles/33961290794771-How-do-I-import-content-into-the-Webflow-CMS)
+
+## Price the handover you need
+
+Ask the supplier to quote for the outcome your team needs. If occasional edits can wait for a maintainer, name who will make them and how they’ll release the change. A staff member who publishes every month without developer help needs a workflow their normal account can use.
+
+<table role="table" tabIndex={0} aria-label="Webflow handover options and what to verify">
+  <thead>
+    <tr>
+      <th scope="col">What you need</th>
+      <th scope="col">What to buy</th>
+      <th scope="col">Evidence to ask for</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Change agency and keep Webflow</th>
+      <td>Transfer the site to your business’s Workspace.</td>
+      <td>
+        Your owner sees the site in that Workspace and the receiving team can publish a test guide
+        through the agreed workflow.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Leave Webflow and keep old guides</th>
+      <td>
+        Put the named pages and their required files on hosting you control. Agree how any
+        occasional manual edits will be made.
+      </td>
+      <td>Each agreed page, image and download works when the old asset source is unavailable.</td>
+    </tr>
+    <tr>
+      <th scope="row">Leave Webflow and keep publishing guides</th>
+      <td>
+        Move the existing pages and files, and set up the editor, page template and publishing step
+        on the replacement.
+      </td>
+      <td>
+        Existing guides pass the same file check. Your own editor takes a fresh item from draft to
+        the test guide list and opens its new page and files.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+For a hosted transfer, ask the agency to name both Workspace types and show which transfer path it will use. Webflow documents that an eligible Freelancer or Agency Workspace can transfer an active Site plan and connected custom domain to a non-Enterprise Workspace. Other Workspace combinations can require a downgrade and republish. If the agency has only enabled client payments, the site remains in its Workspace. Have your owner verify that the project is in the business’s Workspace after acceptance, and check who controls the domain registrar account separately. [Webflow’s Workspace transfer and client payments guide](https://help.webflow.com/hc/en-us/articles/33961238786963-How-do-I-transfer-a-site-or-plan-to-another-workspace) · [Webflow’s site ownership guidance](https://help.webflow.com/hc/en-us/articles/46084277246483-Site-ownership)
+
+For a platform exit, ask for the rendered pages you intend to keep by URL. Webflow’s native code export requires a paid Workspace plan. A paid Site plan alone leaves the export option unavailable. Collection pages in the ZIP lack the content bound to Collection fields. Exporting a separate CSV gives the supplier the Collection items to work with. Its image and file fields give URLs to Webflow-hosted copies, so the supplier still has to secure copies of the required files and update their references. Webflow warns that deleting the source site breaks those links, including inline images in rich text. [Webflow’s code export guide](https://help.webflow.com/hc/en-us/articles/33961386739347-How-do-I-export-my-Webflow-site-code) · [Webflow’s guide to CSV export fields](https://help.webflow.com/hc/en-us/articles/33961290794771-How-do-I-import-content-into-the-Webflow-CMS)
+
+## Test whether the old guides can stand on their own
+
+Hold acceptance of the static copy if a required diagram or PDF still depends on the old site. A successful response for the guide tells you the page arrived. Check where the files come from while the old site is still available to copy them.
+
+In a local test of a fictional boiler company’s archive, we served `/guides/boiler-startup/` from one server, with its inline image `boiler-diagram.svg` and linked `service-sheet.pdf` on a second server. All three requests returned HTTP 200. After we stopped only the second server, the guide still returned 200 and both file connections failed. We put both files on the first server and changed the page to use `/assets/boiler-diagram.svg` and `/assets/service-sheet.pdf`. With the second server still stopped, all three returned 200 and the recovered file bytes matched the originals. The 4 December 2026 test used two local Python 3.14.6 HTTP servers and requested the files at the URLs in the page HTML. It measured the synthetic archive’s responses and file contents.
+
+Have your supplier start on the temporary site with one guide that includes an inline image and a PDF link. In Chrome DevTools’ Network panel, turn on **Disable cache** and **Preserve log**. Reload the guide and inspect the image request. Use **Request conditions** to block the old image URLs and reload again. The image should still display from a location the business will keep. [Chrome’s request blocking guide](https://developer.chrome.com/docs/devtools/request-conditions) · [Chrome’s network and cache controls](https://developer.chrome.com/docs/devtools/network/reference/)
+
+Follow the PDF link in the same tab and inspect its request and any redirects in the preserved log. Hold sign-off if the PDF uses the old source anywhere along that chain, even if it opens. Have the supplier copy any authorized files still on the old source to retained hosting, update their references and repeat both checks. The PDF should open and the image should display from retained hosting. Repeat for the pages and files named in the quote. [Chrome’s guide to recording requests across page loads](https://developer.chrome.com/docs/devtools/network/reference/)
+
+A buyer who only needs the old boiler guides can accept the static scope once the agreed pages and files pass. If the live URLs are changing, add the [old-to-new URL map](/blog/website-redesign-seo-checklist/) to the move. Enquiry forms, site search, member access and checkout need their own outcomes if the site uses them. The worked quote below covers public guides in one language. [Webflow’s code export exclusions](https://help.webflow.com/hc/en-us/articles/33961386739347-How-do-I-export-my-Webflow-site-code)
+
+## Put the next guide in the quote
+
+The fictional boiler company could send these two requirements to suppliers pricing a platform exit.
+
+- **Keep the existing guides.** Start with `/guides/boiler-startup/`. Show the guide and its inline diagram working with the old image requests blocked. Open the service-sheet PDF and show that its request chain uses only hosting we’ll keep. If the page opens but either file fails, repair the file reference before asking us to sign off on the archive. Repeat for the listed guides.
+- **Keep staff publishing.** Quote separately for our office manager to create a draft called “Annual boiler service”, attach a sample PDF and use the normal approval and publishing steps with business-controlled accounts. Show the new entry in the Guides list, verify that the title appears at the previously unused test path `/guides/annual-boiler-service/`, and open the sample PDF from that page. If the supplier still has to edit or deploy it, identify that dependency and price any changes needed for our team to publish independently.
+
+On a hosted transfer, run the publishing check on a test copy without a production domain, using the role the person will have day to day and the designated approver if the workflow has one. Webflow documents that a content editor can create Collection items and that a site can publish to a staging subdomain separately. Confirm the planned test destination before pressing Publish. Use the [software handover checklist](/blog/software-handover-checklist/) for the wider account, recovery and support checks. [Webflow’s content editor guide](https://help.webflow.com/hc/en-us/articles/33961251014931-Edit-site-content-as-a-content-editor) · [Webflow’s staging publishing guide](https://help.webflow.com/hc/en-us/articles/33961351954579-How-do-I-publish-or-unpublish-a-Webflow-site)
+
+## Sources and further reading
+
+Sources checked 4 December 2026. The boiler archive uses synthetic files. The sample scope describes proposed supplier checks.
+
+- [Webflow site ownership](https://help.webflow.com/hc/en-us/articles/46084277246483-Site-ownership)
+- [Webflow Workspace transfers and client payments](https://help.webflow.com/hc/en-us/articles/33961238786963-How-do-I-transfer-a-site-or-plan-to-another-workspace)
+- [Webflow code export contents and exclusions](https://help.webflow.com/hc/en-us/articles/33961386739347-How-do-I-export-my-Webflow-site-code)
+- [Webflow Collection CSV export and field behavior](https://help.webflow.com/hc/en-us/articles/33961290794771-How-do-I-import-content-into-the-Webflow-CMS)
+- [Webflow content editor capabilities](https://help.webflow.com/hc/en-us/articles/33961251014931-Edit-site-content-as-a-content-editor)
+- [Webflow staging publishing](https://help.webflow.com/hc/en-us/articles/33961351954579-How-do-I-publish-or-unpublish-a-Webflow-site)
+- [Chrome DevTools request blocking](https://developer.chrome.com/docs/devtools/request-conditions) and [cache controls](https://developer.chrome.com/docs/devtools/network/reference/)
