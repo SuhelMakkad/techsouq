@@ -75,7 +75,7 @@ Ask for a small operational view that a person can actually use. For each busine
 
 Use distinct states such as **pending**, **in progress**, **verified complete**, **needs correction**, and **outcome unknown**. Define what moves a job between them. An operator who resolves a job manually should record what they did and link the evidence, so the automated path can recognize that work when it resumes.
 
-Microsoft's [Power Automate resubmission guidance](https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/test-cloud-flows#resubmit-cloud-flow-runs) warns that resubmitting can repeat completed actions, including creating records or sending emails. Ask the equivalent question of any platform: does replay start at the beginning, at the failed step, or somewhere else, and which previous results does it retain?
+Microsoft's [Power Automate resubmission guidance](https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/test-cloud-flows#resubmit-cloud-flow-runs) warns that resubmitting can repeat completed actions, including creating records or sending emails. Ask the equivalent question of any platform: does replay start at the beginning, at the failed step, or somewhere else, and which previous results does it retain? If you run Classic Zaps, [budget the tasks for an outage replay](/blog/zapier-classic-replay-task-budget/) before recovering a backlog.
 
 For exceptions, name a primary owner and a backup, the hours they cover, how long a job may wait, and what happens when that limit is exceeded. Choose these times from the business consequence. This article does not prescribe a universal response target.
 

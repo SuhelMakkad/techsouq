@@ -1,0 +1,80 @@
+---
+title: 'How to Budget Classic Zap Replays After an Outage'
+description: 'Estimate how many Zapier tasks it will take to clear a Classic Zap backlog while leaving room for new work. Compare retrying failed steps with full replays.'
+pubDate: 2026-12-05
+category: 'Business systems'
+heroImage: '../../assets/blog/zapier-classic-replay-task-budget.svg'
+heroImageAlt: 'In a fictional batch of 60 Classic Zap runs, retrying the last action uses 60 tasks and replaying every step uses 180. The budget for recovery is 100 tasks.'
+socialImage: '/images/blog/zapier-classic-replay-task-budget.png'
+---
+
+After an outage, reserve enough Zapier tasks for new work through your billing reset. Use **Errored steps** for a Classic Zap run if the earlier work is still correct and the failed action is safe to repeat. On a paid plan that offers **Entire Zap**, use it only for runs that need to start again and are safe to repeat from the beginning. Add up the tasks for the chosen replays before you start the batch. Zapier counts billable actions that succeed again in a full replay, including ones that already used tasks on the original run. [Zapier’s guide to Classic Zap replay](https://help.zapier.com/hc/en-us/articles/19220226086797-What-is-replay) · [Zapier’s rules for counting tasks](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier)
+
+## Leave tasks for new work
+
+Ask the account owner for the included task allowance and billable tasks used in **Billing and usage**, under **Usage insights**. Get the reset date from the sidebar on the main Zapier page. Estimate tasks for ordinary work across the account through that reset, including other workflows and scheduled retries outside your backlog. Count scheduled retries in your backlog as recovery work so each job is budgeted once. [Zapier’s account usage guide](https://help.zapier.com/hc/en-us/articles/37717572014861-Get-usage-insights-for-your-Zap-workflows) · [Where to find your billing reset](https://help.zapier.com/hc/en-us/articles/22234171213325-Understand-your-Zapier-account)
+
+**Included tasks available for recovery = included allowance − tasks already used − tasks reserved for other work through the reset.** If the result is zero or below, there’s no included capacity available for the backlog under that forecast. The current usage total already includes billable actions that succeeded in this billing period. For the recovery estimate, count the billable actions expected to succeed during the replay.
+
+A fictional service business on a paid plan has **750 included tasks, 600 used and 50 reserved** for ordinary work through its reset. That leaves **100 tasks for recovery**. If normal work needs 70 instead of 50, the recovery budget falls to 80. Check the most recent account usage before each batch and revise the reserve when expected demand changes.
+
+## Price two ways to clear 60 failed runs
+
+The fictional business synchronizes completed service jobs across three apps. Each action updates an existing record by job ID. It marks the job complete in the dispatch tool, posts the completion date to the client record, then sets the job to ready for review in the billing tool. Assume each successful action uses one task. All 60 runs succeeded at the first two actions and errored at the last. The operator checks that those first two updates are still correct, that the billing updates are still missing, and that the jobs can safely be retried. The estimate assumes one successful recovery per job and no additional actions. [Zapier’s rules for counting tasks](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier)
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Estimated additional tasks to recover 60 fictional Classic Zap runs"
+>
+  <thead>
+    <tr>
+      <th scope="col">Replay choice</th>
+      <th scope="col">Successful actions per run</th>
+      <th scope="col">Added tasks</th>
+      <th scope="col">Against the 100-task budget</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Retry last action</th>
+      <td>1</td>
+      <td>60 × 1 = 60</td>
+      <td>40 tasks left</td>
+    </tr>
+    <tr>
+      <th scope="row">Replay entire run</th>
+      <td>3</td>
+      <td>60 × 3 = 180</td>
+      <td>80 tasks over</td>
+    </tr>
+  </tbody>
+</table>
+
+Retry the last action in this batch. The 60 retries leave 40 recovery tasks available, with the 50-task reserve for new work intact. The full replay estimate assumes the current published Zap still runs three billable actions per job.
+
+## Work out how many need a full replay
+
+If some records need an earlier action to run with corrected input, mark those records for full replay only after checking that every repeated action is safe. **Errored steps** skips previous successes and doesn’t run the original Filter or Paths steps again. **Entire Zap** starts with the stored trigger data, which you can edit if you have the required connection access, and uses the current published workflow. Adding, deleting or moving steps can prevent failed-step replay. A changed trigger app or event prevents a full replay, too. Either mode requires the Classic Zap to be turned on and the run to be within Zapier’s 60-day replay window. Full replay is available on Professional, Team and Enterprise plans. [Zapier’s replay limits](https://help.zapier.com/hc/en-us/articles/19220226086797-What-is-replay)
+
+In the fictional batch, each full replay replaces a one-task retry with a three-task run. That adds **two tasks** to the recovery estimate. Start with 60 tasks for 60 last-action retries. The budget has 40 tasks to spare, so it fits **up to 20 full replays** among the 60 jobs. At 20 full replays and 40 last-action retries, the batch uses 100 tasks. At 21 full replays and 39 last-action retries it uses **102 tasks**, two above budget. If jobs follow different paths, group them by the replay they need and the number of billable actions it will run. Multiply each group’s job count by its tasks per job, then add all the groups and compare that total with your one account-wide recovery budget.
+
+If 21 jobs need full replay, defer one of those jobs if its deadline and replay window allow, or have an operator finish it in the destination apps if those updates can be made safely. Either choice takes three tasks out of this period’s recovery batch. If all 60 must go through Zapier now and ordinary work uses all 50 reserved tasks, budget for two tasks beyond the included allowance. Ask the account owner to check the pay-per-task setting, exact rate and remaining paid capacity before approving those tasks. Zapier requires enough available tasks for either replay mode. With pay-per-task billing off, new runs are held at the plan limit. With it on, Zapier documents a combined ceiling of three times the included limit. [Zapier’s pay-per-task billing guide](https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier) · [Task capacity requirements for Classic Zap replays](https://help.zapier.com/hc/en-us/articles/19220226086797-What-is-replay) · [Zapier’s task-limit guidance](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier)
+
+## Clear one job and check the result
+
+1. In **Zap History**, have the workflow owner open one errored run and record its job ID, the last successful step and the missing action. Look up the job in the destination apps. If the billing record already has the correct status, record it as complete and remove it from the replay batch. If the result is uncertain or newer data could be overwritten, set the run aside for manual reconciliation. [Techsouq’s workflow automation checklist](/blog/workflow-automation-checklist/)
+2. Once the connection works again, take one eligible job with an unfinished update. In the editor’s run list, choose **Errored steps** if the earlier outputs are valid. For jobs approved to start over, choose **Entire Zap** and verify the input and current action path before replay. Keep jobs with scheduled retries out of the manual batch. If a scheduled retry could make an unsafe write, have the workflow owner address it in the Zap’s Autoreplay settings and check the destination before any manual repair. Zapier lets you select up to ten full replays at once, so split larger groups into batches. [Zapier’s replay procedure](https://help.zapier.com/hc/en-us/articles/8496241726989-Replay-Classic-Zap-runs) · [Zapier’s description of scheduled retries](https://help.zapier.com/hc/en-us/articles/19220226086797-What-is-replay)
+3. In the example, verify that the same job ID is now ready for review in billing, that the other records still have their approved values, and that the run shows the expected successful actions. Compare observed account usage with your remaining budget. If the write landed on the wrong record or the replay took a different route, hold the rest and reconcile before recalculating the batch.
+
+## Sources and further reading
+
+Sources checked 5 December 2026.
+
+- [Zapier’s guide to replay behavior](https://help.zapier.com/hc/en-us/articles/19220226086797-What-is-replay) covers replay modes, workflow changes, stored trigger data and the replay window.
+- [Zapier’s replay procedure](https://help.zapier.com/hc/en-us/articles/8496241726989-Replay-Classic-Zap-runs) shows how to select each mode.
+- [Zapier’s rules for counting tasks](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier) cover billable steps and plan limits.
+- [Zapier’s account usage guide](https://help.zapier.com/hc/en-us/articles/37717572014861-Get-usage-insights-for-your-Zap-workflows) describes the account’s billing-period totals.
+- [Zapier’s account guide](https://help.zapier.com/hc/en-us/articles/22234171213325-Understand-your-Zapier-account) shows where to find the billing reset date.
+- [Zapier’s pay-per-task billing guide](https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier) explains billing settings and extra charges.
+- [Techsouq’s workflow automation checklist](/blog/workflow-automation-checklist/) gives a worked example of reconciling a write with an uncertain outcome.
