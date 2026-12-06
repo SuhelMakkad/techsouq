@@ -1,0 +1,86 @@
+---
+title: 'Calendar Invitations for Bookings That Can Move'
+description: 'Choose who sends and updates calendar invitations for rescheduled bookings. Use a sample supplier clause to catch old appointments that stay on a guest’s calendar.'
+pubDate: 2026-12-06
+category: 'Product planning'
+heroImage: '../../assets/blog/calendar-invitations-for-rescheduled-bookings.svg'
+heroImageAlt: 'In a model of a move from 10:00 to 14:00, issuing only a new invitation leaves two active entries. Updating the original leaves one at 14:00.'
+socialImage: '/images/blog/calendar-invitations-for-rescheduled-bookings.png'
+---
+
+If a customer moves an appointment from 10:00 to 14:00, their calendar can still tell them to come at 10:00. For one-off bookings where customers rely on their calendars, give one organizer responsibility for sending, moving and cancelling the guest invitation. Use the booking tool’s existing invitation feature if it can carry out all three actions on the guest calendars you support. If you only need to give customers a copy of the original date, a simple Add to calendar download is enough. Put the current time and any changes in the booking page and emails, and tell customers to edit their own copies.
+
+## Choose who owns the guest’s calendar entry
+
+An imported calendar file gives the guest a copy. In Outlook.com and Outlook on the web, an event imported from an `.ics` file stays as it was when imported, even if its owner changes it. An organizer invitation can also arrive as an `.ics` attachment, so ask the supplier whether the guest receives a copy to manage themselves or a scheduling invitation the organizer can update. For example, OneCal documents a confirmation attachment that can carry new, rescheduled and cancelled invitations. It warns that guests can see duplicates if OneCal and the connected Google or Outlook calendar both send invitations. [Microsoft’s guide to importing calendars](https://support.microsoft.com/en-au/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web) · [OneCal’s invitation settings](https://docs.onecal.io/docs/booking-links/ics-invitation)
+
+Put one organizer in charge when guests need their calendar entry to follow the appointment. Use the existing invitation route if an external guest can see the correct result after confirmation, a move and cancellation. A front-desk team can cover the same job with a shared business calendar if it can make every update promptly. Use a downloadable copy if your customers already act on booking emails and you can ask them to move or remove the entry themselves. Tell them that beside the download and include the new time or cancellation status in both the booking page and the change email. Keep booking confirmations on either route and disable any second independent invitation sender. The same confirmation email can carry the organizer’s invitation if the existing setup supports it.
+
+## Follow one reschedule across both systems
+
+A new booking number alone gives you no reason to buy a second invitation route or send a new event. The booking system tracks the reservation. The invitation has its own identifier, called a UID in the iCalendar scheduling standard. Calendly, for example, documents separate original and replacement invitee records when someone reschedules. For a one-off event using the scheduling standard, an organizer can send another invitation with the original UID and a higher sequence number, which identifies a newer revision. If the organizer issues a new UID, the guest’s calendar has a separate event to add. To replace the first event, cancel its UID with a higher sequence and issue the new invitation. [Calendly’s reschedule webhook guide](https://developer.calendly.com/docs/webhooks/handling-reschedules) · [iCalendar event rescheduling](https://www.rfc-editor.org/rfc/rfc5546.html#section-3.2.2.1) · [iCalendar revision numbers](https://www.rfc-editor.org/rfc/rfc5546.html#section-2.1.4) · [iCalendar event cancellation](https://www.rfc-editor.org/rfc/rfc5546.html#section-3.2.5)
+
+In a fictional repair studio, a customer moves a Tuesday fitting from 10:00 to 14:00 in the studio’s local time. The booking system retires record B-41 and creates B-58. Both legitimate invitation paths below start with an accepted event A at 10:00. In each case the owner expects one active entry at 14:00 once the guest calendar has processed the changes.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Illustrative calendar invitation paths for a Tuesday appointment move"
+>
+  <thead>
+    <tr>
+      <th scope="col">Booking action</th>
+      <th scope="col">Message from the organizer</th>
+      <th scope="col">Active entries in the model</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Confirm B-41</th>
+      <td>Invite A, revision 0, 10:00</td>
+      <td>10:00</td>
+    </tr>
+    <tr>
+      <th scope="row">Move to B-58 and update original</th>
+      <td>Invite A, revision 1, 14:00</td>
+      <td>14:00</td>
+    </tr>
+    <tr>
+      <th scope="row">Move to B-58 and replace original</th>
+      <td>Cancel A, revision 1. Invite B, revision 0, 14:00.</td>
+      <td>14:00</td>
+    </tr>
+    <tr>
+      <th scope="row">Move to B-58 with a new invite only</th>
+      <td>Invite B, revision 0, 14:00</td>
+      <td>10:00 and 14:00</td>
+    </tr>
+    <tr>
+      <th scope="row">Cancel B-58 after either successful move</th>
+      <td>Cancel A, revision 2, if it was updated. Cancel B, revision 1, if it replaced A.</td>
+      <td>None</td>
+    </tr>
+  </tbody>
+</table>
+
+In Techsouq’s fictional one-organizer model, changing the booking number from B-41 to B-58 left one active 14:00 entry when the organizer updated event A or cancelled A and invited the guest to B. Sending B alone left both 10:00 and 14:00 active. The local replay retained the highest revision per event and counted the entries whose latest message was an invitation. To reproduce a row, start with the 10:00 invitation, apply that row’s messages, and use one of the two successful paths as the starting point for the final cancellation. The replay ran on 6 December 2026 using Python 3.14.6 and synthetic message rows. Each cancellation referred to an event already in the model, and different revisions had different numbers. Use the supplier demo to check how a real guest calendar handles invitation delivery and responses. [iCalendar message ordering and revisions](https://www.rfc-editor.org/rfc/rfc5546.html#section-2.1.5)
+
+## Put the calendar outcome in the quote
+
+Name the organizer and the booking page that shows the current reservation before you compare supplier prices. Here is the clause for the fictional repair studio.
+
+> The booking page shows the current appointment time. The studio’s booking tool sends and manages guest invitations from the front-desk calendar. On the supported guest calendar, confirm a Tuesday booking at 10:00, move it to 14:00, then cancel it. After the guest takes any required action on the invitations, show one active entry at 10:00 on confirmation, one at 14:00 after the move, and none after cancellation. Show the current time or cancellation status on the booking page and send the customer a message for each change.
+
+Have the supplier run all three actions with an external guest address on each calendar app they agree to support. Ask the tester to take any action the guest app requires, including accepting again if it asks after a move. In Google Calendar, for example, a guest can require a response before invitations appear. Ask the supplier to show the booking page and the guest calendar side by side after each action. Record the time shown, any RSVP needed, and whether the previous slot still looks like an active appointment. A visible record marked cancelled is fine if it no longer presents the time as a live appointment. If the guest sees two active entries, ask which organizer sent each and how the new booking record connects to the original event. If any state differs from the quote, have the supplier check the guest response, the outgoing invitation and the event it targets. Rerun the three actions after the fix before you accept the route. [Google Calendar’s guest invitation settings](https://support.google.com/calendar/answer/13159188?hl=en-MP)
+
+Run the same exercise with your current booking tool first. If it passes, put that configuration in the scope. If the front desk covers changes manually, use the exercise with staff on duty and name who makes the change when the usual owner is away. If a customer-managed copy is sufficient, put that responsibility beside the download and show the correct time in the reschedule message. Use the [appointment availability guide](/blog/online-booking-availability-requirements/) to decide what the booking record must reserve, and the [transactional email checklist](/blog/transactional-email-checklist/) to check how customers receive confirmation and change messages.
+
+## Sources and further reading
+
+Sources checked 6 December 2026.
+
+- [Microsoft Support on importing or subscribing to a calendar](https://support.microsoft.com/en-au/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web)
+- [OneCal’s calendar invitation documentation](https://docs.onecal.io/docs/booking-links/ics-invitation)
+- [Calendly’s guide to handling invitee reschedules](https://developer.calendly.com/docs/webhooks/handling-reschedules)
+- [RFC 5546, iCalendar scheduling methods and revisions](https://www.rfc-editor.org/rfc/rfc5546.html)
+- [Google Calendar’s invitation settings](https://support.google.com/calendar/answer/13159188?hl=en-MP)
