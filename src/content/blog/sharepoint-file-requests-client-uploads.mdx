@@ -1,0 +1,105 @@
+---
+title: 'SharePoint File Requests for Client Uploads'
+description: 'Use a SharePoint file request to collect client artwork without giving folder access. See when to require sign-in and how to confirm the copy your team can use.'
+pubDate: 2026-12-07
+category: 'Business systems'
+heroImage: '../../assets/blog/sharepoint-file-requests-client-uploads.svg'
+heroImageAlt: 'For fictional order P41, staff receive a file, confirm the exact copy with the client and release that copy to print.'
+socialImage: '/images/blog/sharepoint-file-requests-client-uploads.png'
+---
+
+Use **Request files** in SharePoint to collect client artwork without making customers sign in or giving them access to the folder. If your business allows anyone who holds the link to submit, give each job its own request and have staff confirm the exact copy with the client before releasing it to production. If only a named client account may upload and the folder must remain off-limits, use an upload-only service that enforces both rules. Emailing a SharePoint file request to a specific address still gives you a link anyone holding it can use. [Microsoft’s guide to file requests](https://support.microsoft.com/en-us/onedrive/create-a-file-request)
+
+## Choose who can upload and what they can do afterward
+
+In SharePoint for Microsoft 365, **Request files** sends uploads to the folder you choose. The request link itself gives uploaders no access to see, download, edit or delete the stored files. When people upload without signing in, Microsoft asks for a first and last name and uses the name to help label the file. Those entries are unverified. Microsoft records the account of someone who is signed in, and the same link still accepts unsigned-in submissions. Ask your Microsoft 365 admin whether **Request files** is allowed on the intended site. It requires **Anyone** links under the organization and site settings. [Microsoft’s file request behavior](https://support.microsoft.com/en-us/onedrive/create-a-file-request) · [Microsoft’s setup requirements](https://learn.microsoft.com/en-us/sharepoint/enable-file-requests)
+
+A named guest folder solves a different job. A **Specific people** link requires the named recipients to authenticate. If you give a guest **Can edit** access to a folder for collaboration, they can see and change items they can access there, including deleting them. Share only the folder intended for collaboration and keep production copies elsewhere with staff-only access. Check any permissions guests already hold through other links, groups or the parent site. Use our [permissions matrix](/blog/user-permissions-matrix/) to write down which actions the client should have. [Microsoft’s guide to sharing links](https://learn.microsoft.com/en-us/sharepoint/shareable-links-anyone-specific-people-organization) · [Microsoft’s guide to folder permissions](https://support.microsoft.com/en-us/sharepoint/sharepoint-sharing-and-permissions/share-sharepoint-files-or-folders)
+
+<table role="table" tabIndex={0} aria-label="Choosing a client file intake route">
+  <thead>
+    <tr>
+      <th scope="col">What the business allows</th>
+      <th scope="col">Intake route</th>
+      <th scope="col">What staff must check</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <th scope="row">Anyone holding the link may submit. Clients have no folder access through it.</th>
+      <td>SharePoint Request files, one request for each job's intake folder.</td>
+      <td>The job owner confirms the exact copy before using it.</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Named guests may submit and work with the files in a client folder.</th>
+      <td>A SharePoint guest folder shared with Specific people and Can edit.</td>
+      <td>The site owner checks that the guest can reach only the intended shared material. The job owner keeps the approved copy in staff-only storage.</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Only invited accounts may submit. They must have no access to see or change stored files.</th>
+      <td>An authenticated upload-only service that restricts the request to the invited accounts.</td>
+      <td>Have the supplier show that an invited account can submit and an uninvited account cannot, with no folder access through the request.</td>
+    </tr>
+
+  </tbody>
+</table>
+
+For named upload-only intake, check the tools your business has already approved against the last row before buying anything. ShareFile is one product to evaluate. Its web app offers **Send to specific people** with **Require recipients to sign in**. The separate **Get a link** option includes an audience of signed-in client contacts and employees, which is broader than the invite list for this order. Ask for a demonstration of the specific-recipient option before relying on it to limit who can submit. [ShareFile’s request options](https://docs.sharefile.com/en-us/sharefile/sharefile-app/sharefile-web/request-files)
+
+## Follow two copies of the same artwork
+
+Take a fictional sign shop that uses Microsoft 365 and allows link holders to submit ordinary artwork. The shop accepts a file for production when the client’s designated contact approves an exact proof through the usual project channel. The job owner makes one request for **order P41** with its own staff-only intake folder. Order **P42** has a separate folder and request. Each link routes to one folder, so the staff know which order the intake was set up for. A file in P41 still needs a check against the order and the client’s instructions.
+
+P41 receives two uploads both originally called `artwork.pdf`, each with a name label that matches Priya, the client’s contact. The job owner records each stored item’s staff-only file link and version beside a separate receipt reference, **R-17** or **R-18**. The links and versions let the shop retrieve the same copies later. After the shop’s usual file checks, the job owner uses those copies to generate proofs labelled with the receipt references and sends them through the existing approved proof channel. In this example the revision printed on the artwork distinguishes the two copies. Priya confirms R-18, revision C, for P41.
+
+<table role="table" tabIndex={0} aria-label="Fictional order P41 intake and release record">
+  <thead>
+    <tr>
+      <th scope="col">Stored file for P41</th>
+      <th scope="col">Evidence from the existing proof channel</th>
+      <th scope="col">Production action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <th scope="row">R-17 · artwork.pdf · revision B</th>
+      <td>Priya's approval identifies R-18.</td>
+      <td>Exclude R-17 from the print job.</td>
+    </tr>
+
+    <tr>
+      <th scope="row">R-18 · artwork.pdf · revision C</th>
+      <td>Priya confirms the proof labelled R-18 for P41.</td>
+      <td>Save the approved file version as R-18-artwork.pdf in staff-only production storage. Put R-18 and the production file link on the work order and release it to print.</td>
+    </tr>
+
+    <tr>
+      <th scope="row">Either copy if Priya replies only “Use artwork.pdf”</th>
+      <td>Both stored items match the filename in the reply.</td>
+      <td>Hold the job. Ask for confirmation of the exact proof. If the proofs don’t show a difference that matters to production, ask Priya to send a fresh copy through the approved channel and record that copy.</td>
+    </tr>
+
+  </tbody>
+</table>
+
+For a job that permits anonymous receipt, use the folder to route the upload and use approval of the exact stored copy to release the work. Record the job ID, the receipt reference with its stored file link and version, the confirmation from the contact already on the job, and the production copy staff should use. A name label and an upload notice establish too little to make that release decision. This procedure gives the shop evidence of which copy the client approved. It leaves the original uploader’s identity unverified. If the business must enforce an invited account at the moment of submission, later approval cannot meet that requirement.
+
+## Run one practice order before switching intake
+
+Have the job owner run two harmless sample files through the proposed route on a practice order with the permissions you intend to use. For a SharePoint request, use a signed-out test sender to confirm that the link accepts the sample files and gives the sender no way to see files in the folder. Have staff confirm that each copy has a separate record, the test contact can identify the intended proof, and the work order points to the matching approved version. If these checks fail or staff can release the job before approval, keep the existing approved route while you fix the handoff. Remove the SharePoint request link once the job’s intake is closed. [Microsoft’s guide to closing a request](https://support.microsoft.com/en-us/onedrive/create-a-file-request)
+
+If your policy requires named upload-only access, ask the supplier to run the practice order in a test space with an invited client account and an uninvited account. Have the invited account submit a sample and the supplier show which account the staff can see on the receipt. Have the supplier verify that the uninvited account is denied even with the request link, and that the invited account cannot list, read or change the stored files under the permissions that account will actually have. If any result misses the policy, keep the existing approved channel and ask for a different configuration or service. If you're building the intake step, use our [customer file-upload requirements](/blog/customer-file-upload-requirements/) to specify which checks a received file must pass before staff can open it.
+
+## Sources and further reading
+
+Sources checked **7 December 2026**. The comparison uses vendor documentation. The shop, orders, receipt references and production decisions are an illustrative example.
+
+- [Microsoft Support’s file request guide](https://support.microsoft.com/en-us/onedrive/create-a-file-request) covers supported upload behavior, sender labels and closing a request.
+- [Microsoft Learn’s file request setup guide](https://learn.microsoft.com/en-us/sharepoint/enable-file-requests) covers the **Anyone** link dependency and site settings.
+- [Microsoft Learn’s sharing link guide](https://learn.microsoft.com/en-us/sharepoint/shareable-links-anyone-specific-people-organization) covers named account access and overlapping permissions.
+- [Microsoft Support’s SharePoint folder sharing guide](https://support.microsoft.com/en-us/sharepoint/sharepoint-sharing-and-permissions/share-sharepoint-files-or-folders) explains what **Can edit** allows.
+- [ShareFile’s web app request guide](https://docs.sharefile.com/en-us/sharefile/sharefile-app/sharefile-web/request-files) explains direct requests and access options.
