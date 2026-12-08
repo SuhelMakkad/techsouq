@@ -77,6 +77,8 @@ Keep functional checks alongside performance checks. A fast form that cannot del
 
 A performance budget can include limits on page weight, requests, or timings. Size limits make feature tradeoffs visible, but two equally sized pages can render differently because of how their resources load. [Performance budgets 101](https://web.dev/articles/performance-budgets-101) supports using quantity limits alongside experience measurements. Its older example numbers are not the defaults used here.
 
+If a rollout introduces new catalog image sizes, [budget the Cloudflare Images transformations for the whole month](/blog/cloudflare-images-transformation-rollout/) alongside the bytes transferred on each page.
+
 Consider a fictional service business adding online booking. It chooses an **800 kB transfer ceiling** for the initial service-page view. This is an arbitrary example constraint to demonstrate the method; your ceiling should come from your content, prototype measurements, audience, and agreed experience targets.
 
 For this example, count network bytes transferred during the first ten seconds after navigation, with the browser cache disabled, no service worker controlling the page, a fixed viewport and connection profile, optional tracking declined, and no user interaction. The ten-second window is a measurement boundary, not a ten-second loading target. Count the initial third-party requests too. Record later requests and the opened widget in a separate interaction test; delaying a request beyond the window does not remove its cost to the visitor.

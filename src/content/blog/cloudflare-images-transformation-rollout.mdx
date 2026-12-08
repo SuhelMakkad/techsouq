@@ -1,0 +1,78 @@
+---
+title: 'Budget a Catalog Rollout on Cloudflare Images Free'
+description: 'Find out how many catalog photos can get new responsive sizes in one month without exceeding the Cloudflare Images Free allowance.'
+pubDate: 2026-12-08
+category: 'Websites & search'
+heroImage: '../../assets/blog/cloudflare-images-transformation-rollout.svg'
+heroImageAlt: 'A fictional Cloudflare Images rollout month has 4,000 transformations with the existing sizes, 4,800 with a 400-photo pilot and 6,400 with a full rollout, against a limit of 5,000.'
+socialImage: '/images/blog/cloudflare-images-transformation-rollout.png'
+---
+
+In a fictional catalog, either set of photo sizes fits the Cloudflare Images Free plan on its own at 4,000 transformations. Budget 6,400 if shoppers request both sets across the catalog in the month you switch. Count the old sizes already requested and add the distinct combinations you still expect through month-end. With a 5,000-transformation allowance, the store can start with 400 photos at an estimated 4,800, leaving 200 for unexpected use. [Cloudflare’s Images Free allowance](https://developers.cloudflare.com/images/pricing/#images-free)
+
+## Count what can be requested in the same month
+
+This budget is for public catalog photos stored outside Cloudflare Images and resized through Cloudflare’s transformation URLs. Count each distinct combination of a **source image and the options Cloudflare includes in its meter**. Request the same 640-pixel version of the same photo on a listing and a product page in the same month and it counts once, assuming the other settings that affect billing are identical. Cloudflare also excludes format and quality from this calculation. A browser can pick a size that suits its display from a list of sizes, so budget for the different selections visitors may make across the month. [Cloudflare’s counting rules](https://developers.cloudflare.com/images/pricing/#images-transformed) · [URL transformations](https://developers.cloudflare.com/images/optimization/transformations/url/) · [Responsive image sizes](https://developers.cloudflare.com/images/optimization/make-responsive-images/)
+
+Budget **5,000 unique transformations per account per calendar month** on Images Free. Cloudflare says new transformations return error `9422` after the limit while existing transformations in cache continue to serve. A spot check of familiar thumbnails can therefore miss a failure on a newly requested size. [Cloudflare Images account allowance](https://www.cloudflare.com/en-gb/products/images/) · [Images Free behavior](https://developers.cloudflare.com/images/pricing/#images-free)
+
+## Count the old and new sizes together
+
+Take a fictional store with **1,200 original photos**. The redesign keeps the original URLs and all counted settings except width. Its existing pages offer widths of **320, 640 and 960 pixels**. The new pages offer **360, 640 and 1,200 pixels**. Allow for all listed sizes to be requested on every eligible photo in the month, plus 400 distinct transformations elsewhere on the account.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Illustrative Cloudflare Images demand in the rollout month"
+>
+  <thead>
+    <tr>
+      <th scope="col">Release choice</th>
+      <th scope="col">Catalog count</th>
+      <th scope="col">Total with 400 elsewhere</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Keep existing sizes</th>
+      <td>1,200 photos × 3 widths = 3,600</td>
+      <td>4,000</td>
+    </tr>
+    <tr>
+      <th scope="row">Pilot on 400 photos</th>
+      <td>3,600 existing + 400 photos × 2 new widths = 4,400</td>
+      <td>4,800</td>
+    </tr>
+    <tr>
+      <th scope="row">Roll out to all photos</th>
+      <td>3,600 existing + 1,200 photos × 2 new widths = 6,000</td>
+      <td>6,400</td>
+    </tr>
+  </tbody>
+</table>
+
+The fictional store needs room for **6,400 Cloudflare Images transformations** in a full rollout month if all old and new sizes get requested. Each photo can use five distinct widths that month because 640 pixels is shared by both releases. In a later month when only the three new widths receive requests and other use holds at 400, the same store budgets **4,000**. Widths requested earlier in the rollout month still count even if you remove them from every page on launch day. If the date can move, recalculate for a new month before approving the switch. The 4,000 figure applies only if requests for the retired widths stop and the other usage stays at 400. [Cloudflare’s calendar-month counting rule](https://developers.cloudflare.com/images/pricing/#images-transformed)
+
+## Set a maximum for the first rollout
+
+In this Cloudflare Images example, **5,000 − 4,000 leaves 1,000 transformations** for the rollout. At two additional widths per photo, **500 photos** is the ceiling and leaves zero room for surprises. A 400-photo pilot uses up to 800 of those transformations and leaves **200**. If another site on the account needs 200 more, the same 400-photo pilot reaches the cap. If the redesign needs one new width per photo instead of two, the original 1,000 transformations can cover up to 1,000 photos.
+
+Give your developer the current and proposed image templates. Ask them to list the source URLs and distinct sets of counted resize settings in each template, including shared settings, and bring in usage elsewhere on the account. Start with the unique transformations already requested this calendar month. Add expected requests through month-end, deduplicating the old and new combinations. If an exact month-to-date count is unavailable, use sampled transformation analytics to find other uses by zone and configuration. Estimate an upper bound from the source images and settings those uses could request that month. The sampled request totals cannot establish your exact unique count. Set aside room for uncertain demand before dividing the available count by the new combinations per photo and rounding down. Before launching a second batch, recalculate for the actual month and include any old combinations still in use. [Cloudflare’s account transformation analytics](https://developers.cloudflare.com/changelog/post/2026-09-23-transformation-analytics/)
+
+## Choose how to serve the new sizes
+
+Keep the existing widths if they meet the redesigned page’s sharpness and transfer targets. If the sizes need to change and you must launch the full catalog together, compare Cloudflare Images Paid with generating the new files as part of publishing and serving them directly as ordinary image files. The second option suits catalogs whose publishing workflow can produce and host every required size before release. Astro, for instance, supports generating responsive formats and sizes for prerendered pages during the build. Check the build time and storage alongside the cost of paid transformations. [Cloudflare Images Paid pricing](https://developers.cloudflare.com/images/pricing/#images-paid) · [Astro’s build-time responsive images](https://docs.astro.build/en/guides/images/#responsive-image-behavior)
+
+For URL transformations with a source in the same Cloudflare zone, `onerror=redirect` can send the browser to the original if the transformation fails. Check the returned file size on a mobile page before accepting that fallback. A full-size original can break your [page transfer budget](/blog/website-performance-budget/) even if the photo appears. If the original is too heavy, use pre-generated files for the affected pages or plan enough transformation capacity before release. [Cloudflare’s redirect option and source restriction](https://developers.cloudflare.com/images/optimization/features/#onerror)
+
+## Sources and further reading
+
+Sources checked 8 December 2026.
+
+- [Cloudflare Images pricing](https://developers.cloudflare.com/images/pricing/), including the free cap, unique monthly count and paid overage rate.
+- [Cloudflare Images product overview](https://www.cloudflare.com/en-gb/products/images/), which confirms the included allowance for each account.
+- [Cloudflare’s transformation URLs](https://developers.cloudflare.com/images/optimization/transformations/url/), including the source URL and options.
+- [Cloudflare’s responsive images guide](https://developers.cloudflare.com/images/optimization/make-responsive-images/), including how browsers choose among candidate widths.
+- [Cloudflare’s image options](https://developers.cloudflare.com/images/optimization/features/#onerror), including the original-image redirect.
+- [Cloudflare’s transformation analytics release notes](https://developers.cloudflare.com/changelog/post/2026-09-23-transformation-analytics/), including what the sample-based view measures.
+- [Astro’s responsive images documentation](https://docs.astro.build/en/guides/images/#responsive-image-behavior), including generation during prerendered builds.
