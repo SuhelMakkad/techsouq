@@ -1,0 +1,116 @@
+---
+title: 'Shipping Shopify Bundles From One Warehouse'
+description: 'Work out how many fixed Shopify bundles can ship together from one warehouse, and how much stock to move without shorting another location.'
+pubDate: 2026-12-09
+category: 'Business systems'
+heroImage: '../../assets/blog/shopify-bundles-single-warehouse.svg'
+heroImageAlt: 'For a fictional order of three gift kits, both warehouses have stock for four kits pooled. Either warehouse alone can supply two.'
+socialImage: '/images/blog/shopify-bundles-single-warehouse.png'
+---
+
+Your Shopify store has enough parts for four gift kits. A customer wants three kits sent from the same warehouse. If each warehouse has parts for only two, hold the three-kit promise. Work out the most complete kits one eligible warehouse can assemble from stock available there. If the order exceeds that limit, work out which units the shipping warehouse needs and whether another site can spare them. Promise the larger order once those units have arrived and you have checked that the order goes to the stocked warehouse.
+
+This is a stock check for a bundle-only online order of one fixed recipe in Shopify’s first-party Bundles app. Shopify calculates the bundle’s inventory estimate using overall component stock. The estimate tells you how many kits the pooled stock could make. Your order still needs an eligible shop or warehouse with the full quantity, plus a shipping method and a routing setup that sends the order there. [Shopify Bundles limitations](https://help.shopify.com/en/manual/products/bundles/shopify-bundles) · [Shopify’s bundle inventory calculation](https://help.shopify.com/en/manual/products/bundles/eligibility-and-considerations) · [Shopify’s order routing guide](https://help.shopify.com/en/manual/fulfillment/setup/order-routing/setting-up-order-routing)
+
+## Find the largest order one warehouse can ship
+
+Start with the exact variants and quantities in the bundle recipe. In Shopify’s Inventory view, take a snapshot of each component’s **Available** units by location. Shopify’s Available count already excludes inventory committed to orders, set aside as Unavailable or still Incoming. Use the locations that fulfill online orders and cover the customer’s destination in the relevant component shipping profiles. If a component is untracked or set to continue selling when out of stock, Shopify leaves it out of its bundle estimate. Verify how many units of that component are free for this order after existing commitments. [Shopify’s inventory states](https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states) · [Shopify’s bundle inventory and shipping considerations](https://help.shopify.com/en/manual/products/bundles/eligibility-and-considerations) · [Shopify’s routing eligibility checks](https://help.shopify.com/en/manual/fulfillment/setup/order-routing/setting-up-order-routing)
+
+In a fictional shop, a gift kit takes **two cups and one sleeve**. Both warehouses can ship every component to the customer, the components are tracked with selling stopped at zero, and all quantities below are Available. East has five cups and three sleeves. West has four cups and two sleeves.
+
+<table role="table" tabIndex={0} aria-label="Fictional gift kit capacity by warehouse">
+  <thead>
+    <tr>
+      <th scope="col">Stock used</th>
+      <th scope="col">Cups</th>
+      <th scope="col">Sleeves</th>
+      <th scope="col">Whole kits</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">East only</th>
+      <td>5</td>
+      <td>3</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th scope="row">West only</th>
+      <td>4</td>
+      <td>2</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th scope="row">Both pooled</th>
+      <td>9</td>
+      <td>5</td>
+      <td>4</td>
+    </tr>
+  </tbody>
+</table>
+
+For each warehouse, divide available units of each component by units per kit, round down, then take the lowest result. At East, five cups make two whole pairs, and three sleeves cover three kits. The cups set East’s limit at two. Use zero whole kits for a location when any required component has zero or negative Available stock. For a bundle-only order, the **one-warehouse stock limit** is the highest of the eligible warehouse limits, or zero if none can ship to the destination. Here it is two. Pooling the nine cups and five sleeves gives the Shopify estimate of four kits. The three-kit order needs six cups and three sleeves in the same building. Neither site has that stock. [Shopify’s explanation of negative inventory](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/inventory-reports)
+
+## Move only what the other warehouse can spare
+
+If East is the intended shipping warehouse, set a target of three kits. For each component, multiply units per kit by three and subtract East’s Available stock. Any positive difference is the minimum inbound quantity of that component. Keep a verified negative Available balance in this subtraction so the transfer also covers the existing deficit. Work out what the donor can spare by subtracting the stock it needs to protect for other demand until its next replenishment. Deduct that protected stock only when it still appears as Available. If the difference is zero or less, the donor has nothing to transfer.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Minimum transfer for three fictional gift kits from East"
+>
+  <thead>
+    <tr>
+      <th scope="col">Component</th>
+      <th scope="col">Needed at East</th>
+      <th scope="col">East available</th>
+      <th scope="col">Move to East</th>
+      <th scope="col">West after move</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Cup</th>
+      <td>6</td>
+      <td>5</td>
+      <td>1</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th scope="row">Sleeve</th>
+      <td>3</td>
+      <td>3</td>
+      <td>0</td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+
+If West’s only other stock to protect before replenishment is for one more kit, send **one cup from West to East**. The donor keeps three cups and two sleeves, enough for that kit. If West needs to protect two kits, it needs all four cups and both sleeves, so the very same transfer would leave it short. Hold the transfer. Get the missing cup from another source, enforce a lower order limit, or change the offer. This is a stock calculation for one order at a stated snapshot. A two-kit limit alone cannot reserve stock against another order.
+
+If West can spare the cup, have East record the receipt and confirm six cups and three sleeves are Available before accepting three. Shopify lists units in transit as Incoming. Count only units accepted into Available stock at East. The move gives East stock for three kits and leaves West stock for one, while the combined count of cups and sleeves is unchanged. Refresh the stock check when components are sold separately or used in another offer. [Shopify’s inventory states](https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states) · [Shopify’s inventory transfer guide](https://help.shopify.com/en/manual/inventory-and-locations/inventory-transfers/creating-and-processing-transfers)
+
+## Prove the order goes to the stocked warehouse
+
+Keep the free Bundles app if the offer can use stock you already keep together and your shipping configuration passes the order checks below. Shopify’s **Minimize split fulfillments** rule can reduce splits, and Shopify can still route across locations if one site cannot complete an order. If stock will keep moving between sites and single-origin shipping is a firm promise, ask an app vendor or Shopify developer to demonstrate a rule that enforces it for your full bundle quantity and shipping destination on your Shopify plan. Shopify supports same-location constraints for specified cart lines. A custom app that uses Shopify Functions requires Shopify Plus. [Shopify’s order routing guide](https://help.shopify.com/en/manual/fulfillment/setup/order-routing/setting-up-order-routing) · [Shopify’s split shipping checks](https://help.shopify.com/en/manual/checkout-settings/split-shipping) · [Shopify’s fulfillment constraints reference](https://shopify.dev/docs/api/functions/2026-10/fulfillment-constraints) · [Shopify Functions availability](https://shopify.dev/docs/apps/build/functions)
+
+Have the fulfillment lead take the biggest quantity the offer accepts and a real destination region into an isolated test store with the relevant settings and a test payment gateway. Disable live fulfillment connections. Reset the test stock and start a fresh bundle-only cart for each case. Set the example offer’s largest order at three kits. Stock East with six cups and three sleeves and West with three cups and two sleeves. The test passes when checkout offers shipping for three kits and the resulting order assigns all six cups and three sleeves to East. Reset to the same stock and try four kits if the storefront allows that quantity. A firm one-warehouse rule should block the order because neither site has enough stock.
+
+Then restore the original split of five cups and three sleeves at East and four cups and two sleeves at West. If one-origin shipping is a firm promise, the same three-kit order should be blocked, while a two-kit order should still succeed from one eligible site. Check the assigned location and component quantities in each fulfillment, even when the order summary shows a single bundle. If checkout accepts an order that no site has the stock to ship, hold the promise until the rules or available stock change. [Shopify’s test-order guide](https://help.shopify.com/en/manual/checkout-settings/test-orders/processing-test-order) · [How Shopify shows bundle components in orders](https://help.shopify.com/en/manual/products/bundles/eligibility-and-considerations)
+
+## Sources and further reading
+
+Sources checked 9 December 2026. The gift-kit counts and transfer outcomes are derived from the fictional stock shown above.
+
+- Explains the first-party app and its overall stock estimate. [Shopify Bundles](https://help.shopify.com/en/manual/products/bundles/shopify-bundles)
+- Covers component quantities, exclusions, shipping profiles and order lines. [Shopify’s bundle eligibility and considerations](https://help.shopify.com/en/manual/products/bundles/eligibility-and-considerations)
+- Explains what Available includes. [Shopify’s inventory states](https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states)
+- Explains when overselling gives a negative Available count. [Shopify’s inventory reports guide](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/inventory-reports)
+- Explains how shipments are processed and received. [Shopify’s inventory transfer guide](https://help.shopify.com/en/manual/inventory-and-locations/inventory-transfers/creating-and-processing-transfers)
+- Covers eligibility and the rule that reduces splits. [Shopify’s order routing guide](https://help.shopify.com/en/manual/fulfillment/setup/order-routing/setting-up-order-routing)
+- Explains checkout differences and limitations. [Shopify’s split shipping guide](https://help.shopify.com/en/manual/checkout-settings/split-shipping)
+- Describes same-location rules for specified cart lines. [Shopify’s fulfillment constraints reference](https://shopify.dev/docs/api/functions/2026-10/fulfillment-constraints)
+- Covers plan restrictions for custom apps. [Shopify Functions availability](https://shopify.dev/docs/apps/build/functions)
+- Explains test payments and how to isolate live fulfillment. [Shopify’s test-order guide](https://help.shopify.com/en/manual/checkout-settings/test-orders/processing-test-order)
+- Check that customer-specific details survive the handoff into the workshop. [Techsouq’s Shopify engraving export guide](/blog/shopify-engraving-order-export/)
