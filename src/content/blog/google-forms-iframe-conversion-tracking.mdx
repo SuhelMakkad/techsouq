@@ -68,6 +68,8 @@ In the retry case, the failed save counted as a lead before a record existed. Th
 
 Have the form owner open **Responses** in Google Forms. Use the response records, or the linked spreadsheet, to count what that form received in the reporting period. If the same form also circulates by direct link, the total includes responses from people who never loaded your website. If the business wants a count of distinct enquiries, use the [website lead tracking guide](/blog/website-lead-tracking-plan/) to handle test records, spam and repeat requests. [Google Forms help on viewing and exporting responses](https://support.google.com/docs/answer/139706?hl=en)
 
+If customers also need to finish an unsubmitted form on another device, see how to [choose and test a save-and-resume option](/blog/form-save-and-resume-across-devices/).
+
 ## Change the setup when you need a match to a GA4 session
 
 A Google Forms submit trigger supplies a form response to Apps Script. The documented trigger payload gives you the response and form, but no identifier for the session on your website. For a server-side GA4 integration that uses Measurement Protocol to match an event to a specific web session, the request needs the corresponding client and session identifiers and must meet Google's timing rules. [Google Forms submit event fields](https://developers.google.com/apps-script/guides/triggers/events#form-submit_1), [GA4 web event requirements](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=gtag), [GA4 session attribution requirements](https://developers.google.com/analytics/devguides/collection/protocol/ga4/use-cases#session_attribution)

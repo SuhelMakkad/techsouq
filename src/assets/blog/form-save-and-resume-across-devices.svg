@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="blog-cover" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+<title>Who can reopen the draft?</title>
+<style>
+:root {
+--color-brand: #2061ef;
+--color-brand-dark: #164dd0;
+--color-brand-soft: #e1e9ff;
+--color-ink: #0e1428;
+--color-line: #dfe4ee;
+--color-mist: #a9b4cf;
+--color-muted: #5a6274;
+--color-saffron: #ffb938;
+--font-display: 'Roobert', 'Figtree Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Styles for blog covers. The kit in this folder draws each cover as SVG that names these classes
+ * and carries no colours or fonts of its own, so every cover follows the site's tokens. The site
+ * loads this file through global.css, and `pnpm covers` uses it to draw the social images.
+ */
+
+.blog-cover {
+  /* The blue field of the homepage hero. */
+  --cover-field-top: #1c58e6;
+  --cover-field-bottom: #0f3db8;
+  --cover-field-glow: #2a6bff;
+
+  /* Colours for anything drawn straight on the field. Cards and pills replace them below. */
+  --cover-text: white;
+  --cover-quiet: var(--color-brand-soft);
+  --cover-accent: white;
+
+  --cover-line: white;
+  --cover-rule: rgb(255 255 255 / 0.28);
+  --cover-disc: rgb(255 255 255 / 0.16);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+
+  background:
+    radial-gradient(90% 70% at 78% 18%, var(--cover-field-glow) 0%, transparent 62%),
+    linear-gradient(
+      165deg,
+      var(--cover-field-top) 0%,
+      var(--color-brand-dark) 48%,
+      var(--cover-field-bottom) 100%
+    );
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Text. Sizes are set by the kit; the letter spacing here has to match the roles in text.ts. */
+
+.cover-headline,
+.cover-figure,
+.cover-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.cover-subtitle,
+.cover-statement,
+.cover-note,
+.cover-detail,
+.cover-strong {
+  font-family: var(--font-sans);
+}
+
+.cover-headline {
+  fill: white;
+  letter-spacing: -0.035em;
+}
+
+.cover-subtitle {
+  fill: var(--color-brand-soft);
+  font-weight: 400;
+  letter-spacing: -0.011em;
+}
+
+.cover-statement {
+  fill: white;
+  font-weight: 500;
+  letter-spacing: -0.011em;
+}
+
+.cover-note {
+  fill: var(--color-brand-soft);
+  font-weight: 400;
+  letter-spacing: -0.006em;
+}
+
+.cover-figure {
+  fill: var(--cover-text);
+  letter-spacing: -0.04em;
+}
+
+.cover-title {
+  fill: var(--cover-text);
+  letter-spacing: -0.03em;
+}
+
+.cover-detail {
+  fill: var(--cover-quiet);
+  font-weight: 400;
+  letter-spacing: -0.011em;
+}
+
+.cover-strong {
+  fill: var(--cover-text);
+  font-weight: 600;
+  letter-spacing: -0.011em;
+}
+
+.blog-cover .is-quiet {
+  fill: var(--cover-quiet);
+}
+
+/* Cards: a face over a shaded lower edge, lit like the towers in the hero. */
+
+.cover-slab-face {
+  fill: white;
+}
+
+.cover-slab-edge {
+  fill: color-mix(in srgb, var(--color-brand) 41%, white);
+}
+
+.cover-slab.is-white {
+  --cover-text: var(--color-ink);
+  --cover-quiet: var(--color-muted);
+  --cover-accent: var(--color-brand);
+
+  --cover-line: var(--color-ink);
+  --cover-rule: var(--color-line);
+  --cover-disc: var(--color-brand-soft);
+}
+
+.cover-slab.is-ink {
+  --cover-text: white;
+  --cover-quiet: var(--color-mist);
+  --cover-accent: white;
+
+  --cover-line: white;
+  --cover-rule: rgb(255 255 255 / 0.16);
+  --cover-disc: rgb(255 255 255 / 0.14);
+}
+
+.cover-slab.is-ink > .cover-slab-face {
+  fill: var(--color-ink);
+}
+
+.cover-slab.is-ink > .cover-slab-edge {
+  fill: color-mix(in srgb, var(--color-ink) 55%, black);
+}
+
+.cover-slab.is-saffron {
+  --cover-text: var(--color-ink);
+  --cover-quiet: color-mix(in srgb, var(--color-ink) 80%, var(--color-saffron));
+  --cover-accent: var(--color-ink);
+
+  --cover-line: var(--color-ink);
+  --cover-rule: rgb(14 20 40 / 0.2);
+  --cover-disc: rgb(255 255 255 / 0.5);
+}
+
+.cover-slab.is-saffron > .cover-slab-face {
+  fill: var(--color-saffron);
+}
+
+.cover-slab.is-saffron > .cover-slab-edge {
+  fill: color-mix(in srgb, var(--color-saffron) 72%, #7a3200);
+}
+
+.cover-slab.is-glass > .cover-slab-face {
+  fill: rgb(255 255 255 / 0.13);
+  stroke: rgb(255 255 255 / 0.3);
+  stroke-width: 1.5;
+}
+
+/* Connectors, rules and icons. */
+
+.cover-line {
+  fill: none;
+  stroke: var(--cover-line);
+  stroke-width: 2.5;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cover-line.is-dashed {
+  stroke-dasharray: 1 9;
+}
+
+.cover-rule {
+  fill: none;
+  stroke: var(--cover-rule);
+  stroke-width: 1.5;
+}
+
+.cover-marker {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+
+  stroke-dasharray: 1 8;
+  stroke-linecap: round;
+}
+
+.cover-icon {
+  fill: none;
+  stroke: var(--cover-accent);
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cover-badge > circle {
+  fill: var(--cover-disc);
+}
+
+.cover-mark {
+  fill: white;
+}
+
+/* Pills: saffron unless the kit asks for another surface. */
+
+.cover-pill {
+  --cover-text: var(--color-ink);
+}
+
+.cover-pill > rect {
+  fill: var(--color-saffron);
+}
+
+.cover-pill.is-white > rect {
+  fill: white;
+}
+
+.cover-pill.is-ink,
+.cover-pill.is-glass {
+  --cover-text: white;
+}
+
+.cover-pill.is-ink > rect {
+  fill: var(--color-ink);
+}
+
+.cover-pill.is-glass > rect {
+  fill: rgb(255 255 255 / 0.16);
+  stroke: rgb(255 255 255 / 0.3);
+  stroke-width: 1.5;
+}
+
+/* Bars: brand blue unless the kit asks for another fill. */
+
+.cover-bar {
+  --cover-text: white;
+}
+
+.cover-bar > rect,
+.cover-bar > circle {
+  fill: var(--color-brand);
+}
+
+.cover-bar.is-soft {
+  --cover-text: var(--color-ink);
+}
+
+.cover-bar.is-soft > rect,
+.cover-bar.is-soft > circle {
+  fill: color-mix(in srgb, var(--color-brand) 26%, white);
+}
+
+.cover-bar.is-ink > rect,
+.cover-bar.is-ink > circle {
+  fill: var(--color-ink);
+}
+
+.cover-bar.is-saffron {
+  --cover-text: var(--color-ink);
+}
+
+.cover-bar.is-saffron > rect,
+.cover-bar.is-saffron > circle {
+  fill: var(--color-saffron);
+}
+</style>
+<defs>
+<linearGradient id="cover-field" x1="0.42" y1="0" x2="0.58" y2="1">
+<stop offset="0" style="stop-color: var(--cover-field-top)"/>
+<stop offset="0.48" style="stop-color: var(--color-brand-dark)"/>
+<stop offset="1" style="stop-color: var(--cover-field-bottom)"/>
+</linearGradient>
+<radialGradient id="cover-glow" cx="0.78" cy="0.18" r="0.7">
+<stop offset="0" style="stop-color: var(--cover-field-glow)"/>
+<stop offset="0.62" style="stop-color: var(--cover-field-glow); stop-opacity: 0"/>
+</radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#cover-field)"/>
+<rect width="1200" height="630" fill="url(#cover-glow)"/>
+<g class="cover-mark" transform="translate(1090 58) scale(0.0575)">
+<path d="M80 356.58V272c0-35 20-66 52-82L400 56q32-16 64 0l106.53 53.27a12 12 0 0 1 0 21.46L97.37 367.32A12 12 0 0 1 80 356.58Z"/>
+<path d="m86.63 436.68 184-92A12 12 0 0 1 288 355.42v257.16a12 12 0 0 1-17.37 10.74L132 554c-32-16-52-47-52-82v-24.58a12 12 0 0 1 6.63-10.74Z"/>
+<path d="m406.63 276.68 40.17-20.08q25.2-12.6 50.4 1.26L668 351.8c32 17.6 52 48.2 52 84.2v132c0 32-18 57-48 72L456 748q-24 12-48 0l-1.37-.68A12 12 0 0 1 400 736.58V287.42a12 12 0 0 1 6.63-10.74Z"/>
+</g>
+<text class="cover-headline" x="62" y="111.6" font-size="68">Who can reopen the draft?</text>
+<text class="cover-subtitle" x="64" y="158" font-size="28">Expected results with email verification.</text>
+<text class="cover-note" x="64" y="574" font-size="22">The second recipient has access only to a different inbox.</text>
+<g class="cover-slab is-ink">
+<rect class="cover-slab-edge" y="277.1" x="64" width="522" height="178.8" rx="20"/>
+<rect class="cover-slab-face" y="270.1" x="64" width="522" height="178.8" rx="20"/>
+<text class="cover-strong" x="94" y="324.8" font-size="24">Applicant</text>
+<path class="cover-rule" d="M94 356.1H556"/>
+<text class="cover-title" x="94" y="416.9" font-size="44">Answers restored</text>
+</g>
+<g class="cover-slab is-white">
+<rect class="cover-slab-edge" y="277.1" x="614" width="522" height="178.8" rx="20"/>
+<rect class="cover-slab-face" y="270.1" x="614" width="522" height="178.8" rx="20"/>
+<text class="cover-strong" x="644" y="324.8" font-size="24">Second recipient</text>
+<path class="cover-rule" d="M644 356.1H1106"/>
+<text class="cover-title" x="644" y="416.9" font-size="44">Draft stays closed</text>
+</g>
+</svg>

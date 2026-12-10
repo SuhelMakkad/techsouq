@@ -1,0 +1,121 @@
+---
+title: 'Save and Resume for Forms Customers Start on Their Phone'
+description: 'Compare four form builders for phone-to-laptop draft recovery. Choose when to use a shareable resume link and when to require email verification.'
+pubDate: 2026-12-10
+category: 'Product planning'
+heroImage: '../../assets/blog/form-save-and-resume-across-devices.svg'
+heroImageAlt: 'Expected results for a fictional form with email verification. The applicant can restore the draft using their inbox. A recipient with just the forwarded link and a different inbox cannot open it.'
+socialImage: '/images/blog/form-save-and-resume-across-devices.png'
+---
+
+For a form customers start on a phone and finish on a laptop, choose a save-and-resume option that restores answers in a fresh browser. Keep Google Forms if customers can use the same Google Account on both devices. If they need to skip the form vendor’s account step, try the guest draft link in Jotform Classic when your business accepts access by link. If a forwarded link must leave the answers hidden, shortlist Cognito Forms Team with Guest Access. Guests can use an emailed code without creating a Cognito account. Before committing, check that the blank form opens publicly and that the saved answers open for the applicant but stay hidden from a recipient who has only the link and a different inbox. [Google Forms autosave](https://support.google.com/docs/answer/10952360?hl=en) · [Jotform Classic draft links](https://www.jotform.com/help/227-how-to-enable-autofill-on-forms/) · [Cognito Forms guest verification](https://www.cognitoforms.com/support/534/guest-access/adding-guests/sharing-authenticated-links) · [Guest Access FAQ](https://www.cognitoforms.com/support/faq/tags/guest-access)
+
+## Set the rules for one application
+
+A fictional wholesaler asks a retailer to fill out a two-page trade account application. The owner starts from a public link on a phone, enters **CEDAR-47** as the store reference, then stops to look up the shipping details. The owner needs seven days to finish on a laptop and is willing to save before closing the form. This example uses ordinary text fields and one applicant. If the wholesaler only needs the store name and a contact address to start, it can gather the rest with staff follow-up and use the short form it already has.
+
+For the full application, decide what the owner should need on the laptop. If an existing Google login is acceptable, the owner can use the original form URL. If the wholesaler accepts a link anyone holding it can use, a copyable draft URL avoids asking the customer to create a vendor account. If the wholesaler wants to protect the saved answers from a forwarded link, keep the blank form public and require separate proof of access to the applicant’s inbox before restoring the draft. The permission to start a new application and the permission to read an existing one are separate requirements.
+
+## Compare the same draft across four form builders
+
+Apply the same case to the hosted browser version of each product. The outcomes below are Techsouq’s comparison of the documented routes for this example. Choose the route that fits your requirements and demonstrate it on the plan and settings you intend to use. On a narrow screen, focus the table and use the arrow keys to see the last column.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Documented draft recovery from phone to laptop across four form builders"
+>
+  <thead>
+    <tr>
+      <th scope="col">Save option</th>
+      <th scope="col">What brings back CEDAR-47 on the laptop?</th>
+      <th scope="col">What if a different person gets the same URL?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Tally · Save answers for later</th>
+      <td>
+        The draft lives in the phone’s browser. Reopening there can recover it. A clean laptop
+        browser has no access to those saved answers.
+      </td>
+      <td>
+        The form URL carries none of the phone’s draft answers.{' '}
+        <a href="https://tally.so/help/form-settings">Tally’s form settings</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Google Forms · Autosave</th>
+      <td>
+        Open the original form URL in the same Google Account. Check for Draft saved on the phone
+        first. Autosave must be on, and the phone needs an internet connection.
+      </td>
+      <td>
+        A different Google Account can start its own response if it has form access. Draft recovery
+        uses the account that saved the answers.{' '}
+        <a href="https://support.google.com/docs/answer/10952360?hl=en">Google’s autosave help</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Jotform Classic · Guest draft link</th>
+      <td>
+        Click Save, skip account creation, and copy or email the draft link. Open that draft link on
+        the laptop. Use Save again after any new edits you want to keep.
+      </td>
+      <td>
+        Treat the guest draft link as transferable when choosing this option. Jotform describes it
+        as shareable.{' '}
+        <a href="https://www.jotform.com/help/227-how-to-enable-autofill-on-forms/">
+          Jotform’s setup and guest path
+        </a>{' '}
+        ·{' '}
+        <a href="https://www.jotform.com/answers/862875-how-to-allow-users-to-continue-filling-the-form-on-a-later-data-and-different-devices">
+          Jotform’s cross-device instructions
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Cognito Forms · Guest-verified Save &amp; Resume</th>
+      <td>
+        With Guest Access and authentication enabled for Save &amp; Resume, use the resume URL and
+        enter the one-time code sent to the applicant’s inbox.
+      </td>
+      <td>
+        Expect the saved answers to stay hidden from someone who has the URL and access only to a
+        different inbox. Confirm this in the demonstration.{' '}
+        <a href="https://www.cognitoforms.com/support/534/guest-access/adding-guests/sharing-authenticated-links">
+          Cognito Forms’ guest authentication
+        </a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+Check the return window before you tell customers how long they have. Google Forms documents 30 days for an autosaved draft while the respondent retains access to the form. Jotform’s Classic help says unsubmitted drafts are deleted after two months. Cognito Forms lets the owner set when a resume link expires, measured from the initial save. Set the link to last 14 days in this example so it still works after seven full days. For whichever route you choose, keep a second fictional draft unsubmitted and try reopening it after seven full days before promising that window. [Google Forms draft limits](https://support.google.com/docs/answer/10952360?hl=en) · [Jotform’s draft retention and layout limits](https://www.jotform.com/help/227-how-to-enable-autofill-on-forms/) · [Cognito Forms’ link expiration settings](https://www.cognitoforms.com/support/594/how-to-guides/let-customers-save-progress-and-complete-forms-later)
+
+In Cognito Forms, check the plan includes **Guest Access** as well as **Save & Resume**. Pro lists Save & Resume but no Guest Access. Team is the first plan listed with included guests. Ask the form owner to set authentication on **Save & Resume** in Workflow settings and leave **Public Links** open for new applications. For this hosted setup, have the applicant email the resume link to their own address when saving. Cognito documents separate controls for public and resume links and a setting that lets the applicant enter the address at save time. An email code proves access to an inbox, so a shared inbox or a forwarded code changes who can open the draft. [Cognito Forms plan comparison](https://www.cognitoforms.com/pricing) · [Cognito Forms’ per-link setup](https://www.cognitoforms.com/support/555/how-to-guides/build-a-client-portal) · [Save & Resume email settings](https://www.cognitoforms.com/support/594/how-to-guides/let-customers-save-progress-and-complete-forms-later)
+
+## Ask the applicant and a second person to open the same link
+
+For the stricter trade application, ask the form owner to run this check on a test copy using the proposed plan. Use two inboxes the testers control, two separate browser profiles on the laptop and fictional answers. Each person should have access only to their own inbox. Keep resume emails and verification codes working for the two test inboxes. Disconnect the test form from customer mailing lists and live integrations.
+
+1. **Start in a signed-out phone browser.** Open the blank form from the same URL customers will receive. Enter `CEDAR-47` on page one, go to page two, click Save, enter the applicant’s email address in the save dialog and open that inbox to get the resume URL. If opening the blank form asks for a login, the public-start requirement has failed.
+2. **Restore on the laptop as the applicant.** Open that exact resume URL in a fresh profile. For the guest-verified route, expect the answers to stay hidden until the applicant enters the code sent to their inbox. Then go back to page one and check for `CEDAR-47`. If the laptop shows a blank form, check that it received the resume URL and that the phone recorded the save. Recovery on the same phone is a useful sanity check, and the laptop still has to pass.
+3. **Forward the exact resume URL to the second tester.** Start in a separate signed-out profile with no access to the applicant’s inbox or code. Try to proceed using the second tester’s own inbox if prompted for an address. Check that the answers stay hidden after the second tester follows any verification steps offered for their own inbox. If that screen gives the tester no way to verify a different address, have them save their own draft with reference `CEDAR-48`, verify their inbox and confirm they can reopen that draft. In the same verified session, have them open the applicant’s exact resume URL again. The protected route fails if the second tester can see `CEDAR-47` or edit that draft. When testing the Jotform Classic guest link, record whether the second tester can restore it with the URL alone and accept that outcome only if the business permits link-only access.
+4. **Finish as the applicant.** Enter the fictional shipping details and submit once. The form owner should find one completed application containing both `CEDAR-47` and the shipping details. Check the completed status in the product’s response list. A message on the form or a draft entry alone leaves the submission unverified.
+
+Before choosing a plan, have the form owner show both outcomes for the same draft. The applicant should recover it on another device. The second recipient should be allowed or denied according to the forwarding policy the business chose. If the stricter configuration fails, keep the public step to basic contact details and move the longer application behind verified access, or scope that handoff with your supplier. Our [permissions matrix](/blog/user-permissions-matrix/) helps record who can start, reopen and submit.
+
+## Sources and further reading
+
+Sources checked **10 December 2026**. The product comparison is based on documentation. The wholesaler, sample reference, seven-day requirement and acceptance replay are illustrative.
+
+- [Tally form settings](https://tally.so/help/form-settings) covers browser-local saving under Save respondent’s answers for later.
+- [Google Forms autosave help](https://support.google.com/docs/answer/10952360?hl=en) covers timing, account and form-access requirements.
+- [Jotform Classic Save and Continue Later](https://www.jotform.com/help/227-how-to-enable-autofill-on-forms/) covers explicit saving, guest and account options, retention and the layouts in scope.
+- [Jotform cross-device support](https://www.jotform.com/answers/862875-how-to-allow-users-to-continue-filling-the-form-on-a-later-data-and-different-devices) describes resuming with the draft URL on another device.
+- [Cognito Forms’ authenticated-links guide](https://www.cognitoforms.com/support/534/guest-access/adding-guests/sharing-authenticated-links) covers the code and required settings for guests.
+- [Cognito Forms’ portal setup guide](https://www.cognitoforms.com/support/555/how-to-guides/build-a-client-portal) documents the authentication controls for separate link types.
+- [Cognito Forms’ Guest Access FAQ](https://www.cognitoforms.com/support/faq/tags/guest-access) explains the guest experience and which entries guests can open.
+- [Cognito Forms’ Save & Resume setup](https://www.cognitoforms.com/support/594/how-to-guides/let-customers-save-progress-and-complete-forms-later) describes link expiration and the email address used at save time.
+- [Cognito Forms’ plan comparison](https://www.cognitoforms.com/pricing) lists Save & Resume and Guest Access entitlements.
