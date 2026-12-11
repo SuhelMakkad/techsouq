@@ -2,7 +2,7 @@
 import fallbackDisplayFont from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import textFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
-import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT } from '@/constants/site';
+import { SITE_NAME, SITE_OG_IMAGE, SITE_OG_IMAGE_ALT } from '@/constants/site';
 import { fontFaceRules } from '@/utils/licensed-fonts';
 import '@/styles/global.css';
 
@@ -17,6 +17,7 @@ interface Props {
 
   modifiedTime?: Date;
   themeColor?: string;
+  structuredData?: Record<string, unknown>;
 }
 
 const {
@@ -28,6 +29,7 @@ const {
   publishedTime,
   modifiedTime,
   themeColor = '#ffffff',
+  structuredData,
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -68,7 +70,7 @@ const displayFont = roobert.preload ?? fallbackDisplayFont;
 {canonical && <link rel="canonical" href={canonical} />}
 
 <meta property="og:type" content={type} />
-<meta property="og:site_name" content="Techsouq" />
+<meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:title" content={title} />
 
 <meta property="og:description" content={description} />
@@ -91,3 +93,10 @@ const displayFont = roobert.preload ?? fallbackDisplayFont;
 <meta name="twitter:description" content={description} />
 {socialImage && <meta name="twitter:image" content={socialImage} />}
 {socialImage && <meta name="twitter:image:alt" content={socialImageAlt} />}
+
+{structuredData && (
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')}
+  />
+)}

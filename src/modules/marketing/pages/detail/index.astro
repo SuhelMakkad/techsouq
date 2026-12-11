@@ -1,0 +1,349 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+
+import ArrowIcon from '@/components/arrow-icon.astro';
+import BaseHead from '@/components/layout/base-head.astro';
+import Footer from '@/components/layout/footer.astro';
+
+import Header from '@/components/layout/header.astro';
+import { SITE_NAME, SITE_ORGANIZATION_FRAGMENT } from '@/constants/site';
+import type { ProcessDetail, ServiceDetail } from '@/modules/marketing/content/detail-page';
+import { processStages } from '@/modules/marketing/content/process';
+
+import { services } from '@/modules/marketing/content/services';
+
+type Props =
+  { group: 'services'; detail: ServiceDetail } | { group: 'process'; detail: ProcessDetail };
+
+const { group, detail } = Astro.props;
+const isProcess = group === 'process';
+const parent = isProcess
+  ? { href: '/#approach', label: 'How a project runs' }
+  : {
+      href: '/#services',
+      label: 'What we build',
+    };
+
+const site = Astro.site;
+const socialImage = site
+  ? await getImage({
+      src: detail.image,
+      width: 1200,
+      height: 630,
+
+      fit: 'cover',
+      format: 'jpeg',
+    })
+  : undefined;
+
+const structuredData = site
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: parent.label,
+              item: new URL(parent.href, site).href,
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: detail.title,
+              item: new URL(Astro.url.pathname, site).href,
+            },
+          ],
+        },
+        ...(!isProcess
+          ? [
+              {
+                '@type': 'Service',
+                name: detail.heading,
+                description: detail.intro,
+
+                url: new URL(Astro.url.pathname, site).href,
+                provider: { '@id': new URL(SITE_ORGANIZATION_FRAGMENT, site).href },
+              },
+            ]
+          : []),
+      ],
+    }
+  : undefined;
+
+const siblings = (isProcess ? processStages : services).filter(({ slug }) => slug !== detail.slug);
+const guides = (await Promise.all(detail.guides.map((id) => getEntry('blog', id)))).filter(
+  (guide) => guide !== undefined,
+);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title={`${detail.heading} | ${SITE_NAME}`}
+      description={detail.metaDescription}
+      image={socialImage?.src}
+      imageAlt={detail.imageAlt}
+      structuredData={structuredData}
+    />
+  </head>
+
+  <body>
+    <Header />
+
+    <main id="main-content" tabindex="-1" class="outline-none">
+      <div class="page-container pt-5 sm:pt-7">
+        <nav aria-label="Breadcrumb" class="mb-4 sm:mb-6">
+          <ol class="flex flex-wrap items-center gap-x-3 text-sm text-muted">
+            <li>
+              <a
+                href={parent.href}
+                class="inline-flex min-h-11 items-center font-semibold text-brand-dark hover:underline underline-offset-4"
+              >
+                {parent.label}
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">{detail.title}</li>
+          </ol>
+        </nav>
+
+        <header
+          class:list={['detail-hero', isProcess ? 'surface-ink' : `detail-hero-${detail.theme}`]}
+        >
+          <div class="detail-intro">
+            <h1 class="display-heading text-[clamp(2.65rem,5.25vw,5rem)] text-balance">
+              {detail.heading}
+            </h1>
+
+            <p
+              class:list={[
+                'mt-5 max-w-lg text-lg leading-8 sm:mt-6',
+                isProcess ? 'text-mist' : 'text-muted',
+              ]}
+            >
+              {detail.intro}
+            </p>
+
+            {isProcess && (
+              <p class="mt-6 border-t border-white/14 pt-5 text-[0.95rem] font-semibold text-saffron sm:mt-8">
+                {detail.deliverable}
+              </p>
+            )}
+          </div>
+
+          <div class="detail-photo">
+            <Image
+              src={detail.image}
+              alt={detail.imageAlt}
+              widths={[480, 720, 960, detail.image.width]}
+              sizes="(min-width: 64rem) min(46vw, 40rem), 90vw"
+              loading="eager"
+              fetchpriority="high"
+              style={`view-transition-name: marketing-${detail.slug}`}
+            />
+          </div>
+        </header>
+      </div>
+
+      <div class="page-container py-16 sm:py-20 lg:py-28">
+        {detail.sections.map((section) => (
+          <section class="detail-row border-b border-line py-12 first:pt-0 sm:py-16">
+            <h2 class="section-heading" data-reveal>
+              {section.heading}
+            </h2>
+
+            <div class="max-w-2xl" data-reveal>
+              <p class="text-lg leading-8 text-muted">{section.intro}</p>
+
+              <dl class="mt-7 divide-y divide-line border-t border-line">
+                {section.points.map((point) => (
+                  <div class="py-5 last:pb-0">
+                    <dt class="font-display text-xl font-semibold tracking-[-0.02em]">
+                      {point.title}
+                    </dt>
+                    <dd class="mt-2 leading-7 text-muted">{point.description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        ))}
+
+        <section
+          class="detail-row mt-10 rounded-[2rem] bg-card p-6 sm:mt-14 sm:p-10 lg:p-12"
+          data-reveal
+        >
+          <div>
+            <p class="eyebrow mb-4 text-brand-dark">Example</p>
+            <h2 class="display-heading text-[clamp(1.9rem,3.25vw,2.9rem)] text-balance">
+              {detail.example.heading}
+            </h2>
+          </div>
+
+          <div class="max-w-2xl space-y-4 leading-7 text-muted">
+            {detail.example.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
+        <section class="detail-row mt-14 sm:mt-20">
+          <h2 class="section-heading" data-reveal>
+            Common questions
+          </h2>
+
+          <div class="max-w-2xl divide-y divide-line border-t border-line" data-reveal>
+            {detail.questions.map(({ question, answer }) => (
+              <div class="py-5 last:pb-0">
+                <h3 class="font-display text-xl font-semibold tracking-[-0.02em]">{question}</h3>
+                <p class="mt-2 leading-7 text-muted">{answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <div class="bg-canvas py-14 sm:py-20">
+        <div class="page-container grid gap-12 md:grid-cols-2 lg:gap-20">
+          <nav aria-labelledby="detail-next-title">
+            <h2 id="detail-next-title" class="display-heading text-3xl">
+              {isProcess ? 'Other project stages' : 'Explore what else we build'}
+            </h2>
+
+            <ul class="mt-6 divide-y divide-line border-y border-line">
+              {siblings.map(({ slug, heading }) => (
+                <li>
+                  <a href={`/${group}/${slug}/`} class="detail-link text-link">
+                    {heading}
+                    <ArrowIcon class="size-4 shrink-0 text-brand-dark" />
+                  </a>
+                </li>
+              ))}
+              {!isProcess && (
+                <li>
+                  <a href="/process/plan/" class="detail-link text-link">
+                    Plan your project
+                    <ArrowIcon class="size-4 shrink-0 text-brand-dark" />
+                  </a>
+                </li>
+              )}
+            </ul>
+          </nav>
+
+          {guides.length > 0 && (
+            <nav aria-labelledby="detail-guides-title">
+              <h2 id="detail-guides-title" class="display-heading text-3xl">
+                Related guides
+              </h2>
+
+              <ul class="mt-6 divide-y divide-line border-y border-line">
+                {guides.map((guide) => (
+                  <li>
+                    <a href={`/blog/${guide.id}/`} class="detail-link text-link">
+                      {guide.data.title}
+                      <ArrowIcon class="size-4 shrink-0 text-brand-dark" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .detail-hero {
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--color-line);
+
+    border-radius: 2rem;
+    padding: 0.625rem;
+    background: var(--detail-bg, var(--color-card));
+  }
+
+  .detail-hero-tint {
+    --detail-bg: #edf2ff;
+    border-color: #d3defc;
+  }
+
+  .detail-hero-mist {
+    --detail-bg: var(--color-canvas);
+  }
+
+  .detail-hero.surface-ink {
+    --detail-bg: var(--color-ink);
+    border-color: transparent;
+  }
+
+  .detail-intro {
+    align-self: center;
+    padding: clamp(1.35rem, 4vw, 4rem);
+  }
+
+  .detail-photo :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+
+    border-radius: 1.5rem;
+    object-fit: cover;
+  }
+
+  .detail-row {
+    display: grid;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .detail-link {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding: 0.875rem 0.375rem 0.875rem 0;
+    line-height: 1.5;
+    text-underline-offset: 0.25em;
+  }
+
+  .detail-link:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 64rem) {
+    .detail-hero {
+      grid-template-columns: 1.1fr 1fr;
+      border-radius: 2.5rem;
+      padding: 0.75rem;
+    }
+
+    .detail-photo {
+      position: relative;
+      min-height: 26rem;
+    }
+
+    .detail-photo :global(img) {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+
+      aspect-ratio: auto;
+      border-radius: 1.875rem;
+    }
+
+    .detail-row {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: clamp(3rem, 6vw, 7rem);
+    }
+  }
+</style>
