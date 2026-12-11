@@ -54,7 +54,7 @@ export default {
   posterFrame: 139,
   audio: 'website-redesign-seo-checklist.mp3',
   narrationCredit:
-    'Narrated with Kokoro’s af_heart voice. Original illustrations by Techsouq. The studio and its URLs are fictional.',
+    'AI narration generated with OpenAI’s Marin voice. Original illustrations by Techsouq. The studio and its URLs are fictional.',
   toolPrompt:
     'Clear the Move destination and press “Check my map”. Restore /website-design and check again.',
   scenes: [

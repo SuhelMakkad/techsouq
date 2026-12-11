@@ -36,7 +36,7 @@ export default {
   posterFrame: 195,
   audio: 'business-data-migration-checklist.mp3',
   narrationCredit:
-    'Narration generated with the Kokoro af_heart voice. Original diagrams and fictional rehearsal by Techsouq. Type set in Figtree and Inter.',
+    'AI narration generated with OpenAI’s Marin voice. Original diagrams and fictional rehearsal by Techsouq. Type set in Figtree and Inter.',
   scenes: [
     {
       kind: 'custom',

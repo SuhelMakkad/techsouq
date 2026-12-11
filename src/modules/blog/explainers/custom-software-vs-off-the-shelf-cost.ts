@@ -42,7 +42,8 @@ export default {
   title: 'How staff hours change the cost of building vs. buying',
   posterFrame: 209,
   audio: 'custom-software-vs-off-the-shelf-cost.mp3',
-  narrationCredit: 'Narration generated with Kokoro (af_heart). Original graphics by Techsouq.',
+  narrationCredit:
+    'AI narration generated with OpenAI’s Marin voice. Original graphics by Techsouq.',
   toolPrompt:
     'Reset the calculator. Set “Staff hours / month” for the SaaS portal to 20. Which option now has the lower combined cost?',
   scenes: [

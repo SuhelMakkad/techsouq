@@ -34,7 +34,7 @@ export default {
   posterFrame: 164,
   audio: 'concurrent-editing-requirements.mp3',
   narrationCredit:
-    'Narration generated with Kokoro (af_heart). Original illustrations and fictional Q17 example by Techsouq. Type set in Figtree and Inter.',
+    'AI narration generated with OpenAI’s Marin voice. Original illustrations and fictional Q17 example by Techsouq. Type set in Figtree and Inter.',
   scenes: [
     {
       kind: 'custom',

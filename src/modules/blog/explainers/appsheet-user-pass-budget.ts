@@ -26,7 +26,7 @@ export default {
   posterFrame: 175,
   audio: 'appsheet-user-pass-budget.mp3',
   narrationCredit:
-    'Narration generated with the Kokoro af_heart voice. Original animation by Techsouq. The repair shop and account lists are fictional.',
+    'AI narration generated with OpenAI’s Marin voice. Original animation by Techsouq. The repair shop and account lists are fictional.',
   scenes: [
     {
       ...shot,

@@ -17,7 +17,7 @@ export default {
   posterFrame: 110,
   audio: 'user-permissions-matrix.mp3',
   narrationCredit:
-    'Narration generated with the Kokoro af_heart voice. Original illustrations and fictional job records by Techsouq.',
+    'AI narration generated with OpenAI’s Marin voice. Original illustrations and fictional job records by Techsouq.',
   toolPrompt:
     'In the permission explorer, choose “Edit work notes” with an active account and an assigned open job. Close it, then switch to “View work details”. Check each step.',
   scenes: [

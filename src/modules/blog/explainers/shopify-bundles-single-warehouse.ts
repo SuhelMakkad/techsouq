@@ -28,7 +28,7 @@ export default {
   title: 'Can one warehouse ship three gift kits?',
   audio: 'shopify-bundles-single-warehouse.mp3',
   narrationCredit:
-    'Narration generated with Kokoro’s af_heart voice. Original illustrations and animation by Techsouq.',
+    'AI narration generated with OpenAI’s Marin voice. Original illustrations and animation by Techsouq.',
   posterFrame: 128,
   scenes: [
     {
