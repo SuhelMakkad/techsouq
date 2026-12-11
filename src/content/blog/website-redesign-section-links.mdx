@@ -1,0 +1,75 @@
+---
+title: 'Keep Old Section Links Working After a Website Redesign'
+description: 'Preserve old links to pricing, service areas and other page sections. Use a Chrome replay to check the heading visitors actually land on after a redirect.'
+pubDate: 2026-12-11
+category: 'Websites & search'
+heroImage: '../../assets/blog/website-redesign-section-links.svg'
+heroImageAlt: 'A Chrome replay of an old Service area link on a fictional site. One setup opens Pricing, another hides the Service area heading under the header, and the corrected setup shows Service area.'
+socialImage: '/images/blog/website-redesign-section-links.png'
+---
+
+When you move a page that people already link to by section, redirect the old page to the new one without adding a `#section` to the redirect destination. Keep the old section IDs on the equivalent content. Before approving the move, open the full old links on a phone and a desktop and check that each one shows the intended heading before you scroll. If the sections now live on separate pages, keep an entry point with the old IDs and a direct link from each section to its new page. [HTTP redirect rules](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.2) · [How HTML finds a section](https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-fragid)
+
+## What the redirect can see
+
+An old estimate links to `/services/#pricing`. A partner links to `/services/#service-area`. Everything after the `#` is called the fragment. The browser requests `/services/` for both links, so a server rule cannot choose between them. When a redirect says `Location: /plans/`, the browser carries the original fragment to that page. When it says `Location: /plans/#pricing`, the browser uses `#pricing` for both links. If the page can keep its original address, skip the redirect and preserve the section IDs there. [HTTP request target](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.1) · [HTTP redirect rules](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.2)
+
+## What Chrome showed after the same 301 and 200
+
+Techsouq replayed the two old URLs on a fictional site served locally on 11 December 2026. We used Chrome 159.0.8154.59 at 390 × 844 and 1440 × 900 CSS pixels with page JavaScript disabled. For each setup we opened the original URLs in fresh pages and recorded the status codes, the address after the redirect, the target heading and whether it was fully visible below any sticky header on arrival. All 16 navigations got a 301 from `/services/` and a 200 from `/plans/`. The heading outcomes were the same at both widths. The narrow run used a desktop Chrome viewport sized like a phone.
+
+<table role="table" tabIndex={0} aria-label="Local Chrome replay of two old section links">
+  <thead>
+    <tr>
+      <th scope="col">Redirect and new page setup</th>
+      <th scope="col">Old link ending in #pricing</th>
+      <th scope="col">Old link ending in #service-area</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        Redirect to <code>/plans/</code>. Service area ID changed to <code>regions</code>.
+      </th>
+      <td>Pricing visible.</td>
+      <td>Address still ends in #service-area. No section matches.</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        Redirect to <code>/plans/#pricing</code>.
+      </th>
+      <td>Pricing visible.</td>
+      <td>Address now ends in #pricing. Pricing visible, the wrong heading.</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        Redirect to <code>/plans/</code>. Both old IDs kept. Sticky header with no scroll offset.
+      </th>
+      <td>Pricing is the target. Header covers it.</td>
+      <td>Service area is the target. Header covers it.</td>
+    </tr>
+    <tr>
+      <th scope="row">Same setup with a scroll offset on both headings.</th>
+      <td>Pricing visible.</td>
+      <td>Service area visible.</td>
+    </tr>
+  </tbody>
+</table>
+
+In the fixed-fragment setup, Chrome showed a working Pricing heading for both links. A check for a 200 response or for an existing target ID would pass even though the partner's link showed the wrong content. The second check is visual. With both old IDs restored, the headings still started at the top of the viewport, behind the fixture's 72-pixel sticky header. Setting `scroll-margin-top: 80px` on each heading put it eight pixels below the header in this fixture. Have your developer set the offset on the fragment target so the heading clears the actual header at each supported width. Recheck the first view. [CSS scroll margin for fragment navigation](https://www.w3.org/TR/css-scroll-snap-1/#scroll-margin)
+
+## Put the full old links in the launch sign-off
+
+1. The site owner lists important section links from material that is already in circulation. Include at least two different sections for any shared page that has them. Keep each full address, including the fragment, and write down the expected heading beside it. In this example, `/services/#pricing` should show **Pricing**, and `/services/#service-area` should show **Service area**.
+2. The developer opens each original address with the proposed redirects active in staging, in a fresh browser session on a desktop and a phone. Record the final address and capture the first view before you scroll. When both links show Pricing, check the redirect destination and the heading IDs. If the redirect sends every visitor to `/plans/#pricing`, remove that fixed fragment. If the Service area ID is missing or on the wrong heading, put it back on the intended section. If the correct heading is covered, adjust the scroll offset. Retest every affected old link.
+3. The site owner approves the page move when every listed link shows its intended heading on arrival. Hold that redirect if an important link fails and keep serving the old page while the developer fixes it. After the switch, repeat the checks from the original public addresses.
+
+If Pricing and Service area move to separate pages, one server redirect from `/services/` still has to give both incoming links the same page. Keep `/services/` as a short index or redirect it to one equivalent index. Give that page a Pricing section with `id="pricing"` and a Service area section with `id="service-area"`, each with a clear link to its new page. Approve that route if an extra click is acceptable and each old link arrives at the right signpost. If the first screen must show the full answer, keep that answer at the old fragment until you can replace the distributed links. Use the [website redesign SEO checklist](/blog/website-redesign-seo-checklist/) for page redirects, canonicals and the other launch checks.
+
+## Sources and further reading
+
+Sources checked 11 December 2026.
+
+- [RFC 9110 §7.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.1) and [RFC 9110 §10.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.2) cover HTTP request targets and how browsers handle fragments in redirects.
+- [HTML Standard, scrolling to a fragment](https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-fragid) describes how the browser finds and scrolls to a target.
+- [CSS Scroll Snap Level 1, scroll margin](https://www.w3.org/TR/css-scroll-snap-1/#scroll-margin) explains the spacing that applies when the browser scrolls to a target.
