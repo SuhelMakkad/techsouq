@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.033
+The create request timed out.
+
+00:00:02.033 --> 00:00:05.333
+Would pressing Retry
+create a second project?
+
+00:00:05.333 --> 00:00:07.233
+Follow booking B-112.
+
+00:00:07.233 --> 00:00:09.433
+The project system gets the request,
+
+00:00:09.433 --> 00:00:11.333
+but the reply never arrives.
+
+00:00:11.333 --> 00:00:14.933
+The ledger says Unknown.
+Would you risk a retry?
+
+00:00:14.933 --> 00:00:18.067
+First, search the project system
+by booking reference.
+
+00:00:18.067 --> 00:00:20.433
+There’s already a project, P-812.
+
+00:00:20.433 --> 00:00:21.733
+The customer matches.
+
+00:00:21.733 --> 00:00:22.833
+Record the link.
+
+00:00:22.833 --> 00:00:25.367
+Here, a retry could create a duplicate.
+
+00:00:25.367 --> 00:00:28.033
+If the evidence were unclear,
+keep it Unknown.
+
+00:00:28.033 --> 00:00:30.533
+Name an owner and set a review time.
+
+00:00:30.533 --> 00:00:32.167
+Now look at the whole batch.
+
+00:00:32.167 --> 00:00:33.767
+15 notifications.
+
+00:00:33.767 --> 00:00:35.033
+Three were repeats,
+
+00:00:35.033 --> 00:00:36.333
+leaving 12 bookings.
+
+00:00:36.333 --> 00:00:38.533
+At first, 10 links were verified.
+
+00:00:38.533 --> 00:00:40.867
+One booking lacked a customer reference.
+
+00:00:40.867 --> 00:00:42.833
+And B-112 was Unknown.
+
+00:00:42.833 --> 00:00:45.767
+Confirming P-812 brings us to 11.
+
+00:00:45.767 --> 00:00:48.767
+For B-111, correct the customer reference.
+
+00:00:48.767 --> 00:00:50.367
+Check that it’s still eligible,
+
+00:00:50.367 --> 00:00:52.333
+and that no project exists.
+
+00:00:52.333 --> 00:00:54.667
+Only this booking needs a new project.
+
+00:00:54.667 --> 00:00:58.533
+Now all 12 bookings have
+one verified project each.
+
+00:00:58.533 --> 00:01:00.133
+In the automation worksheet,
+
+00:01:00.133 --> 00:01:04.400
+name the evidence your operator
+should look for before retrying.
