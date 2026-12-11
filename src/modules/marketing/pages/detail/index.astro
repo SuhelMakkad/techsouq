@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getEntry } from 'astro:content';
 
 import ArrowIcon from '@/components/arrow-icon.astro';
@@ -7,6 +7,7 @@ import BaseHead from '@/components/layout/base-head.astro';
 import Footer from '@/components/layout/footer.astro';
 
 import Header from '@/components/layout/header.astro';
+import { SITE_NAME, SITE_ORGANIZATION_FRAGMENT } from '@/constants/site';
 import type { ProcessDetail, ServiceDetail } from '@/modules/marketing/content/detail-page';
 import { processStages } from '@/modules/marketing/content/process';
 
@@ -24,6 +25,55 @@ const parent = isProcess
       label: 'What we build',
     };
 
+const site = Astro.site;
+const socialImage = site
+  ? await getImage({
+      src: detail.image,
+      width: 1200,
+      height: 630,
+
+      fit: 'cover',
+      format: 'jpeg',
+    })
+  : undefined;
+
+const structuredData = site
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: parent.label,
+              item: new URL(parent.href, site).href,
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: detail.title,
+              item: new URL(Astro.url.pathname, site).href,
+            },
+          ],
+        },
+        ...(!isProcess
+          ? [
+              {
+                '@type': 'Service',
+                name: detail.heading,
+                description: detail.intro,
+
+                url: new URL(Astro.url.pathname, site).href,
+                provider: { '@id': new URL(SITE_ORGANIZATION_FRAGMENT, site).href },
+              },
+            ]
+          : []),
+      ],
+    }
+  : undefined;
+
 const siblings = (isProcess ? processStages : services).filter(({ slug }) => slug !== detail.slug);
 const guides = (await Promise.all(detail.guides.map((id) => getEntry('blog', id)))).filter(
   (guide) => guide !== undefined,
@@ -33,7 +83,13 @@ const guides = (await Promise.all(detail.guides.map((id) => getEntry('blog', id)
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={`${detail.heading} | Techsouq`} description={detail.metaDescription} />
+    <BaseHead
+      title={`${detail.heading} | ${SITE_NAME}`}
+      description={detail.metaDescription}
+      image={socialImage?.src}
+      imageAlt={detail.imageAlt}
+      structuredData={structuredData}
+    />
   </head>
 
   <body>
@@ -83,7 +139,7 @@ const guides = (await Promise.all(detail.guides.map((id) => getEntry('blog', id)
           <div class="detail-photo">
             <Image
               src={detail.image}
-              alt=""
+              alt={detail.imageAlt}
               widths={[480, 720, 960, detail.image.width]}
               sizes="(min-width: 64rem) min(46vw, 40rem), 90vw"
               loading="eager"

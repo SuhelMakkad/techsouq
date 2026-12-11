@@ -11,13 +11,54 @@ import Contact from '@/modules/marketing/pages/landing/components/contact.astro'
 import Hero from '@/modules/marketing/pages/landing/components/hero.astro';
 import Services from '@/modules/marketing/pages/landing/components/services.astro';
 
-import { SITE_DESCRIPTION, SITE_TITLE } from '@/constants/site';
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_ORGANIZATION_FRAGMENT,
+  SITE_PHONE,
+  SITE_POSTAL_ADDRESS,
+  SITE_TITLE,
+} from '@/constants/site';
+
+const home = Astro.site?.href;
+const organizationId = home ? new URL(SITE_ORGANIZATION_FRAGMENT, home).href : undefined;
+
+const structuredData = home
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': organizationId,
+          name: SITE_NAME,
+
+          url: home,
+          logo: new URL('/brand/techsouq-monogram.svg', home).href,
+          telephone: SITE_PHONE,
+          address: { '@type': 'PostalAddress', ...SITE_POSTAL_ADDRESS },
+        },
+        {
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: home,
+
+          inLanguage: 'en',
+          publisher: { '@id': organizationId },
+        },
+      ],
+    }
+  : undefined;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} themeColor="#1c58e6" />
+    <BaseHead
+      title={SITE_TITLE}
+      description={SITE_DESCRIPTION}
+      themeColor="#1c58e6"
+      structuredData={structuredData}
+    />
   </head>
 
   <body>

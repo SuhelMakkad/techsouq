@@ -5,6 +5,7 @@ export interface DetailPage {
   title: string;
   description: string;
   image: ImageMetadata;
+  imageAlt: string;
 
   heading: string;
   metaDescription: string;

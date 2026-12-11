@@ -11,6 +11,7 @@ export const services: ServiceDetail[] = [
     description:
       'Company websites, landing pages and blogs that explain what you do and make it easy for people to get in touch. Built to load quickly and work well on phones.',
     image: websiteImage,
+    imageAlt: 'Example Pilates studio website shown on a laptop and phone.',
     theme: 'plain',
 
     heading: 'Website design and development',
@@ -20,7 +21,7 @@ export const services: ServiceDetail[] = [
       'We build company websites, landing pages and blogs that help people understand what you offer and take the next step. We plan the content, design the pages and build the site with your team.',
     sections: [
       {
-        heading: 'Choose what the site needs to do',
+        heading: 'What kind of website do you need?',
         intro:
           'Start with the decision a visitor needs to make. Someone comparing service providers needs different information from someone arriving from an ad for a specific offer.',
         points: [
@@ -42,7 +43,7 @@ export const services: ServiceDetail[] = [
         ],
       },
       {
-        heading: 'What goes into the scope',
+        heading: 'What a website project includes',
         intro:
           'Before design, we agree the pages, who supplies the content and how updates will work. For a redesign, we also map what needs to move from the old site.',
         points: [
@@ -73,9 +74,9 @@ export const services: ServiceDetail[] = [
     },
     questions: [
       {
-        question: 'Can we update the site ourselves?',
+        question: 'Can our team edit the website after launch?',
         answer:
-          'Yes, when editing is part of the scope. Tell us who will publish changes and what they need to edit. That helps us choose a setup that fits your team and show them how to use it at handover.',
+          'Your team can edit the agreed pages and fields when a content management system is part of the scope. Tell us who will publish changes and what they need to edit so we can choose a setup that fits and demonstrate it at handover.',
       },
       {
         question: 'When will you be able to estimate the work?',
@@ -91,6 +92,8 @@ export const services: ServiceDetail[] = [
     description:
       'Customer portals, booking systems and dashboards that people log in to and use. We help you decide what the first version needs, then build it so it is easy to use every day.',
     image: webAppImage,
+    imageAlt:
+      'Example booking app showing available Pilates classes and a booking confirmation button.',
     theme: 'tint',
 
     heading: 'Web app development',
@@ -100,7 +103,7 @@ export const services: ServiceDetail[] = [
       'We build browser-based apps for work people do repeatedly, such as checking an order, changing a booking or approving a document. We start with one workflow people can complete from beginning to end.',
     sections: [
       {
-        heading: 'Start with the work someone needs to finish',
+        heading: 'Types of web apps we build',
         intro:
           'The first release can usually serve one audience and one frequent task. Write down what starts that task, the decisions people make along the way and what tells them it’s done.',
         points: [
@@ -122,7 +125,7 @@ export const services: ServiceDetail[] = [
         ],
       },
       {
-        heading: 'Decisions that shape the first release',
+        heading: 'How we scope a first web app release',
         intro:
           'A few screens can hide a lot of rules. We write down the ones that matter before committing to the build.',
         points: [
@@ -171,6 +174,8 @@ export const services: ServiceDetail[] = [
     description:
       'Tools built around the way your business already works. We replace spreadsheets and manual steps, and connect the systems you already use so nothing has to be typed in twice.',
     image: customSoftwareImage,
+    imageAlt:
+      'Example front desk dashboard showing bookings, class schedules and a waitlist on a tablet.',
     theme: 'mist',
 
     heading: 'Custom software development',
@@ -180,9 +185,9 @@ export const services: ServiceDetail[] = [
       'We build internal tools and integrations around the way your team needs to work. We start by finding where information is retyped, decisions wait on one person or everyday exceptions disappear into inboxes.',
     sections: [
       {
-        heading: 'Decide how much to build',
+        heading: 'When custom software makes sense',
         intro:
-          'Walk us through a recent job and one that went wrong. We use those examples to see which steps can stay in your current tools and where custom work would pay off.',
+          'Custom software can help when existing tools leave your team with costly manual handoffs or business rules they can’t apply reliably. Walk us through one recent job and one exception so we can see where custom work would pay off.',
         points: [
           {
             title: 'Configure a tool you already have',
@@ -202,7 +207,7 @@ export const services: ServiceDetail[] = [
         ],
       },
       {
-        heading: 'Prepare for the switch',
+        heading: 'How we move to the new workflow',
         intro:
           'The new workflow needs a way to take over from the old one. We agree how that will work while defining scope.',
         points: [

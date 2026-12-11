@@ -12,15 +12,17 @@ export const processStages: ProcessDetail[] = [
       'We ask what you want to achieve, who will use it and what it has to do. Then we agree what to build first.',
     deliverable: 'An agreed scope',
     image: planImage,
+    imageAlt:
+      'Two people map a booking workflow on a whiteboard from finding a class to sending a reminder.',
 
     heading: 'Plan your software project',
     metaDescription:
       'See what happens in Techsouq’s planning stage, what to bring to discovery and how we agree the first release, key dependencies and success checks.',
     intro:
-      'Planning turns a problem or idea into a scope your team can review. We look at how the work happens today, who needs a better way to do it and what the first release should prove.',
+      'Techsouq’s planning stage gives your team an agreed scope for a website, web app or custom software project. We look at how the work happens today, who needs a better way to do it and what the first release should prove.',
     sections: [
       {
-        heading: 'What to bring to the first conversation',
+        heading: 'What to bring to project planning',
         intro:
           'A concrete example gives us a starting point. If the work is still an idea, walk us through what you’d like a customer or colleague to be able to do.',
         points: [
@@ -92,6 +94,7 @@ export const processStages: ProcessDetail[] = [
       'We turn the plan into screens you can review. You see how it will look and work, and we revise it with you.',
     deliverable: 'Designs you have approved',
     image: designImage,
+    imageAlt: 'Two people review class selection, booking and confirmation screens in a prototype.',
 
     heading: 'Design and prototype your product',
     metaDescription:
@@ -100,7 +103,7 @@ export const processStages: ProcessDetail[] = [
       'We turn the scope into pages and screens you can try. Reviewing the work with realistic content and tasks helps us find unclear steps and missing decisions before development.',
     sections: [
       {
-        heading: 'What you can review',
+        heading: 'What you review during design',
         intro:
           'We choose the level of detail that helps answer the current question. An early layout can settle what belongs on a page, while a clickable prototype can show whether the steps feel right in sequence.',
         points: [
@@ -122,7 +125,7 @@ export const processStages: ProcessDetail[] = [
         ],
       },
       {
-        heading: 'How to give feedback that moves work forward',
+        heading: 'How design reviews and approvals work',
         intro:
           'Try an agreed task from beginning to end and describe the moment you hesitated. Knowing what you expected to happen helps us decide which change will help.',
         points: [
@@ -172,6 +175,7 @@ export const processStages: ProcessDetail[] = [
       'We build it, test it and fix what we find before your customers or team see it. Then we launch it with you.',
     deliverable: 'A working product, live',
     image: buildImage,
+    imageAlt: 'A person checks a completed booking on a phone beside a laptop displaying code.',
 
     heading: 'Build, test and launch your product',
     metaDescription:
@@ -180,9 +184,9 @@ export const processStages: ProcessDetail[] = [
       'We build the agreed release, show it to your team as it takes shape and use the scope to check what’s ready. Together we decide when people can start using it and who will look after it.',
     sections: [
       {
-        heading: 'Review the real thing before launch',
+        heading: 'What we test before launch',
         intro:
-          'Once key flows are working, try them in a test environment with representative records and roles. Use expected results agreed in planning to see whether the product works for your business.',
+          'Before launch, we test the key journeys with representative records and roles. Your team tries the same flows in a test environment and compares the results with the checks agreed in planning.',
         points: [
           {
             title: 'Check everyday work and exceptions',
@@ -202,7 +206,7 @@ export const processStages: ProcessDetail[] = [
         ],
       },
       {
-        heading: 'Make launch and handover part of the work',
+        heading: 'How launch and handover work',
         intro:
           'Before the switch, agree who does each launch task, who can stop or reverse the release and who checks the live result.',
         points: [
