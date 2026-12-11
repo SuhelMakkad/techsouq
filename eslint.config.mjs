@@ -16,7 +16,7 @@ export default defineConfig(
     },
   },
   {
-    files: ['**/*.{ts,mts,cts,astro}'],
+    files: ['**/*.{ts,tsx,mts,cts,astro}'],
     extends: [js.configs.recommended, tseslint.configs.recommended],
   },
 

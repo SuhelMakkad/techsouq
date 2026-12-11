@@ -76,6 +76,10 @@ Keep `src/pages/` thin: route files import module page entrypoints directly, and
 
 Use `@/` for shared imports, such as `@/components/layout/header.astro` and `@/styles/global.css`, and `@/modules/` for feature imports, such as `@/modules/blog/pages/list/index.astro`. These aliases map to `src/common/` and `src/modules/` respectively. Use kebab-case component filenames and PascalCase imported identifiers.
 
+## Blog video explainers
+
+The [video authoring guide](docs/blog-explainers.md) walks through the booking example, timing narration and captions, rendering with Remotion, and checking playback on phones. Shared scenes and [article-specific renderers](docs/blog-explainers.md#add-a-renderer) are discovered automatically. The site uses the exported videos directly. Install the separate dependencies in `tools/explainers/` only when working on videos.
+
 ## Code quality
 
 Run `pnpm lint` to check JavaScript, TypeScript, and Astro files. Use `pnpm lint:fix` to apply available automatic fixes.

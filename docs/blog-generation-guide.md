@@ -392,6 +392,10 @@ Write `heroImageAlt` as one or two sentences that state what the cover shows, wi
 
 Then inspect the result. Open the blog index and the article at desktop and phone widths, and open the PNG. Confirm that the headline and card titles read easily at blog-card size, that nothing is crowded or cut off, and that every fact matches the article and the alt text.
 
+### Video explainers
+
+Create, render and embed an explainer video for every new blog post before publication. Follow the [video authoring guide](blog-explainers.md#design-the-scene-around-the-question). Design each scene around what the reader needs to see. Create an article-specific animation whenever the existing layouts would obscure the explanation. Keep the cover for article cards and social previews, and make the full answer available in the text.
+
 ### Other graphics in an article
 
 Add a diagram inside an article only when it explains something the prose, a table, or the cover does not. Build it as an inline SVG in a component under `src/modules/blog/components/`, styled with the site's theme tokens and typefaces, never with copied hex codes. Show responsibilities, decision branches, units, or relationships, and include the failure or request-changes path when it matters. Give the diagram an accessible name or equivalent adjacent text, keep its meaning available without JavaScript, and do not make small embedded text the reader's only source of a conclusion. Follow the same rules as the covers: plain labels, no kickers or numbering, and honest scales.
@@ -500,6 +504,7 @@ Apply feature-specific checks only where the feature exists. Record checks for a
 
 - [ ] Inspect the article and blog index on desktop and mobile. Check the homepage preview if the article appears among the latest three.
 - [ ] The cover comes from `src/modules/blog/covers/<slug>.ts` and was drawn with `pnpm covers`. Its headline and card titles read easily on a phone's blog card, its facts match the article and `heroImageAlt`, and the social PNG shows the same drawing.
+- [ ] Confirm the explainer is embedded and [review playback](blog-explainers.md#review-the-exported-article) on desktop and mobile with sound on and off. Verify chapter jumps, captions and the worked result against the article.
 - [ ] Check headings, contents links, readable tables, and diagrams. Confirm there is no unintended page-wide horizontal overflow. At a narrow viewport, tab to any table that overflows and scroll to its last column.
 - [ ] Use the tool with a keyboard. Check focus, labels, errors, announcements, reset or preset behavior, and editing without unexpected data loss.
 - [ ] Exercise normal, empty, zero, invalid, and boundary inputs as applicable. Verify copy and download contents, filenames, escaping, and failure behavior.

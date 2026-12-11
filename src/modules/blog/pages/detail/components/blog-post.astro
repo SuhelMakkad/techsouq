@@ -10,8 +10,10 @@ import Footer from '@/components/layout/footer.astro';
 import Header from '@/components/layout/header.astro';
 import BlogCard from '@/modules/blog/components/blog-card.astro';
 import BlogCover from '@/modules/blog/components/blog-cover.astro';
+import BlogExplainer from '@/modules/blog/components/blog-explainer.astro';
 
 import { readingMinutes } from '@/modules/blog/lib/posts';
+import { FPS, totalFrames, videoTime, type Explainer } from '@/modules/blog/utils/explainer';
 import {
   postFeatures,
   TOOL_ANCHOR,
@@ -27,6 +29,12 @@ interface Props {
 
 const { post, headings, relatedPosts } = Astro.props;
 const { title, description, pubDate, updatedDate, category, heroImageAlt, socialImage } = post.data;
+const stories = import.meta.glob<Explainer>('/src/modules/blog/explainers/*.ts', {
+  eager: true,
+  import: 'default',
+});
+const explainer = stories[`/src/modules/blog/explainers/${post.id}.ts`];
+
 const contents = headings.filter((heading) => heading.depth === 2);
 const features = postFeatures(post.body);
 const worksheet = worksheetPath(post.body);
@@ -124,8 +132,16 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
             {description}
           </p>
 
-          {(features.tool || worksheet) && (
+          {(explainer || features.tool || worksheet) && (
             <ul class="mt-7 flex flex-wrap gap-2" aria-label="Included with this guide">
+              {explainer && (
+                <li>
+                  <a href="#video-guide" class="chip feature-link border-field">
+                    Watch · {videoTime(totalFrames(explainer) / FPS)}
+                    <ArrowIcon class="size-3.5" direction="down" />
+                  </a>
+                </li>
+              )}
               {features.tool && (
                 <li>
                   <a
@@ -180,12 +196,16 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
             </div>
           </dl>
 
-          <div
-            class="mt-10 overflow-hidden rounded-[1.25rem] bg-brand-dark lg:mt-12 lg:rounded-[2rem]"
-            style={`view-transition-name: ${transitionName}`}
-          >
-            <BlogCover post={post} loading="eager" />
-          </div>
+          {explainer ? (
+            <BlogExplainer slug={post.id} story={explainer} hasTool={features.tool} />
+          ) : (
+            <div
+              class="mt-10 overflow-hidden rounded-[1.25rem] bg-brand-dark lg:mt-12 lg:rounded-[2rem]"
+              style={`view-transition-name: ${transitionName}`}
+            >
+              <BlogCover post={post} loading="eager" />
+            </div>
+          )}
         </header>
 
         <div class="page-container mt-12 grid gap-10 lg:mt-20 lg:grid-cols-[15rem_minmax(0,45rem)] lg:justify-center lg:gap-16 xl:gap-24">
