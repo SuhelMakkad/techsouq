@@ -11,6 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --experimental-strip-types --test \"src/**/__test__/*.test.ts\"",
+    "video:studio": "pnpm --dir tools/explainers exec remotion studio entry.tsx",
+    "video:render": "node --experimental-strip-types tools/explainers/cli.ts",
     "covers": "node --experimental-strip-types src/modules/blog/lib/covers/build.ts",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix --max-warnings 0",
