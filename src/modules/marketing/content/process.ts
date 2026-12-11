@@ -1,6 +1,6 @@
-import buildImage from '@/modules/marketing/assets/step-build.webp';
-import designImage from '@/modules/marketing/assets/step-design.webp';
-import planImage from '@/modules/marketing/assets/step-plan.webp';
+import buildImage from '@/modules/marketing/assets/relay-ticket-testing.webp';
+import designImage from '@/modules/marketing/assets/relay-design-proofs.webp';
+import planImage from '@/modules/marketing/assets/relay-ticket-flow.webp';
 
 import type { ProcessDetail } from '@/modules/marketing/content/detail-page';
 
@@ -13,7 +13,7 @@ export const processStages: ProcessDetail[] = [
     deliverable: 'An agreed scope',
     image: planImage,
     imageAlt:
-      'Two people map a booking workflow on a whiteboard from finding a class to sending a reminder.',
+      'Two collaborators sketch the steps for a festival ticket on paper: choose, pay and enter.',
 
     heading: 'Plan your software project',
     metaDescription:
@@ -94,7 +94,7 @@ export const processStages: ProcessDetail[] = [
       'We turn the plan into screens you can review. You see how it will look and work, and we revise it with you.',
     deliverable: 'Designs you have approved',
     image: designImage,
-    imageAlt: 'Two people review class selection, booking and confirmation screens in a prototype.',
+    imageAlt: 'Printed ticketing screens with handwritten revisions to the checkout button.',
 
     heading: 'Design and prototype your product',
     metaDescription:
@@ -175,7 +175,8 @@ export const processStages: ProcessDetail[] = [
       'We build it, test it and fix what we find before your customers or team see it. Then we launch it with you.',
     deliverable: 'A working product, live',
     image: buildImage,
-    imageAlt: 'A person checks a completed booking on a phone beside a laptop displaying code.',
+    imageAlt:
+      'A developer checks a Relay pass on a phone beside a laptop showing two passing ticketing tests.',
 
     heading: 'Build, test and launch your product',
     metaDescription:

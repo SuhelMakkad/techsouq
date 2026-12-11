@@ -1,6 +1,6 @@
-import customSoftwareImage from '@/modules/marketing/assets/service-custom-software.webp';
-import webAppImage from '@/modules/marketing/assets/service-web-app.webp';
-import websiteImage from '@/modules/marketing/assets/service-website.webp';
+import customSoftwareImage from '@/modules/marketing/assets/relay-merch-stock-transfer.webp';
+import webAppImage from '@/modules/marketing/assets/relay-ticket-app.webp';
+import websiteImage from '@/modules/marketing/assets/relay-festival-website.webp';
 
 import type { ServiceDetail } from '@/modules/marketing/content/detail-page';
 
@@ -11,7 +11,7 @@ export const services: ServiceDetail[] = [
     description:
       'Company websites, landing pages and blogs that explain what you do and make it easy for people to get in touch. Built to load quickly and work well on phones.',
     image: websiteImage,
-    imageAlt: 'Example Pilates studio website shown on a laptop and phone.',
+    imageAlt: 'The Relay festival website on a laptop, with a lineup link and a ticket button.',
     theme: 'plain',
 
     heading: 'Website design and development',
@@ -93,7 +93,7 @@ export const services: ServiceDetail[] = [
       'Customer portals, booking systems and dashboards that people log in to and use. We help you decide what the first version needs, then build it so it is easy to use every day.',
     image: webAppImage,
     imageAlt:
-      'Example booking app showing available Pilates classes and a booking confirmation button.',
+      'The Relay ticket app on a phone, with a day pass selected and a weekend pass available.',
     theme: 'tint',
 
     heading: 'Web app development',
@@ -175,7 +175,7 @@ export const services: ServiceDetail[] = [
       'Tools built around the way your business already works. We replace spreadsheets and manual steps, and connect the systems you already use so nothing has to be typed in twice.',
     image: customSoftwareImage,
     imageAlt:
-      'Example front desk dashboard showing bookings, class schedules and a waitlist on a tablet.',
+      'A tablet beside folded Relay shirts shows a transfer of 12 tees from the main booth to the east tent.',
     theme: 'mist',
 
     heading: 'Custom software development',
