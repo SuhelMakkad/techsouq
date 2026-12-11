@@ -156,35 +156,29 @@ import { services } from '@/modules/marketing/content/services';
     }
   }
 
-  /* On roomy screens the cards pin and pile up like sheets on a desk as the page scrolls. */
+  /* Enable the stack only when keyboard focus can flatten it and keep links visible. */
   @media (min-width: 64rem) and (min-height: 46rem) {
-    .service-stack {
-      gap: 2rem;
-    }
+    @supports selector(:has(:focus-visible)) {
+      .service-stack {
+        gap: 2rem;
+      }
 
-    .service-card {
-      position: sticky;
-      top: calc(6.25rem + var(--index) * 1.25rem);
-      min-height: min(33rem, calc(100vh - 11rem));
+      /* Keep paint order tied to document order when Back restores focus to a card link. */
+      .service-card {
+        position: sticky;
+        top: calc(6.25rem + var(--index) * 1.25rem);
+        min-height: min(33rem, calc(100vh - 11rem));
 
-      box-shadow: 0 -18px 50px -30px rgb(14 20 40 / 0.35);
-    }
+        box-shadow: 0 -18px 50px -30px rgb(14 20 40 / 0.35);
+      }
 
-    /*
-     * While a service link has keyboard focus the pile lays flat: the link cannot be covered, and
-     * scrolling on still brings the next card into view. Browsers without `:has()` fall back to
-     * lifting the focused card to the front.
-     */
-    .service-stack:has(:focus-visible) .service-card {
-      position: static;
-    }
+      .service-stack:has(:focus-visible) .service-card {
+        position: static;
+      }
 
-    .service-card:focus-within {
-      z-index: 1;
-    }
-
-    .service-art {
-      min-height: 0;
+      .service-art {
+        min-height: 0;
+      }
     }
   }
 </style>
