@@ -1,0 +1,75 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.600
+Alex can read this job.
+
+00:00:01.600 --> 00:00:04.533
+Why can’t Alex edit it
+or see the invoice?
+
+00:00:04.533 --> 00:00:07.233
+Alex is a technician
+with an active account.
+
+00:00:07.233 --> 00:00:09.667
+J101 is assigned to Alex,
+
+00:00:09.667 --> 00:00:12.033
+so Alex can read the work details.
+
+00:00:12.033 --> 00:00:14.967
+It’s open, so Alex can update
+the work notes.
+
+00:00:14.967 --> 00:00:18.767
+Technicians can’t see billing fields
+or export jobs.
+
+00:00:18.767 --> 00:00:21.600
+J103 is still assigned, but closed.
+
+00:00:21.600 --> 00:00:24.067
+Can Alex save a note?
+
+00:00:24.067 --> 00:00:26.500
+No. Editing requires an open job.
+
+00:00:26.500 --> 00:00:28.733
+The assignment still allows reading.
+
+00:00:28.733 --> 00:00:31.267
+J102 is open, but unassigned.
+
+00:00:31.267 --> 00:00:33.433
+Can Alex read it?
+
+00:00:33.433 --> 00:00:35.633
+No assignment, no details.
+
+00:00:35.633 --> 00:00:39.000
+Now remove Alex’s assignment on J101.
+
+00:00:39.000 --> 00:00:41.767
+The next requests to read and edit
+both fail.
+
+00:00:41.767 --> 00:00:45.467
+Finance can see billing fields
+only on invoiced jobs.
+
+00:00:45.467 --> 00:00:49.267
+Even with a hidden button,
+the server must check every request.
+
+00:00:49.267 --> 00:00:51.467
+Try Alex’s rule in the explorer.
+
+00:00:51.467 --> 00:00:54.633
+On an assigned, open job,
+choose “Edit work notes”.
+
+00:00:54.633 --> 00:00:56.433
+Close the job and check again.
+
+00:00:56.433 --> 00:00:59.033
+Then switch to “View work details”.
