@@ -14,7 +14,7 @@ export default {
   posterFrame: 205,
   toolPrompt: 'Set cleanup to 0 minutes in the planner. Does 10:30 become available?',
   audio: 'online-booking-availability-requirements.mp3',
-  narrationCredit: 'Narration generated with the Kokoro af_heart voice.',
+  narrationCredit: 'AI narration generated with OpenAI’s Marin voice.',
   sounds: [
     {
       file: 'bicycle-bell.mp3',

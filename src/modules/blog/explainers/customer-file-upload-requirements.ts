@@ -24,7 +24,7 @@ export default {
   posterFrame: 116,
   audio: 'customer-file-upload-requirements.mp3',
   narrationCredit:
-    'Narration generated with the Kokoro af_heart voice. Original illustrations and fictional project inbox by Techsouq.',
+    'AI narration generated with OpenAI’s Marin voice. Original illustrations and fictional project inbox by Techsouq.',
   scenes: [
     {
       kind: 'custom',

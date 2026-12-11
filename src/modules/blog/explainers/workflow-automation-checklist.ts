@@ -22,7 +22,7 @@ export default {
   posterFrame: 405,
   audio: 'workflow-automation-checklist.mp3',
   narrationCredit:
-    'Narration generated with the Kokoro af_heart voice. Original diagrams and fictional records by Techsouq.',
+    'AI narration generated with OpenAI’s Marin voice. Original diagrams and fictional records by Techsouq.',
   scenes: [
     {
       kind: 'custom',
