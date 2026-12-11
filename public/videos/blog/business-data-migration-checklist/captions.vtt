@@ -1,0 +1,75 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.533
+All 1,210 customers
+
+00:00:02.533 --> 00:00:04.933
+and all 86 projects arrived.
+
+00:00:04.933 --> 00:00:07.367
+Would you switch systems today?
+
+00:00:07.367 --> 00:00:11.567
+Our fictional rehearsal starts with
+1,240 customer rows.
+
+00:00:11.567 --> 00:00:13.600
+We remove 12 approved test rows
+
+00:00:13.600 --> 00:00:17.267
+and merge 18 duplicate rows
+into the accounts we keep.
+
+00:00:17.267 --> 00:00:19.533
+That leaves 1,210 customers.
+
+00:00:19.533 --> 00:00:21.000
+Both totals match.
+
+00:00:21.000 --> 00:00:23.667
+Ready to sign off?
+
+00:00:23.667 --> 00:00:25.967
+Follow project P-041.
+
+00:00:25.967 --> 00:00:29.867
+Its customer, C-140, maps to T-882.
+
+00:00:29.867 --> 00:00:32.967
+But the project landed under T-019.
+
+00:00:32.967 --> 00:00:35.600
+That customer exists.
+It’s the wrong one.
+
+00:00:35.600 --> 00:00:38.600
+Only 85 of 86 links are correct.
+
+00:00:38.600 --> 00:00:39.900
+Hold the switch.
+
+00:00:39.900 --> 00:00:43.600
+The proposed fix is to link
+this project to T-882.
+
+00:00:43.600 --> 00:00:45.767
+Keep the project count at 86.
+
+00:00:45.767 --> 00:00:49.900
+Before sign-off, recheck all 86 links,
+identities and counts.
+
+00:00:49.900 --> 00:00:51.900
+Have staff repeat the workflow.
+
+00:00:51.900 --> 00:00:53.800
+Open the migration worksheet.
+
+00:00:53.800 --> 00:00:55.733
+Write down one project ID,
+
+00:00:55.733 --> 00:00:57.133
+its expected owner,
+
+00:00:57.133 --> 00:01:00.000
+and the owner you found in rehearsal.
