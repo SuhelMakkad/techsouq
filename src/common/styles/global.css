@@ -185,6 +185,13 @@
       opacity: 1;
       translate: 0 0;
     }
+
+    /* Keyboard focus can reach a link before its scroll reveal starts or finishes. */
+    .js [data-reveal]:focus-within {
+      opacity: 1;
+      translate: 0 0;
+      transition: none;
+    }
   }
 
   @media print {
