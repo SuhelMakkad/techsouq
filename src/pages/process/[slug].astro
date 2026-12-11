@@ -1,0 +1,16 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+
+import { processStages } from '@/modules/marketing/content/process';
+import DetailPage from '@/modules/marketing/pages/detail/index.astro';
+
+export function getStaticPaths() {
+  return processStages.map((stage) => ({ params: { slug: stage.slug }, props: { stage } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { stage } = Astro.props;
+---
+
+<DetailPage group="process" detail={stage} />

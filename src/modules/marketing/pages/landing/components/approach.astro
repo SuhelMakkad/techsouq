@@ -1,33 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 
-import buildImage from '@/modules/marketing/assets/step-build.webp';
-import designImage from '@/modules/marketing/assets/step-design.webp';
-import planImage from '@/modules/marketing/assets/step-plan.webp';
-
-const steps = [
-  {
-    title: 'Plan',
-    description:
-      'We ask what you want to achieve, who will use it and what it has to do. Then we agree what to build first.',
-    detail: 'An agreed scope',
-    image: planImage,
-  },
-  {
-    title: 'Design',
-    description:
-      'We turn the plan into screens you can review. You see how it will look and work, and we revise it with you.',
-    detail: 'Designs you have approved',
-    image: designImage,
-  },
-  {
-    title: 'Build',
-    description:
-      'We build it, test it and fix what we find before your customers or team see it. Then we launch it with you.',
-    detail: 'A working product, live',
-    image: buildImage,
-  },
-];
+import ArrowIcon from '@/components/arrow-icon.astro';
+import { processStages } from '@/modules/marketing/content/process';
 ---
 
 <section id="approach" aria-labelledby="approach-title" class="px-2 sm:px-3">
@@ -49,8 +24,8 @@ const steps = [
       </div>
 
       <ol class="mt-12 grid gap-12 md:grid-cols-3 md:gap-6 lg:mt-20 lg:gap-8">
-        {steps.map((step, index) => (
-          <li data-reveal style={`--reveal-delay: ${index * 0.14}s`}>
+        {processStages.map((step, index) => (
+          <li class="flex flex-col" data-reveal style={`--reveal-delay: ${index * 0.14}s`}>
             <Image
               class="approach-photo"
               src={step.image}
@@ -58,16 +33,25 @@ const steps = [
               widths={[480, 720, 960]}
               sizes="(min-width: 48rem) 31vw, 92vw"
               loading="lazy"
+              style={`view-transition-name: marketing-${step.slug}`}
             />
 
             <h3 class="display-heading mt-7 text-[clamp(1.9rem,3vw,2.5rem)]">{step.title}</h3>
 
             <p class="mt-2 text-[0.95rem] font-medium text-saffron">
               <span class="sr-only">You get:</span>
-              {step.detail}
+              {step.deliverable}
             </p>
 
-            <p class="mt-4 max-w-sm text-[1.05rem] leading-8 text-mist">{step.description}</p>
+            <p class="mt-4 mb-3 max-w-sm text-[1.05rem] leading-8 text-mist">{step.description}</p>
+
+            <a
+              href={`/process/${step.slug}/`}
+              class="text-link mt-auto self-start underline-offset-4 hover:text-saffron hover:underline focus-visible:underline"
+            >
+              How we {step.title.toLowerCase()}
+              <ArrowIcon class="size-4 shrink-0" />
+            </a>
           </li>
         ))}
       </ol>
