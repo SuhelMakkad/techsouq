@@ -52,6 +52,8 @@
   const SAFFRON: Tone = { top: [255, 199, 84], left: [241, 162, 44], right: [204, 131, 22] };
 
   const ROWS = 6;
+  const EXTRA_ROWS = 10;
+
   const GAP = 0.08;
   const MAX_LIFT = 2;
 
@@ -103,7 +105,8 @@
 
       blocks = [];
 
-      for (let row = 0; row < ROWS; row += 1) {
+      // Continue below the canvas edge so more rows fill the bottom, including during hover.
+      for (let row = 0; row < ROWS + EXTRA_ROWS; row += 1) {
         for (let column = -reach; column <= reach; column += 1) {
           if ((row + column) % 2 !== 0) continue;
 
