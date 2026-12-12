@@ -42,16 +42,12 @@ const links = [
           </a>
         </address>
 
-        <div class="flex flex-wrap items-baseline gap-x-5">
-          <Analytics />
-
-          <a
-            href="/privacy/"
-            class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-mist underline underline-offset-4 hover:text-saffron"
-          >
-            Website privacy
-          </a>
-        </div>
+        <a
+          href="/privacy/"
+          class="mt-4 flex min-h-11 w-fit items-center text-sm font-semibold text-mist underline underline-offset-4 hover:text-saffron"
+        >
+          Website privacy
+        </a>
 
         {cta && (
           <a
@@ -91,6 +87,8 @@ const links = [
 
   <FooterSkyline />
 </footer>
+
+<Analytics />
 
 <!-- Inline so reveals never wait on a network request; the head script has already hidden them. -->
 <script is:inline>

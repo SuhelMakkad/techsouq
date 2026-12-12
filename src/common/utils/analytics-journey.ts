@@ -135,8 +135,7 @@ function trackBlogMedia(signal: AbortSignal) {
   const video = document.querySelector<HTMLVideoElement>('#video-guide video');
   if (!video) return;
 
-  // video.played includes playback from before consent. Start a new range on
-  // each seek and merge overlaps so replays never count the same seconds twice.
+  // Count only playback during this view. Merge overlaps so replays count once.
   const ranges: { start: number; end: number }[] = [];
   let position: number | undefined = video.currentTime;
   const resetPosition = () => {

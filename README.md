@@ -113,7 +113,7 @@ After changing the mapping or Google Form settings, send a clearly labelled test
 
 ## Analytics
 
-The [Techsouq GA4 property](https://analytics.google.com/analytics/web/#/a392586452p569271383/admin) has one production web stream (`G-KH5ZTX2QS7`). The site loads the tag when a visitor allows analytics and the document becomes visible. Visitors can change that choice in the footer and read the [website privacy notice](https://www.techsouqhq.com/privacy/). Withdrawal stops tracking, updates Google consent and clears GA cookies. Re-enabling analytics on the same page does not send another page view. A browser back/forward cache restoration starts a new view.
+The [Techsouq GA4 property](https://analytics.google.com/analytics/web/#/a392586452p569271383/admin) has one production web stream (`G-KH5ZTX2QS7`). The site loads the tag by default when the document becomes visible. Analytics cookies are enabled and advertising signals remain disabled. The site honours previous opt-outs saved in the browser. See the [website privacy notice](https://www.techsouqhq.com/privacy/). A browser back/forward cache restoration starts a new view.
 
 Keep Enhanced Measurement off in the stream so the site's event definitions control what gets reported. The site omits enquiry fields, search text, tool inputs, transcripts and generated documents from analytics. It strips fragments and arbitrary query parameters, limits external referrers to their origin and keeps only the path for same-site referrals. Use non-personal campaign labels for `utm_source`, `utm_medium`, `utm_campaign`, `utm_id`, `utm_content` and `utm_term`. Labels may contain up to 80 ASCII letters, digits, hyphens or underscores and must start with a letter or digit. The site drops labels with seven consecutive digits after removing separators. A valid slug can still identify someone, so never put personal details in campaign links.
 
@@ -127,7 +127,7 @@ The [Techsouq enquiry journey](https://analytics.google.com/analytics/web/#/anal
 | `phone_click` | Clicks on a phone link. The site cannot confirm a connected call. |
 | `guide_filter`, `guide_search`, `zero_search_results`, `guide_scroll`, `guide_feature_click` | Topic selection, settled searches with result counts, searches returning no matches, article depth at 25/50/75/90%, and jumps to tools and videos. |
 | `tool_start`, `tool_result`, `tool_export` | First interaction, first valid result, and copy or download actions from guide tools. |
-| `video_start`, `video_progress`, `video_complete` | Video playback, 25/50/75% of distinct footage played since opt-in, and reaching the end. Skips and replays do not add progress. |
+| `video_start`, `video_progress`, `video_complete` | Video playback, 25/50/75% of distinct footage played during the page view, and reaching the end. Skips and replays do not add progress. |
 | `file_download`, `outbound_click` | Clicks on worksheets and other site downloads, and outbound link clicks grouped by destination domain. |
 
 The site sends each `phone_click` and `inquiry_request_dispatched` so repeat actions are visible. To count each type of contact intent once per session, set its key event counting method in [GA4 Events](https://analytics.google.com/analytics/web/#/a392586452p569271383/admin/events/hub). Use Google Forms responses to count received enquiries. Reserve `generate_lead` and `qualify_lead` for confirmed receipt and qualification respectively. Register `results_count` as a custom metric in GA4 to report the number of matching guides.

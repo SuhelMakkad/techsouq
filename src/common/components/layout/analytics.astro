@@ -1,91 +1,12 @@
----
-import { GA_MEASUREMENT_ID } from '@/constants/site';
-
-const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? GA_MEASUREMENT_ID;
-const origin = import.meta.env.PUBLIC_GA_MEASUREMENT_ID
-  ? Astro.site?.origin
-  : 'https://www.techsouqhq.com';
----
-
-{import.meta.env.PROD && origin && /^G-[A-Z0-9]+$/.test(measurementId) && (
-  <div data-analytics-id={measurementId} data-analytics-origin={origin} class="mt-4">
-    <button
-      type="button"
-      class="min-h-11 text-sm font-semibold text-mist underline underline-offset-4 hover:text-saffron"
-      data-analytics-settings
-      aria-controls="analytics-preferences"
-      hidden
-    >
-      Analytics preferences
-    </button>
-
-    <section
-      id="analytics-preferences"
-      class="analytics-panel surface-ink"
-      aria-labelledby="analytics-title"
-      data-analytics-panel
-      tabindex="-1"
-      hidden
-    >
-      <h2 id="analytics-title" class="font-display text-xl font-semibold">
-        Analytics cookies
-      </h2>
-      <p class="mt-2 text-sm leading-relaxed text-mist">
-        We use optional Google Analytics cookies to understand how people use Techsouq. You can
-        change your choice in Analytics preferences in the footer.
-        <a href="/privacy/" class="font-semibold underline underline-offset-4 hover:text-saffron">
-          Website privacy
-        </a>
-      </p>
-
-      <div class="mt-4 flex flex-wrap gap-2.5">
-        <button type="button" class="analytics-choice" data-analytics-choice="denied">
-          Decline
-        </button>
-        <button type="button" class="analytics-choice" data-analytics-choice="granted">
-          Allow analytics
-        </button>
-      </div>
-    </section>
-  </div>
-)}
-
 <script>
+  import { GA_MEASUREMENT_ID } from '@/constants/site';
   import { setupAnalytics } from '@/utils/analytics';
   import { setupJourneyTracking } from '@/utils/analytics-journey';
 
-  const root = document.querySelector<HTMLElement>('[data-analytics-id]');
+  if (import.meta.env.PROD) {
+    const customId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+    const site = customId ? import.meta.env.SITE : 'https://www.techsouqhq.com';
 
-  if (root) setupAnalytics(root, setupJourneyTracking);
+    setupAnalytics(customId ?? GA_MEASUREMENT_ID, site, setupJourneyTracking);
+  }
 </script>
-
-<style>
-  .analytics-panel {
-    position: fixed;
-    inset: auto auto max(0.75rem, env(safe-area-inset-bottom))
-      max(0.75rem, env(safe-area-inset-left));
-    z-index: 60;
-
-    width: min(25rem, calc(100% - 1.5rem));
-    padding: 1.125rem;
-    border: 1px solid var(--color-mist);
-
-    border-radius: 1rem;
-    box-shadow: 0 0.5rem 2rem #11182738;
-  }
-
-  .analytics-choice {
-    min-height: 2.75rem;
-    padding: 0.5rem 0.9rem;
-    border: 1px solid var(--color-mist);
-
-    border-radius: 0.6rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-
-  .analytics-choice:hover {
-    border-color: var(--color-saffron);
-    color: var(--color-saffron);
-  }
-</style>
