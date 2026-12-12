@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.233
+Harbor Lift has two pending renewals.
+
+00:00:03.233 --> 00:00:05.733
+One row stores company ID 101.
+
+00:00:05.733 --> 00:00:08.000
+The other stores 202.
+
+00:00:08.000 --> 00:00:11.000
+Canal Lift has one renewal under 404.
+
+00:00:11.000 --> 00:00:15.700
+In the refreshed company export,
+Harbor Lift is now 303.
+
+00:00:15.700 --> 00:00:19.433
+With the old IDs, which renewals
+still match?
+
+00:00:19.433 --> 00:00:21.933
+Only R-31 for Canal Lift.
+
+00:00:21.933 --> 00:00:26.033
+If Harbor keeps 101,
+R-17 also matches.
+
+00:00:26.033 --> 00:00:28.667
+R-22 still drops out.
+
+00:00:28.667 --> 00:00:33.200
+In the new-ID example,
+use the verified company map.
+
+00:00:33.200 --> 00:00:36.333
+Point both old Harbor IDs to 303.
+
+00:00:36.333 --> 00:00:40.000
+Keep R-17 and R-22 as separate renewals.
+
+00:00:40.000 --> 00:00:42.967
+Canal Lift stays on 404.
+
+00:00:42.967 --> 00:00:48.200
+What if R-22 points to 404 instead?
+
+00:00:48.200 --> 00:00:53.567
+All three rows still match, but R-22
+is under the wrong customer.
+
+00:00:53.567 --> 00:00:55.200
+Hold the reminders.
+
+00:00:55.200 --> 00:00:58.167
+Correct R-22 to 303.
+
+00:00:58.167 --> 00:01:00.767
+Make sure each renewal appears once.
+
+00:01:00.767 --> 00:01:05.467
+Check its company and original due date
+against the contract register.

@@ -1,0 +1,139 @@
+---
+title: 'Keep Renewal Rows After a HubSpot Company Merge'
+description: 'Keep every renewal in your spreadsheet after merging duplicate HubSpot companies. Check old IDs against the current company and verify the result renewal by renewal.'
+pubDate: 2026-12-12
+category: 'Business systems'
+heroImage: '../../assets/blog/hubspot-company-merge-renewals.svg'
+heroImageAlt: 'After a fictional company merge generates a new ID, the spreadsheet matches one of three renewals using the stored IDs and all three using the verified map.'
+socialImage: '/images/blog/hubspot-company-merge-renewals.png'
+---
+
+When you merge two copies of a company in HubSpot, keep every renewal in your spreadsheet and point the old company IDs to the company’s current HubSpot Record ID. Before staff use the refreshed list, check that each pending renewal appears once under its intended customer. Even if the primary company keeps its ID, renewals tied to the other ID can disappear from a list that only shows successful company lookups.
+
+## Why preserving the primary ID saves only some rows
+
+A company ID tells your spreadsheet which customer the work belongs to. A renewal ID tells staff which piece of work is due. A business can have two contracts with the same customer, so both renewals need to stay on the list after their company IDs converge.
+
+HubSpot documents a new Record ID by default after a merge. For accounts enrolled in its Primary ID Preservation for Merged Records public beta, the primary record keeps its ID. Open the merged company to read its current **Record ID**. Search its properties for **Merged Company IDs** to verify which records went into it. HubSpot says merges cannot be undone, so confirm with the account owner that the company records represent the same customer account before merging. Keep records separate if they describe independently managed customer accounts. [HubSpot’s merge behavior and record history](https://knowledge.hubspot.com/records/merge-records)
+
+## Replay three renewals against the new export
+
+A fictional lift maintenance business stores one row per pending contract renewal. It looks up each row’s stored company ID in a fresh HubSpot company export and displays only exact matches. Harbor Lift has two contracts under two copies of the same company. Canal Lift has one contract and stays outside the merge.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Three pending renewals before the fictional HubSpot company merge"
+>
+  <thead>
+    <tr>
+      <th scope="col">Renewal ID</th>
+      <th scope="col">Intended customer</th>
+      <th scope="col">Stored company ID</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">R-17</th>
+      <td>Harbor Lift</td>
+      <td>101</td>
+    </tr>
+    <tr>
+      <th scope="row">R-22</th>
+      <td>Harbor Lift</td>
+      <td>202</td>
+    </tr>
+    <tr>
+      <th scope="row">R-31</th>
+      <td>Canal Lift</td>
+      <td>404</td>
+    </tr>
+  </tbody>
+</table>
+
+In this example, a fresh export after the merge has Harbor Lift under **303** if HubSpot issues a new ID, or **101** if it preserves the primary ID. Canal Lift stays **404** in both snapshots. To replay the comparison, use just those two company rows in each snapshot. For each renewal above, look for its stored ID in the current company rows and mark an absent ID as missing before applying any filter. Then repeat using the verified substitutions in the third column, with 404 kept as it is.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Exact-match outcomes for two fictional company exports after the merge"
+>
+  <thead>
+    <tr>
+      <th scope="col">Current Harbor Lift ID</th>
+      <th scope="col">Using the stored IDs</th>
+      <th scope="col">Verified company ID map</th>
+      <th scope="col">Using the verified map</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">303, new ID</th>
+      <td>1 of 3. R-31 matches.</td>
+      <td>101 to 303 and 202 to 303</td>
+      <td>3 of 3</td>
+    </tr>
+    <tr>
+      <th scope="row">101, primary ID kept</th>
+      <td>2 of 3. R-17 and R-31 match.</td>
+      <td>101 stays 101. 202 becomes 101.</td>
+      <td>3 of 3</td>
+    </tr>
+  </tbody>
+</table>
+
+These are exact-match results from the fictional rows above. A sheet that retains unmatched rows would show a missing company on R-22 instead of hiding the renewal.
+
+## Release the list one renewal at a time
+
+Before the merge, the operations lead saves the unfiltered list with each renewal ID, due date, stored company ID and customer from the contract register. Have the account owner confirm which two CRM company records represent that account and record the approved pair. If the merge already happened and no list was saved, recover the pending rows from the contract register or the last complete snapshot. Have the account owner check the company shown in the register against the current company record and its merge history. Hold any ambiguous assignment for review.
+
+Have the CRM admin include **Record ID** in a fresh company export and verify the old-to-current ID map using the merge history and the confirmed pair. Wait for the export to show the current company. Translate the IDs in a copy of the list and leave unmatched renewals visible for review. Compare by **renewal ID** using the contract register as the reference for the customer and due date. Each pending renewal must appear once, under the current Record ID for that customer, with the same due date as the register. Include an unaffected renewal to catch a change that rewrites too many rows. [HubSpot’s options for exporting records](https://knowledge.hubspot.com/import-and-export/export-records)
+
+For Harbor Lift under 303, all three renewals also appear if someone mistakenly maps 202 to Canal Lift’s valid ID, 404. A count of three and a check that every company exists would both pass. Comparing the company on each renewal exposes the error:
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Per-renewal checks catch a wrong company even when all three rows match"
+>
+  <thead>
+    <tr>
+      <th scope="col">Renewal ID</th>
+      <th scope="col">Approved company ID</th>
+      <th scope="col">Company ID with the bad map</th>
+      <th scope="col">Row check</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">R-17</th>
+      <td>303</td>
+      <td>303</td>
+      <td>Pass.</td>
+    </tr>
+    <tr>
+      <th scope="row">R-22</th>
+      <td>303</td>
+      <td>404</td>
+      <td>Hold. Wrong customer.</td>
+    </tr>
+    <tr>
+      <th scope="row">R-31</th>
+      <td>404</td>
+      <td>404</td>
+      <td>Pass.</td>
+    </tr>
+  </tbody>
+</table>
+
+Withhold reminders from the refreshed list if you cannot verify the complete set of pending renewals, or if any renewal is missing, duplicated, under the wrong company or dated differently from the contract register. Correct the mapping or lookup and rerun the comparison. Use independently verified contracts for urgent follow-up while the list is on hold. The cleanup record can carry the two old IDs, the verified current ID and the affected renewal IDs, even when staff discover the issue after a merge.
+
+If the contracts already live in HubSpot and no workflow depends on the spreadsheet, apply the same check to the existing renewal view. Once it shows each pending renewal once under its confirmed company with the correct due date, staff can work there. If the cleanup is part of changing systems, extend the same check to the other records moving across with the [business data migration checklist](/blog/business-data-migration-checklist/#agree-how-identities-fields-and-relationships-change).
+
+## Sources and further reading
+
+Sources checked 12 December 2026.
+
+- [HubSpot’s guide to merging records](https://knowledge.hubspot.com/records/merge-records) describes the merge behavior and where to find the prior company IDs.
+- [HubSpot’s guide to exporting records](https://knowledge.hubspot.com/import-and-export/export-records) explains how to include Record ID in a company export.
