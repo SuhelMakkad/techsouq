@@ -375,9 +375,9 @@ const fields = [
         try {
           if (!navigator.clipboard) throw new Error('Clipboard unavailable');
 
-          const consent = analyticsSignal();
+          const signal = analyticsSignal();
           await navigator.clipboard.writeText(copyOutput.value);
-          if (consent && !consent.aborted) trackToolExport('clipboard');
+          if (signal && !signal.aborted) trackToolExport('clipboard');
           copyStatus.textContent = error.hidden
             ? 'Comparison copied with your inputs, formulas, and model limitations.'
             : 'The last valid comparison was copied. Correct the input error to include new values.';

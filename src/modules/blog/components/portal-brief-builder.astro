@@ -307,9 +307,9 @@ const defaultBrief = createPortalBrief(DEFAULT_PORTAL_BRIEF);
         try {
           if (!navigator.clipboard) throw new Error('Clipboard unavailable');
 
-          const consent = analyticsSignal();
+          const signal = analyticsSignal();
           await navigator.clipboard.writeText(output.value);
-          if (consent && !consent.aborted) trackToolExport('clipboard');
+          if (signal && !signal.aborted) trackToolExport('clipboard');
           actionStatus.textContent = 'Brief copied, including your edits.';
         } catch {
           output.focus();
