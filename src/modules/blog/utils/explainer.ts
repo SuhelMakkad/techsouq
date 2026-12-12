@@ -65,6 +65,8 @@ export type Scene = DialScene | ScheduleScene | DecisionScene | CustomScene;
 export interface Explainer {
   title: string;
   posterFrame: number;
+  /** Reserve space for native controls below a diagram on narrow screens. */
+  reserveControls?: boolean;
   audio?: string;
   narrationCredit?: string;
   toolPrompt?: string;
