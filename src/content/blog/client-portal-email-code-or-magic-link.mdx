@@ -1,0 +1,145 @@
+---
+title: 'Client Portal Login: Email Code or Magic Link?'
+description: 'Choose an email code or magic link for a client portal. Test the route your client uses when they read email on one device and work in another.'
+pubDate: 2026-12-12
+category: 'Product planning'
+heroImage: '../../assets/blog/client-portal-email-code-or-magic-link.svg'
+heroImageAlt: 'A fictional client opens a portal sign-in email on a phone and works on a laptop. The diagram compares an email code entered on the laptop with a magic link whose exact device route must be tested.'
+socialImage: '/images/blog/client-portal-email-code-or-magic-link.png'
+---
+
+For an invitation-only client portal, make an email code the default sign-in route when clients commonly read email on a phone and work in the portal on a laptop. Use a magic link only when the authentication product supports the client’s cross-device route and the client can open the link themselves before an email security scanner does. A successful sign-in from the project team’s usual browser is not enough: the launch check must reproduce the client’s email-reading device and portal-working device.
+
+The decision is about the first version of a portal where a client needs to approve a proof, download a document, or see a project status. It is not a recommendation to treat email access as sufficient for a regulated or high-risk action; add the appropriate identity and approval controls for that action.
+
+## Choose the route that matches where the client reads email
+
+A provider can put a one-use sign-in action in a magic-link email. An email code asks the client to type a short value into the browser where they started sign-in. That small difference matters when a client starts the portal on a laptop but opens their inbox on a phone.
+
+Clerk documents that its email-link flow can require the same device and browser, and says that its prebuilt same-device setting is enabled by default. In that configuration, opening a desktop sign-in link on a phone leaves the desktop attempt incomplete. Clerk’s email verification codes are entered into the flow after the client requests one. [Clerk’s sign-in options](https://clerk.com/docs/guides/configure/auth-strategies/sign-up-sign-in-options) · [Clerk’s email-link flow](https://clerk.com/docs/go/guides/development/custom-flows/authentication/email-links) · [Clerk’s email-code flow](https://clerk.com/docs/guides/development/custom-flows/authentication/email-sms-otp)
+
+Supabase documents another decision-changing condition: some email providers open incoming links while scanning them, which can consume a one-use confirmation link before the client opens it. Its documented alternative is to put an OTP in the email and have the client enter that OTP on a page in the application. Supabase also says that the email template determines whether its `signInWithOtp` route sends a magic link or a code. [Supabase’s passwordless email guide](https://supabase.com/docs/guides/auth/auth-email-passwordless?language=python&queryGroups=language) · [Supabase’s email-template limitation](https://supabase.com/docs/guides/auth/auth-email-templates)
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Decision table for a client portal email code or magic link"
+>
+  <thead>
+    <tr>
+      <th scope="col">Client situation</th>
+      <th scope="col">Default route</th>
+      <th scope="col">What the supplier must demonstrate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Client opens the portal and the email in the same browser on one device.</th>
+      <td>Magic link can fit.</td>
+      <td>
+        The product’s configured link flow opens the intended portal record and has the documented
+        one-use or recovery behavior.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Client starts on a laptop but normally reads email on a phone.</th>
+      <td>Email code.</td>
+      <td>
+        The product’s documented code flow completes in the laptop browser and opens the intended
+        record.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        The client’s email security service may inspect links before the recipient opens them.
+      </th>
+      <td>Email code unless the supplier proves a safe link route.</td>
+      <td>
+        A consumed link follows the product’s documented recovery behavior, and the code route works
+        for the intended client when it is the selected route.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+This is Techsouq’s decision rule, derived from the documented behaviors above: choose the route whose proof of email access can be completed in the browser where the portal work occurs. Do not infer that every vendor’s link has the same-browser setting, one-use behavior, or scanner behavior. Check the exact product, settings, email template, and tenant before building around either route.
+
+## Replay a normal client and the case that changes the answer
+
+Use this fictional approval scenario in supplier acceptance testing. A project manager invites Maya at Northstar Studio to approve **Proof P-18**. Maya starts at `portal.example` in a fresh laptop browser and enters `maya@northstar.example`. Her company reads that mailbox on a phone before she returns to the laptop to inspect the proof.
+
+The expected result depends on the route:
+
+<table role="table" tabIndex={0} aria-label="Fictional client portal sign-in acceptance cases">
+  <thead>
+    <tr>
+      <th scope="col">Case</th>
+      <th scope="col">Expected result</th>
+      <th scope="col">Release decision if it fails</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Code route: Maya reads the code on her phone and enters it on the laptop.</th>
+      <td>
+        The selected product’s documented code flow completes in the laptop browser and opens Proof
+        P-18 for Maya’s permitted account.
+      </td>
+      <td>Hold release. Fix the code verification or choose a documented cross-device route.</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        Link route: Maya opens the email link on the phone while the laptop waits.
+      </th>
+      <td>
+        The product behaves exactly as the agreed cross-device setting describes. The supplier
+        records which browser, if any, receives the session.
+      </td>
+      <td>
+        Hold release if the chosen product requires the same browser or leaves Maya without a
+        recovery route.
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Link is opened before Maya uses it.</th>
+      <td>
+        The portal follows the product’s documented recovery behavior after a consumed link and
+        gives Maya a clear, safe next action.
+      </td>
+      <td>Use the code route or fix the link flow before inviting clients.</td>
+    </tr>
+  </tbody>
+</table>
+
+The example is illustrative, not a claim about a Techsouq client or a measurement of email scanners. Its purpose is to catch the false pass where a developer clicks the email link in the same browser used to request it. That test proves only the easiest route.
+
+## Keep authentication separate from permission to see a project
+
+An email code or link establishes that the browser completed the sign-in flow for that email address. It does not decide what that account may see. The portal must separately check that Maya’s account has access to Proof P-18 and must deny another invited client, even if both can successfully authenticate. Supabase distinguishes authentication from authorization and describes using application rules to control access to data. [Supabase authentication and authorization](https://supabase.com/docs/guides/auth)
+
+Give the supplier three explicit records: the invited email address, the client organisation, and the project or document it may access. Test a positive control where Maya can open P-18 and a negative control where an invited user from a different fictional client cannot. A portal that rejects everyone has not passed the test; it must allow the intended client while refusing the wrong one.
+
+If several people share one inbox, do not describe an email code as proof of which individual approved the work. Either invite named people to named accounts or record the approval as a business action with the additional identity evidence your process requires. For a first portal release, this distinction belongs in the scope before screens are designed; the [customer portal MVP guide](/blog/customer-portal-mvp-scope/) shows how to describe access and approvals as one workflow.
+
+## Put the route and recovery in the supplier brief
+
+Ask the project owner to write these requirements before implementation:
+
+1. Name the client’s normal portal device and normal email-reading device. If they differ, require the code route or a product-specific, demonstrated cross-device alternative.
+2. State whether a new email address can self-register. For an invitation-only portal, reject unknown addresses rather than creating an account merely because they requested a code.
+3. Require a visible recovery action for an expired code or used link. It should start a new attempt without revealing whether an uninvited email address belongs to a client.
+4. List the exact record the invited client can view, edit, download, or approve. Test that record with an intended and an unintended invited user.
+5. Record the product version, authentication settings, email template, and test date in the handover notes. A vendor setting can change the result of the same acceptance test.
+
+Keep a magic link when the client uses one browser, the product’s documented setting fits that route, and the team can demonstrate recovery from a consumed link. Otherwise, start with an email code and make the approval and permission rules explicit. The code removes one cross-device failure mode; it does not replace authorization, audit evidence, or an approval workflow.
+
+## Sources and further reading
+
+Sources checked 12 December 2026.
+
+- [Clerk’s sign-in options](https://clerk.com/docs/guides/configure/auth-strategies/sign-up-sign-in-options) documents email codes, email links, expiry, and its same-device-and-browser setting.
+- [Clerk’s email-link flow](https://clerk.com/docs/go/guides/development/custom-flows/authentication/email-links) describes the configured link flow and default same-device requirement.
+- [Clerk’s email-code flow](https://clerk.com/docs/guides/development/custom-flows/authentication/email-sms-otp) documents requesting and verifying codes in a custom flow.
+- [Supabase’s passwordless email guide](https://supabase.com/docs/guides/auth/auth-email-passwordless?language=python&queryGroups=language) explains its email-link and OTP choices.
+- [Supabase’s email-template guide](https://supabase.com/docs/guides/auth/auth-email-templates) documents email-link prefetching and its OTP alternative.
+- [Supabase authentication and authorization](https://supabase.com/docs/guides/auth) distinguishes identity verification from data authorization.
