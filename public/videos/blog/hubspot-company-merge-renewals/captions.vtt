@@ -1,64 +1,82 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.233
+00:00:00.000 --> 00:00:03.033
 Harbor Lift has two pending renewals.
 
-00:00:03.233 --> 00:00:05.733
+00:00:03.033 --> 00:00:05.633
 One row stores company ID 101.
 
-00:00:05.733 --> 00:00:08.000
+00:00:05.633 --> 00:00:07.733
 The other stores 202.
 
-00:00:08.000 --> 00:00:11.000
+00:00:07.733 --> 00:00:10.900
 Canal Lift has one renewal under 404.
 
-00:00:11.000 --> 00:00:15.700
+00:00:10.900 --> 00:00:13.067
 In the refreshed company export,
+
+00:00:13.067 --> 00:00:15.600
 Harbor Lift is now 303.
 
-00:00:15.700 --> 00:00:19.433
-With the old IDs, which renewals
-still match?
+00:00:15.600 --> 00:00:17.100
+With the old IDs,
 
-00:00:19.433 --> 00:00:21.933
+00:00:17.100 --> 00:00:19.200
+which renewals still match?
+
+00:00:19.200 --> 00:00:21.800
 Only R-31 for Canal Lift.
 
-00:00:21.933 --> 00:00:26.033
+00:00:21.800 --> 00:00:23.567
 If Harbor keeps 101,
+
+00:00:23.567 --> 00:00:25.933
 R-17 also matches.
 
-00:00:26.033 --> 00:00:28.667
+00:00:25.933 --> 00:00:28.567
 R-22 still drops out.
 
-00:00:28.667 --> 00:00:33.200
+00:00:28.567 --> 00:00:30.467
 In the new-ID example,
+
+00:00:30.467 --> 00:00:32.800
 use the verified company map.
 
-00:00:33.200 --> 00:00:36.333
+00:00:32.800 --> 00:00:35.967
 Point both old Harbor IDs to 303.
 
-00:00:36.333 --> 00:00:40.000
+00:00:35.967 --> 00:00:39.767
 Keep R-17 and R-22 as separate renewals.
 
-00:00:40.000 --> 00:00:42.967
+00:00:39.767 --> 00:00:42.900
 Canal Lift stays on 404.
 
-00:00:42.967 --> 00:00:48.200
-What if R-22 points to 404 instead?
+00:00:42.900 --> 00:00:45.100
+What if R-22
 
-00:00:48.200 --> 00:00:53.567
-All three rows still match, but R-22
-is under the wrong customer.
+00:00:45.100 --> 00:00:48.067
+points to 404 instead?
 
-00:00:53.567 --> 00:00:55.200
+00:00:48.067 --> 00:00:50.133
+All three rows still match,
+
+00:00:50.133 --> 00:00:53.300
+but R-22 is under the wrong customer.
+
+00:00:53.300 --> 00:00:54.767
 Hold the reminders.
 
-00:00:55.200 --> 00:00:58.167
+00:00:54.767 --> 00:00:57.900
 Correct R-22 to 303.
 
-00:00:58.167 --> 00:01:00.767
+00:00:57.900 --> 00:01:00.500
 Make sure each renewal appears once.
 
-00:01:00.767 --> 00:01:05.467
-Check its company and original due date
+00:01:00.500 --> 00:01:01.533
+Check its company
+
+00:01:01.533 --> 00:01:02.900
+and original due date
+
+00:01:02.900 --> 00:01:05.467
 against the contract register.

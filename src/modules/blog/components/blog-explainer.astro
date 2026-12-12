@@ -26,7 +26,7 @@ const sections = chapters(story);
   class="mt-10 overflow-hidden rounded-[1.25rem] border border-line bg-card lg:mt-12 lg:rounded-[2rem]"
 >
   <div class="grid grid-cols-1 items-center lg:grid-cols-[minmax(0,1fr)_minmax(20rem,30%)]">
-    <div class="relative min-w-0 bg-ink">
+    <div class="relative min-w-0 bg-ink" class:list={{ 'reserve-controls': story.reserveControls }}>
       <video
         aria-label={story.title}
         controls
@@ -194,6 +194,16 @@ const sections = chapters(story);
 </script>
 
 <style>
+  .reserve-controls {
+    container-type: inline-size;
+  }
+
+  /* The diagram ends at y = 560 in a 1280px-wide frame. Allow one caption line plus controls below it. */
+  .reserve-controls video:not(:fullscreen) {
+    min-height: calc(43.75cqw + 92px);
+    object-position: top;
+  }
+
   .transcript[open] {
     width: 100%;
   }
