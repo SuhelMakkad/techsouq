@@ -1,71 +1,75 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.167
-The upload says 100%.
+00:00:00.000 --> 00:00:02.567
+Your upload just hit 100%.
 
-00:00:02.167 --> 00:00:04.433
-Why can’t the team open the file?
+00:00:02.567 --> 00:00:04.500
+So why’s the file still locked?
 
-00:00:04.433 --> 00:00:06.767
-That bar only tracks the transfer.
+00:00:04.500 --> 00:00:07.533
+That bar only tells you
+the transfer’s finished.
 
-00:00:06.767 --> 00:00:09.167
-In our fictional project, P41,
+00:00:07.533 --> 00:00:09.533
+Take project P41.
 
-00:00:09.167 --> 00:00:11.600
-the limit is 10 MB per file.
+00:00:09.533 --> 00:00:11.800
+Each file can be up to 10 MB.
 
-00:00:11.600 --> 00:00:13.733
-The 8 MB artwork arrives.
+00:00:11.800 --> 00:00:14.200
+Here comes the artwork. 8 MB.
 
-00:00:13.733 --> 00:00:15.633
-It stays locked during the check.
+00:00:14.200 --> 00:00:17.500
+It’s arrived, but it stays locked
+while it’s checked.
 
-00:00:15.633 --> 00:00:16.933
-The check passes.
+00:00:17.500 --> 00:00:19.233
+There we go. It passed.
 
-00:00:16.933 --> 00:00:19.633
-Now authorized staff can open the artwork.
+00:00:19.233 --> 00:00:21.233
+Now authorized staff can open it.
 
-00:00:19.633 --> 00:00:22.333
-Business approval is a separate decision.
+00:00:21.233 --> 00:00:24.800
+Approving the artwork itself?
+That’s a separate decision.
 
-00:00:22.333 --> 00:00:25.267
-The 2 MB brief reaches 100%.
+00:00:24.800 --> 00:00:27.233
+Now the brief. Just 2 MB.
 
-00:00:25.267 --> 00:00:26.800
-But its check times out.
+00:00:27.233 --> 00:00:29.533
+It reaches 100% too.
 
-00:00:26.800 --> 00:00:28.633
+00:00:29.533 --> 00:00:32.600
+Oh, its check timed out.
 The team still can’t open it.
 
-00:00:28.633 --> 00:00:31.867
+00:00:32.600 --> 00:00:35.867
 The customer sees “Check delayed”
 and a reference, F2.
 
-00:00:31.867 --> 00:00:34.833
-They can follow up
-without sending another copy.
+00:00:35.867 --> 00:00:39.700
+That’s all they need to follow up.
+No need to upload it again.
 
-00:00:34.833 --> 00:00:36.967
-The logo is 12 MB.
+00:00:39.700 --> 00:00:42.033
+And the logo? That’s 12 MB.
 
-00:00:36.967 --> 00:00:40.233
-It’s over the limit, so it’s rejected
-before upload.
+00:00:42.033 --> 00:00:45.500
+Too big. It’s rejected
+before the upload even starts.
 
-00:00:40.233 --> 00:00:43.767
-Which file can the team open?
+00:00:45.500 --> 00:00:49.267
+So which file can the team actually open?
 
-00:00:43.767 --> 00:00:45.500
-Only the artwork.
+00:00:49.267 --> 00:00:50.933
+Just the artwork.
 
-00:00:45.500 --> 00:00:47.833
-Download the file-upload worksheet.
+00:00:50.933 --> 00:00:52.767
+Grab the file upload worksheet.
 
-00:00:47.833 --> 00:00:49.633
-Ask your supplier to show exactly
+00:00:52.767 --> 00:00:54.533
+Ask your supplier for a demo.
 
-00:00:49.633 --> 00:00:53.500
-what the customer and staff see
-when a check times out.
+00:00:54.533 --> 00:00:59.400
+When a check times out, show me
+the customer’s view and the team’s view.

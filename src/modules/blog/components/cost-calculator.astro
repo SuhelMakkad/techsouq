@@ -364,7 +364,9 @@ const fields = [
 
       form.addEventListener('input', () => update(true));
       form.addEventListener('change', () => update(true));
-      form.addEventListener('reset', () => queueMicrotask(update));
+
+      // The browser restores the form defaults after dispatching the reset event.
+      form.addEventListener('reset', () => requestAnimationFrame(() => update()));
 
       form.addEventListener('submit', (event) => {
         event.preventDefault();

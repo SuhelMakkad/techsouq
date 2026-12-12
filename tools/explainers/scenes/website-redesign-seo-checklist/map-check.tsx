@@ -8,13 +8,13 @@ const blue = '#164dd0';
 const gold = '#ffb938';
 const decisions = [
   { label: 'Keep', mark: 'M-26 -10 H26 M-26 10 H26', at: 0 },
-  { label: 'Move', mark: 'M-30 0 H29 M9 -19 L29 0 L9 19', at: 11 },
+  { label: 'Move', mark: 'M-30 0 H29 M9 -19 L29 0 L9 19', at: 14 },
   {
     label: 'Merge',
     mark: 'M-30 -19 C-6 -19 -17 0 3 0 H30 M-30 19 C-6 19 -17 0 3 0 M16 -14 L30 0 L16 14',
-    at: 21,
+    at: 29,
   },
-  { label: 'Remove', mark: 'M-20 -20 L20 20 M-20 20 L20 -20', at: 34 },
+  { label: 'Remove', mark: 'M-20 -20 L20 20 M-20 20 L20 -20', at: 44 },
 ];
 const order = ['plan', 'limits', 'clear', 'check', 'error', 'restore', 'recheck'] as const;
 

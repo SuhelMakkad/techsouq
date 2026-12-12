@@ -64,8 +64,8 @@ const rejected: View = {
 type Step = DeskScene['data']['start'] | NonNullable<DeskScene['cues'][number]['action']>;
 
 // Relative to the start of each spoken cue. Let the viewer see the edit before it travels.
-const editFrame: Partial<Record<Step, number>> = { quantity: 10, price: 35, block: 22 };
-const sendFrame: Partial<Record<Step, number>> = { quantity: 26, risk: 36, confirm: 33 };
+const editFrame: Partial<Record<Step, number>> = { quantity: 24, price: 33, block: 22 };
+const sendFrame: Partial<Record<Step, number>> = { quantity: 52, risk: 42, confirm: 33 };
 
 // Each chapter can be opened directly. Only a committed result belongs in the middle.
 function snapshot(step: Step, elapsed: number, heading: string): View {

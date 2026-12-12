@@ -1,75 +1,78 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.533
-All 1,210 customers
+00:00:00.000 --> 00:00:04.267
+All 1,210 customers made it across.
 
-00:00:02.533 --> 00:00:04.933
-and all 86 projects arrived.
+00:00:04.267 --> 00:00:07.067
+So did all 86 projects.
 
-00:00:04.933 --> 00:00:07.367
+00:00:07.067 --> 00:00:09.567
 Would you switch systems today?
 
-00:00:07.367 --> 00:00:11.567
-Our fictional rehearsal starts with
-1,240 customer rows.
+00:00:09.567 --> 00:00:14.900
+Let’s check. We started this rehearsal
+with 1,240 customer rows.
 
-00:00:11.567 --> 00:00:13.600
-We remove 12 approved test rows
+00:00:14.900 --> 00:00:17.433
+Take out 12 approved test rows,
 
-00:00:13.600 --> 00:00:17.267
-and merge 18 duplicate rows
-into the accounts we keep.
+00:00:17.433 --> 00:00:20.700
+then merge 18 duplicates
+into the accounts we’re keeping.
 
-00:00:17.267 --> 00:00:19.533
+00:00:20.700 --> 00:00:23.667
 That leaves 1,210 customers.
 
-00:00:19.533 --> 00:00:21.000
+00:00:23.667 --> 00:00:25.067
 Both totals match.
 
-00:00:21.000 --> 00:00:23.667
+00:00:25.067 --> 00:00:27.600
 Ready to sign off?
 
-00:00:23.667 --> 00:00:25.967
-Follow project P-041.
+00:00:27.600 --> 00:00:31.533
+Hang on. Look at project P-041.
 
-00:00:25.967 --> 00:00:29.867
-Its customer, C-140, maps to T-882.
+00:00:31.533 --> 00:00:36.600
+Its customer, C-140,
+should now be T-882.
 
-00:00:29.867 --> 00:00:32.967
-But the project landed under T-019.
+00:00:36.600 --> 00:00:40.667
+But where did the project land?
+T-019.
 
-00:00:32.967 --> 00:00:35.600
-That customer exists.
-It’s the wrong one.
+00:00:40.667 --> 00:00:43.533
+That’s a real customer.
+It’s the wrong one!
 
-00:00:35.600 --> 00:00:38.600
-Only 85 of 86 links are correct.
+00:00:43.533 --> 00:00:46.767
+So only 85 of 86 links are right.
 
-00:00:38.600 --> 00:00:39.900
-Hold the switch.
+00:00:46.767 --> 00:00:48.233
+Hold off on the switch.
 
-00:00:39.900 --> 00:00:43.600
-The proposed fix is to link
-this project to T-882.
+00:00:48.233 --> 00:00:51.867
+The proposed fix? Link that project
+to T-882.
 
-00:00:43.600 --> 00:00:45.767
-Keep the project count at 86.
+00:00:51.867 --> 00:00:54.100
+We should still have 86 projects.
 
-00:00:45.767 --> 00:00:49.900
-Before sign-off, recheck all 86 links,
-identities and counts.
+00:00:54.100 --> 00:00:59.533
+Before you sign off, recheck all 86 links,
+the identities and the counts.
 
-00:00:49.900 --> 00:00:51.900
-Have staff repeat the workflow.
+00:00:59.533 --> 00:01:02.000
+Have your team run through the work again.
 
-00:00:51.900 --> 00:00:53.800
-Open the migration worksheet.
+00:01:02.000 --> 00:01:03.800
+Try this in the migration worksheet.
 
-00:00:53.800 --> 00:00:55.733
-Write down one project ID,
+00:01:03.800 --> 00:01:05.400
+Pick one project ID.
 
-00:00:55.733 --> 00:00:57.133
-its expected owner,
+00:01:05.400 --> 00:01:06.900
+Write down who should own it,
 
-00:00:57.133 --> 00:01:00.000
-and the owner you found in rehearsal.
+00:01:06.900 --> 00:01:10.967
+then who actually got it in rehearsal.
+Do they match?

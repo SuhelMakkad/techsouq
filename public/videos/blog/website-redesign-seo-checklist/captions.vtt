@@ -1,72 +1,72 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.800
-Your redesign is live.
+00:00:00.000 --> 00:00:02.067
+Your redesign’s live.
 
-00:00:01.800 --> 00:00:05.200
-Where does an old link to your
-web design service take me?
+00:00:02.067 --> 00:00:04.867
+I’ve still got my old bookmark
+for your web design service.
 
-00:00:05.200 --> 00:00:06.867
-I click my bookmark.
+00:00:04.867 --> 00:00:06.733
+Let’s see where it takes me.
 
-00:00:06.867 --> 00:00:11.367
-One permanent redirect takes me straight
-to the new website design page.
+00:00:06.733 --> 00:00:10.367
+One permanent redirect, and I’m right
+on the new website design page.
 
-00:00:11.367 --> 00:00:15.533
-The services page keeps its address.
-It returns a 200.
+00:00:10.367 --> 00:00:14.200
+Services hasn’t moved.
+Same address, a 200 response.
 
-00:00:15.533 --> 00:00:17.667
-Now I try the website audit link.
+00:00:14.200 --> 00:00:16.167
+What about my website audit link?
 
-00:00:17.667 --> 00:00:20.600
+00:00:16.167 --> 00:00:19.533
 The new strategy page lists
 the checks in an audit.
 
-00:00:20.600 --> 00:00:23.700
-The conversion review link
-lands on that same page.
+00:00:19.533 --> 00:00:21.467
+Conversion review lands here too.
 
-00:00:23.700 --> 00:00:28.033
-The merge works because a second section
-covers where shoppers drop out.
+00:00:21.467 --> 00:00:25.467
+That works! There’s a whole section
+on where shoppers drop out.
 
-00:00:28.033 --> 00:00:30.867
-The old workshop has
-no useful replacement.
+00:00:25.467 --> 00:00:29.667
+Now, the old workshop is gone.
+There’s no useful replacement.
 
-00:00:30.867 --> 00:00:34.100
+00:00:29.667 --> 00:00:32.933
 Would you send me to the homepage?
 
-00:00:34.100 --> 00:00:36.200
-I’d still be looking for the workshop.
+00:00:32.933 --> 00:00:35.000
+I’d still be looking for that workshop.
 
-00:00:36.200 --> 00:00:38.867
-Return a real 404 instead.
+00:00:35.000 --> 00:00:37.467
+Better to return a real 404.
 
-00:00:38.867 --> 00:00:41.867
-Keep. Move. Merge. Remove.
+00:00:37.467 --> 00:00:40.267
+Keep, move, merge, remove.
 
-00:00:41.867 --> 00:00:43.400
-The planner checks your map.
+00:00:40.267 --> 00:00:41.800
+Check your map in the planner.
 
-00:00:43.400 --> 00:00:46.600
+00:00:41.800 --> 00:00:44.533
 It can’t test live pages
 or guarantee rankings.
 
-00:00:46.600 --> 00:00:48.800
-Clear the Move row’s destination.
+00:00:44.533 --> 00:00:46.900
+Try clearing the destination
+in the Move row.
 
-00:00:48.800 --> 00:00:50.367
+00:00:46.900 --> 00:00:48.267
 Press “Check my map”.
 
-00:00:50.367 --> 00:00:52.400
+00:00:48.267 --> 00:00:50.500
 See the missing path error?
 
-00:00:52.400 --> 00:00:54.567
-Restore /website-design
+00:00:50.500 --> 00:00:52.700
+Put /website-design back,
 
-00:00:54.567 --> 00:00:57.100
+00:00:52.700 --> 00:00:55.233
 and check again.

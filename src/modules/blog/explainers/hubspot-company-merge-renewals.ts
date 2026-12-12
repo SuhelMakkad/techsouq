@@ -41,7 +41,6 @@ const sheet = {
 export default {
   title: 'Which renewals still match after a HubSpot merge?',
   posterFrame: 71,
-  reserveControls: true,
   audio: 'hubspot-company-merge-renewals.mp3',
   narrationCredit:
     'Narration generated with OpenAI GPT-Realtime 2.1 Mini using the AI voice Marin. All renewal and company records are fictional.',

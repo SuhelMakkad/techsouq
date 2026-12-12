@@ -35,9 +35,35 @@ test('every article storyboard has source audio, playback files and up-to-date c
       existsSync(new URL(`src/content/blog/${slug}.${ext}`, root)),
     );
     assert.ok(articleExists, `No article matches ${slug}`);
-    for (const file of [story.audio, ...(story.sounds ?? []).map(({ file }) => file)]) {
-      if (file) assert.ok(statSync(new URL(`tools/explainers/public/${file}`, root)).size > 0);
+
+    assert.ok(
+      story.audio && story.narrationCredit?.trim(),
+      `Missing narration or credit for ${slug}`,
+    );
+
+    const audio = new URL('tools/explainers/public/', root);
+    const frames = totalFrames(story);
+    assert.ok(statSync(new URL(story.audio, audio)).size > 0);
+
+    for (const sound of story.sounds ?? []) {
+      const track = `${slug} / ${sound.file}`;
+      assert.ok(statSync(new URL(sound.file, audio)).size > 0, track);
+
+      assert.ok(Number.isInteger(sound.from) && sound.from >= 0 && sound.from < frames, track);
+      assert.ok(sound.volume > 0 && sound.volume <= 1, track);
+
+      assert.ok(sound.title.trim() && sound.creator.trim() && sound.license.trim(), track);
+      assert.match(
+        sound.openverseId ?? '',
+        /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i,
+        track,
+      );
+      assert.ok(
+        [sound.source, sound.licenseUrl].every((url) => new URL(url).protocol === 'https:'),
+        track,
+      );
     }
+
     for (const file of ['explainer.mp4', 'poster.jpg']) {
       assert.ok(statSync(new URL(file, output)).size > 0, `Render ${file} for ${slug}`);
     }
@@ -77,15 +103,18 @@ test('scene cuts, chapter jumps and animation cues stay on the caption timeline'
   const cuts = chapters(booking);
   assert.deepEqual(
     cuts.map(({ from }) => from),
-    [0, 235, 494, 776, 1175],
+    [0, 260, 509, 808, 1182],
   );
   const last = cuts.at(-1)!;
   assert.equal(last.from + last.duration, totalFrames(booking));
-  assert.equal(videoTime(totalFrames(booking) / FPS), '0:51');
+  assert.equal(videoTime(totalFrames(booking) / FPS), '0:52');
   assert.equal(videoTime(59.9), '1:00');
   const [buffer] = actionFrames(cuts[3].scene, 'buffer');
-  assert.equal((cuts[3].from + buffer) / FPS, 34 + 14 / 30);
-  assert.match(captions(booking), /00:00:34\.467 --> 00:00:36\.900\nCleanup runs until 11:20\./);
+  assert.equal((cuts[3].from + buffer) / FPS, 34 + 29 / 30);
+  assert.match(
+    captions(booking),
+    /00:00:34\.967 --> 00:00:37\.433\nWait\. Cleanup takes us to 11:20\./,
+  );
 });
 
 test('captions preserve deliberate breaks, escape markup and reject unreadable cues', () => {

@@ -14,12 +14,47 @@ export type SummaryScene = CustomScene<
 
 export default {
   title: 'Same technician, different permissions',
-  posterFrame: 110,
+  posterFrame: 146,
   audio: 'user-permissions-matrix.mp3',
   narrationCredit:
-    'AI narration generated with OpenAI’s Marin voice. Original illustrations and fictional job records by Techsouq.',
+    'AI narration generated with OpenAI GPT-Realtime 2.1 Mini using the Marin voice. Original illustrations and fictional job records by Techsouq.',
   toolPrompt:
     'In the permission explorer, choose “Edit work notes” with an active account and an assigned open job. Close it, then switch to “View work details”. Check each step.',
+  sounds: [
+    {
+      file: 'user-permissions-matrix-music.mp3',
+      from: 0,
+      volume: 0.84,
+      title: 'Lofi Piano Loop Cmaj 70 BPM.wav',
+      creator: 'holizna',
+      source: 'https://freesound.org/people/holizna/sounds/629173/',
+      openverseId: 'b41449fb-f020-4c3c-ab29-8263a814dd9c',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+    {
+      file: 'soft-button-click.mp3',
+      from: 432,
+      volume: 0.28,
+      title: 'Soft UI Button Click',
+      creator: 'Jummit',
+      source: 'https://freesound.org/people/Jummit/sounds/528561/',
+      openverseId: 'aa763a9d-65bd-4f53-b1ad-a38a4dc1e475',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+    {
+      file: 'ui-button.mp3',
+      from: 1298,
+      volume: 0.158,
+      title: 'UI Button Click',
+      creator: 'benzix2',
+      source: 'https://freesound.org/people/benzix2/sounds/467951/',
+      openverseId: 'd3ab488b-dee1-4c40-89ab-67837664b616',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+  ],
   scenes: [
     {
       ...card,
@@ -27,8 +62,8 @@ export default {
       heading: 'Work order',
       data: { job: 'J103' },
       cues: [
-        { frames: 48, action: 'preview', text: 'Alex can read this job.' },
-        { frames: 88, action: 'question', text: 'Why can’t Alex edit it\nor see the invoice?' },
+        { frames: 76, action: 'preview', text: 'Alex can read this job.' },
+        { frames: 82, action: 'question', text: 'Why are editing and billing off limits?' },
       ],
     } satisfies JobScene,
     {
@@ -37,14 +72,18 @@ export default {
       heading: 'An active technician',
       data: { job: 'J101' },
       cues: [
-        { frames: 81, action: 'account', text: 'Alex is a technician\nwith an active account.' },
-        { frames: 73, action: 'assign', text: 'J101 is assigned to Alex,' },
-        { frames: 71, action: 'read', text: 'so Alex can read the work details.' },
-        { frames: 88, action: 'write', text: 'It’s open, so Alex can update\nthe work notes.' },
+        { frames: 104, action: 'account', text: 'Alex is a technician\nwith an active account.' },
+        { frames: 78, action: 'assign', text: 'J101 is assigned to Alex.' },
+        { frames: 81, action: 'read', text: 'That’s what lets Alex read\nthe work details.' },
         {
-          frames: 114,
+          frames: 111,
+          action: 'write',
+          text: 'It’s open too, so Alex can update\nthe work notes.',
+        },
+        {
+          frames: 134,
           action: 'limits',
-          text: 'Technicians can’t see billing fields\nor export jobs.',
+          text: 'Technicians can’t export jobs,\nand billing details stay hidden.',
         },
       ],
     } satisfies JobScene,
@@ -54,10 +93,10 @@ export default {
       heading: 'Can Alex save a note?',
       data: { job: 'J103' },
       cues: [
-        { frames: 85, action: 'closed', text: 'J103 is still assigned, but closed.' },
-        { frames: 74, action: 'predict-edit', text: 'Can Alex save a note?' },
-        { frames: 73, action: 'deny-edit', text: 'No. Editing requires an open job.' },
-        { frames: 67, action: 'still-read', text: 'The assignment still allows reading.' },
+        { frames: 123, action: 'closed', text: 'Now look at J103.\nStill assigned, but closed.' },
+        { frames: 81, action: 'predict-edit', text: 'Can Alex save a note?' },
+        { frames: 93, action: 'deny-edit', text: 'No. The job has to be open for that.' },
+        { frames: 60, action: 'still-read', text: 'Alex can still read it, though.' },
       ],
     } satisfies JobScene,
     {
@@ -66,9 +105,13 @@ export default {
       heading: 'Can Alex read it?',
       data: { job: 'J102' },
       cues: [
-        { frames: 76, action: 'unassigned', text: 'J102 is open, but unassigned.' },
-        { frames: 65, action: 'predict-read', text: 'Can Alex read it?' },
-        { frames: 66, action: 'deny-read', text: 'No assignment, no details.' },
+        {
+          frames: 126,
+          action: 'unassigned',
+          text: 'Let’s flip it. J102 is open,\nbut it’s unassigned.',
+        },
+        { frames: 72, action: 'predict-read', text: 'Can Alex read this one?' },
+        { frames: 71, action: 'deny-read', text: 'No assignment, no details.' },
       ],
     } satisfies JobScene,
     {
@@ -77,8 +120,12 @@ export default {
       heading: 'Remove the assignment',
       data: { job: 'J101' },
       cues: [
-        { frames: 101, action: 'remove', text: 'Now remove Alex’s assignment on J101.' },
-        { frames: 83, action: 'recheck', text: 'The next requests to read and edit\nboth fail.' },
+        { frames: 103, action: 'remove', text: 'Back to J101. Take Alex off the job.' },
+        {
+          frames: 118,
+          action: 'recheck',
+          text: 'The next time Alex tries to read or edit,\nboth requests fail.',
+        },
       ],
     } satisfies JobScene,
     {
@@ -88,11 +135,14 @@ export default {
       heading: 'Who can see billing fields?',
       data: { view: 'roles' },
       cues: [
-        { frames: 111, text: 'Finance can see billing fields\nonly on invoiced jobs.' },
         {
-          frames: 114,
+          frames: 126,
+          text: 'Even finance can only see billing fields\nonce the job’s been invoiced.',
+        },
+        {
+          frames: 139,
           action: 'server',
-          text: 'Even with a hidden button,\nthe server must check every request.',
+          text: 'Hiding a button isn’t enough.\nThe server has to check every request.',
         },
       ],
     } satisfies SummaryScene,
@@ -105,12 +155,12 @@ export default {
       cues: [
         { frames: 66, text: 'Try Alex’s rule in the explorer.' },
         {
-          frames: 95,
+          frames: 125,
           action: 'edit',
-          text: 'On an assigned, open job,\nchoose “Edit work notes”.',
+          text: 'Start with an assigned, open job.\nChoose “Edit work notes”.',
         },
-        { frames: 54, action: 'close', text: 'Close the job and check again.' },
-        { frames: 78, action: 'read', text: 'Then switch to “View work details”.' },
+        { frames: 63, action: 'close', text: 'Close the job and check again.' },
+        { frames: 140, action: 'read', text: 'Now switch to “View work details”.\nWhat changed?' },
       ],
     } satisfies SummaryScene,
   ],

@@ -11,9 +11,9 @@ Write the final test before recording. For the bicycle studio, a viewer should b
 | Time | What the viewer sees | What it establishes |
 | --- | --- | --- |
 | 0:00 | A dial runs to 40, pauses, then adds 10 minutes in gold. | The rider leaves after 40 minutes. The mechanic and bay are occupied for 50. |
-| 0:08 | A 09:00 visit ends at 09:40. Cleanup reaches the reservation at 09:50. | Two bookings can meet at the same instant. |
-| 0:16 | The same visit slides to 09:15. The reservation stays put. | The last five minutes of fitting and ten minutes of cleanup overlap the reservation. |
-| 0:26 | A 10:30 fitting ends at 11:10. The mechanic’s break starts at 11:15. Pause before revealing cleanup. | The fitting fits. Cleanup alone rules out the slot because it ends at 11:20. |
+| 0:09 | A 09:00 visit ends at 09:40. Cleanup reaches the reservation at 09:50. | Two bookings can meet at the same instant. |
+| 0:17 | The same visit slides to 09:15. The reservation stays put. | The last five minutes of fitting and ten minutes of cleanup overlap the reservation. |
+| 0:27 | A 10:30 fitting ends at 11:10. The mechanic’s break starts at 11:15. Pause before revealing cleanup. | The fitting fits. Cleanup alone rules out the slot because it ends at 11:20. |
 | 0:39 | A booking screen offers a choice of all three starts. It keeps 09:00. | Recheck both calendars at confirmation. The result applies to these three candidates. |
 
 The third example matters. Removing cleanup still leaves 09:15 in conflict, so that case alone cannot demonstrate why a buffer changes availability. In the planner, reset the example, change only cleanup to zero and check available starts. **10:30 and 11:45 appear** alongside 09:00 and 11:30. The first now clears the break. The second now clears closing time.
@@ -77,7 +77,7 @@ pnpm lint
 pnpm build
 ```
 
-The pilot runs for 1,540 frames (51.33 seconds) at 1280 × 720 and 30 fps. The renderer stages `explainer.mp4`, `poster.jpg` and `captions.vtt` together in a temporary directory before replacing the files in `public/videos/blog/<slug>/`. The site build does not render videos. Rerender after a change to visuals, fonts, audio or timing, even when the captions still pass.
+The pilot runs for 1,571 frames (52.37 seconds) at 1280 × 720 and 30 fps. The renderer stages `explainer.mp4`, `poster.jpg` and `captions.vtt` together in a temporary directory before replacing the files in `public/videos/blog/<slug>/`. The site build does not render videos. Rerender after a change to visuals, fonts, audio or timing, even when the captions still pass.
 
 ## Build a storyboard
 
@@ -130,9 +130,9 @@ Each pair gives a start and duration in seconds. Measure pauses at quiet points 
 Here is the pause in the 10:30 scene. The break is already visible. The extra time appears only when the narration mentions it.
 
 ```ts
-{ frames: 62, text: 'Is that enough time?' },
-{ frames: 73, action: 'buffer', text: 'Cleanup runs until 11:20.' },
-{ frames: 68, action: 'result', text: 'That’s 5 minutes into the break.' },
+{ frames: 77, text: 'Enough time?' },
+{ frames: 74, action: 'buffer', text: 'Wait. Cleanup takes us to 11:20.' },
+{ frames: 59, action: 'result', text: 'That’s five minutes into the break!' },
 ```
 
 ## Add a renderer
@@ -238,7 +238,7 @@ Drive animation from `frame` so the outgoing image holds still during a transiti
 
 ## Review the exported article
 
-- **At phone size**, review the actual 16:9 player at about 350 pixels wide. Check the smallest times, narrowest bars and longest labels. Place deliberate breaks with `\n` in display copy. Leave the bottom 160 pixels of the 720p frame clear for captions and the poster’s lower left clear for Play.
+- **At phone size**, review the 16:9 picture in a player about 350 pixels wide. Pause with the native controls and English captions showing. The player reserves space below the diagram based on whether any cue uses two lines. Check the smallest times, narrowest bars and longest labels. Place deliberate breaks with `\n` in display copy. Leave the bottom 160 pixels of the 720p frame clear for captions and the poster’s lower left clear for Play.
 - **With the sound muted**, follow the example once without captions. Identify the decision by text, shape or position as well as color. Then enable English captions. Use one or two lines of up to 42 characters each, split at a natural pause. Shorten the script if reading the captions leaves no time to see what moved.
 - **With the screen hidden**, listen for the numbers, the reason and the final action. Check how a generated voice pronounces clock times. Play the exported video on a phone speaker. Lower or remove any music or effect that masks a word, and check that the ending sounds natural.
 - **With a keyboard**, start playback, jump to a chapter before and after loading the MP4, seek backwards, pause and expand the transcript. Confirm the active chapter follows playback. On a narrow screen open Chapters first. With JavaScript disabled, check native playback, captions and the transcript.
@@ -271,4 +271,4 @@ search_openverse_audio 'bicycle bell'
 2. Trim the clip and add any fades or loops before rendering. The renderer plays each file once at a fixed volume, starting at frame `from`.
 3. Keep `audio` for narration. Add each background track or effect to the storyboard’s `sounds` array with `file`, `from`, `volume`, `title`, `creator`, `source`, `openverseId`, `license` and `licenseUrl`. Check the credits alongside the transcript.
 
-For example, the [booking storyboard](../src/modules/blog/explainers/online-booking-availability-requirements.ts) opens with gis_sweden’s 1.56-second bicycle bell at `volume: 0.19`. Adjust the level for each recording. [Openverse record](https://openverse.org/audio/c6e5438a-e933-46c8-9b4c-09d09d9dd851) · [Original recording](https://freesound.org/people/gis_sweden/sounds/536554/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+For example, the [booking storyboard](../src/modules/blog/explainers/online-booking-availability-requirements.ts) opens with gis_sweden’s 1.56-second bicycle bell at `volume: 0.118`. Adjust the level for each recording. [Openverse record](https://openverse.org/audio/c6e5438a-e933-46c8-9b4c-09d09d9dd851) · [Original recording](https://freesound.org/people/gis_sweden/sounds/536554/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)

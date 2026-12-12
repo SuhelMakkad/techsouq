@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import story from '../../explainers/workflow-automation-checklist.ts';
-import { actionFrames, chapters, FPS, totalFrames } from '../explainer.ts';
+import { actionFrames, chapters, FPS } from '../explainer.ts';
 import {
   bookings,
   deliveries,
@@ -88,5 +88,7 @@ test('the timed-out request pauses before the search and the recovery follows th
     recovery.scene.cues.map((cue) => cue.action),
     ['confirm', 'correct', 'eligible', 'check', 'create', 'finish'],
   );
-  assert.equal(totalFrames(story), 1932);
+
+  const [finish] = actionFrames(recovery.scene, 'finish');
+  assert.ok(recovery.duration - finish >= 3 * FPS, 'Hold the verified count before the worksheet.');
 });
