@@ -20,14 +20,17 @@ type Action = NonNullable<RenewalScene['cues'][number]['action']>;
 
 const headings: Partial<Record<Action, string>> = {
   merge: 'Harbor Lift now uses 303',
-  ask: 'Which IDs still match?',
+  exact: 'Exact matches only',
+  ask: 'Which renewals still match?',
   matches: 'Only R-31 matches',
   primary: 'If Harbor keeps 101',
   missing: 'R-22 still drops out',
   map: 'Both IDs point to 303',
   separate: 'Keep both renewals',
   unchanged: 'Canal keeps 404',
+  wrong: 'What if R-22 points to 404?',
   count: 'Every ID matches',
+  follow: 'Where does R-22 go?',
 };
 
 function Ticket({ row, lookup, translate }: { row: Renewal; lookup: string; translate: number }) {
@@ -121,13 +124,27 @@ function Company({
 }
 
 // The upper end stays with the renewal, even when its destination changes.
-function Link({ offset, matched, reveal }: { offset: number; matched: boolean; reveal: number }) {
+function linkPath(offset: number) {
+  return `M0 330C0 399 ${offset} 383 ${offset} 455`;
+}
+
+function Link({
+  offset,
+  matched,
+  reveal,
+  follow = 0,
+}: {
+  offset: number;
+  matched: boolean;
+  reveal: number;
+  follow?: number;
+}) {
   const color = matched ? 'white' : gold;
 
   return (
     <g opacity={reveal}>
       <path
-        d={`M0 330C0 399 ${offset} 383 ${offset} 455`}
+        d={linkPath(offset)}
         fill="none"
         stroke={color}
         strokeWidth="8"
@@ -135,6 +152,18 @@ function Link({ offset, matched, reveal }: { offset: number; matched: boolean; r
         strokeDasharray={matched ? '100' : '9 7'}
         strokeDashoffset={100 * (1 - reveal)}
       />
+      {follow > 0 && (
+        <path
+          d={linkPath(offset)}
+          fill="none"
+          stroke={gold}
+          strokeWidth="12"
+          strokeLinecap="round"
+          pathLength="1"
+          strokeDasharray="1"
+          strokeDashoffset={1 - follow}
+        />
+      )}
       <g transform={`translate(${offset / 2} 393) scale(${reveal})`}>
         <circle r="30" fill={color} stroke={blue} strokeWidth="5" />
         <path
@@ -188,7 +217,20 @@ function BeforeMerge({ scene, frame }: SceneProps<RenewalScene>) {
     (action) => actionFrames(scene, action)[0],
   );
 
-  if (frame < starts[0]) return <Opening rows={rows} frame={frame} />;
+  if (frame < starts[0]) {
+    const [question] = actionFrames(scene, 'disappear');
+
+    return (
+      <>
+        <Opening rows={rows} frame={frame} />
+        <g opacity={progress(frame, question, question + 17)}>
+          <Label x={70} y={516} size={46} color="white" weight={570}>
+            Why did both disappear?
+          </Label>
+        </g>
+      </>
+    );
+  }
 
   const shift = starts.slice(1).reduce((sum, start) => sum + progress(frame, start, start + 18), 0);
 
@@ -235,8 +277,9 @@ function RenewalSheet(props: SceneProps<RenewalScene>) {
   const scenario = wrong ? 'wrong' : mapped ? 'verified' : primary ? 'primary' : 'new';
   const { results, harbor, canal, count } = lookupRenewals(rows, scenario);
 
-  const merge = refresh ? progress(frame, 0, 24) : 1;
-  const reroute = progress(since('wrong'), 0, 28);
+  const merge = refresh ? progress(frame, 13, 42) : 1;
+  const reroute = progress(since('wrong'), 0, 32);
+  const follow = progress(since('follow'), 12, 45);
   const showCount = since('matches') >= 0 || since('map') >= 34 || since('count') >= 0;
 
   const current = scene.cues.findLast(({ action }) => {
@@ -254,7 +297,7 @@ function RenewalSheet(props: SceneProps<RenewalScene>) {
         const translate = test ? 1 : progress(mapAge, 0, 18);
         const offset = [88, -88 + 378 * reroute, 0][i];
 
-        const emphasis = i === 2 ? since('unchanged') : since('separate') - i * 34;
+        const emphasis = i === 2 ? since('unchanged') : since('separate') - i * 18;
         const lift = progress(emphasis, 0, 10) - progress(emphasis, 13, 31);
 
         let reveal = refresh ? progress(since('matches'), 0, 18) : 1;
@@ -275,7 +318,14 @@ function RenewalSheet(props: SceneProps<RenewalScene>) {
               </g>
             )}
 
-            <Link offset={offset} matched={!!row.company} reveal={reveal} />
+            <g opacity={i === 1 ? 1 : 1 - 0.7 * follow}>
+              <Link
+                offset={offset}
+                matched={!!row.company}
+                reveal={reveal}
+                follow={i === 1 ? follow : 0}
+              />
+            </g>
             <g transform={`translate(0 ${-13 * lift})`}>
               <Ticket row={row} lookup={row.lookup} translate={i === 2 ? 0 : translate} />
             </g>
@@ -283,7 +333,7 @@ function RenewalSheet(props: SceneProps<RenewalScene>) {
         );
       })}
 
-      <g transform="translate(440 0)" opacity={refresh ? progress(frame, 24, 44) : 1}>
+      <g transform="translate(440 0)" opacity={refresh ? progress(frame, 42, 74) : 1}>
         <Company {...harbor} merged />
       </g>
       <g transform="translate(1040 0)">

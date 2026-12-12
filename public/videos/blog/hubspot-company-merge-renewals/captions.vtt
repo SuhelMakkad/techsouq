@@ -1,82 +1,115 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.033
-Harbor Lift has two pending renewals.
+00:00:00.000 --> 00:00:02.100
+Harbor Lift has two contracts
 
-00:00:03.033 --> 00:00:05.633
-One row stores company ID 101.
+00:00:02.100 --> 00:00:03.333
+up for renewal.
 
-00:00:05.633 --> 00:00:07.733
-The other stores 202.
+00:00:03.333 --> 00:00:05.300
+So why would both disappear
 
-00:00:07.733 --> 00:00:10.900
-Canal Lift has one renewal under 404.
+00:00:05.300 --> 00:00:08.033
+when you merge two records in HubSpot?
 
-00:00:10.900 --> 00:00:13.067
-In the refreshed company export,
+00:00:08.033 --> 00:00:09.267
+Look at the company IDs
 
-00:00:13.067 --> 00:00:15.600
-Harbor Lift is now 303.
+00:00:09.267 --> 00:00:10.533
+in your spreadsheet.
 
-00:00:15.600 --> 00:00:17.100
-With the old IDs,
+00:00:10.533 --> 00:00:12.800
+One renewal says 101.
 
-00:00:17.100 --> 00:00:19.200
-which renewals still match?
+00:00:12.800 --> 00:00:14.767
+The other says 202.
 
-00:00:19.200 --> 00:00:21.800
-Only R-31 for Canal Lift.
+00:00:14.767 --> 00:00:16.333
+And over here, Canal Lift
 
-00:00:21.800 --> 00:00:23.567
-If Harbor keeps 101,
+00:00:16.333 --> 00:00:19.033
+has its own renewal under 404.
 
-00:00:23.567 --> 00:00:25.933
-R-17 also matches.
+00:00:19.033 --> 00:00:21.633
+Now we merge the two Harbor records.
 
-00:00:25.933 --> 00:00:28.567
-R-22 still drops out.
+00:00:21.633 --> 00:00:24.633
+In the new export, Harbor Lift is 303.
 
-00:00:28.567 --> 00:00:30.467
-In the new-ID example,
+00:00:24.633 --> 00:00:27.100
+If your sheet only shows exact matches,
 
-00:00:30.467 --> 00:00:32.800
-use the verified company map.
+00:00:27.100 --> 00:00:30.033
+which renewals will you see?
 
-00:00:32.800 --> 00:00:35.967
-Point both old Harbor IDs to 303.
+00:00:30.033 --> 00:00:32.967
+Just one! R-31, for Canal Lift.
 
-00:00:35.967 --> 00:00:39.767
-Keep R-17 and R-22 as separate renewals.
+00:00:32.967 --> 00:00:34.667
+Even if Harbor keeps 101,
 
-00:00:39.767 --> 00:00:42.900
-Canal Lift stays on 404.
+00:00:34.667 --> 00:00:36.600
+you only get R-17 back.
 
-00:00:42.900 --> 00:00:45.100
-What if R-22
+00:00:36.600 --> 00:00:39.100
+R-22 is still missing.
 
-00:00:45.100 --> 00:00:48.067
-points to 404 instead?
+00:00:39.100 --> 00:00:41.233
+So let’s go back to 303.
 
-00:00:48.067 --> 00:00:50.133
-All three rows still match,
+00:00:41.233 --> 00:00:42.467
+Check the merge history,
 
-00:00:50.133 --> 00:00:53.300
-but R-22 is under the wrong customer.
+00:00:42.467 --> 00:00:45.667
+then point both old Harbor IDs to 303.
 
-00:00:53.300 --> 00:00:54.767
+00:00:45.667 --> 00:00:47.300
+Keep the two renewals separate.
+
+00:00:47.300 --> 00:00:49.567
+And leave Canal on 404.
+
+00:00:49.567 --> 00:00:50.767
+Now watch what happens
+
+00:00:50.767 --> 00:00:53.933
+if I send R-22 to 404 instead.
+
+00:00:53.933 --> 00:00:55.367
+Three out of three.
+
+00:00:55.367 --> 00:00:57.533
+Looks good, right?
+
+00:00:57.533 --> 00:00:59.967
+Wait. Follow that middle line.
+
+00:00:59.967 --> 00:01:01.067
+We’re about to send
+
+00:01:01.067 --> 00:01:03.000
+Harbor’s reminder to Canal Lift!
+
+00:01:03.000 --> 00:01:04.400
 Hold the reminders.
 
-00:00:54.767 --> 00:00:57.900
-Correct R-22 to 303.
+00:01:04.400 --> 00:01:06.933
+Let’s put R-22 back on 303.
 
-00:00:57.900 --> 00:01:00.500
-Make sure each renewal appears once.
+00:01:06.933 --> 00:01:08.000
+Before you hit send,
 
-00:01:00.500 --> 00:01:01.533
-Check its company
+00:01:08.000 --> 00:01:08.900
+check each renewal
 
-00:01:01.533 --> 00:01:02.900
-and original due date
-
-00:01:02.900 --> 00:01:05.467
+00:01:08.900 --> 00:01:10.700
 against the contract register.
+
+00:01:10.700 --> 00:01:12.533
+One row, the right customer,
+
+00:01:12.533 --> 00:01:14.133
+and the original due date.
+
+00:01:14.133 --> 00:01:16.500
+Now you’re ready.

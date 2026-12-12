@@ -72,8 +72,8 @@ function Contract({ row }: { row: Renewal }) {
 }
 
 export function Opening({ rows, frame }: { rows: Renewal[]; frame: number }) {
-  const fan = progress(frame, 29, 59);
-  const underline = progress(frame, 40, 63);
+  const fan = progress(frame, 41, 67);
+  const underline = progress(frame, 49, 70);
 
   return (
     <>
@@ -122,7 +122,7 @@ export function Opening({ rows, frame }: { rows: Renewal[]; frame: number }) {
       <g
         transform={`translate(${969 + fan * 118} ${322 + fan * 43}) rotate(${3 + fan * 5}) scale(.9)`}
       >
-        <g opacity={progress(frame, 29, 39)}>
+        <g opacity={progress(frame, 41, 51)}>
           <Contract row={rows[1]} />
         </g>
       </g>
