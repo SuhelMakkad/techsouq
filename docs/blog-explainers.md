@@ -99,6 +99,25 @@ Check each take against the script, especially the numbers and the final sentenc
 
 Once the narration is in place, consider [subtle background audio or sound effects from Openverse](#background-audio-and-sound-effects). Keep the voiceover on its own when the extra sound would distract from the lesson.
 
+### Record and mix locally
+
+Use [record.py](../tools/explainers/record.py) with `uv` and an `OPENAI_API_KEY` in your environment. Write the spoken words in one file and the scene directions in another. Spell out identifiers the way they should sound, such as “R twenty-two” and “three oh three”. Record into a scratch directory outside the checkout. Each invocation records one paid take.
+
+```sh
+work=$(mktemp -d)
+uv run tools/explainers/record.py marin script.txt direction.txt "$work/marin.wav"
+```
+
+Listen to the entire WAV. The Realtime transcript can include words missing from the audio. Once you choose a take, [prepare-audio.py](../tools/explainers/prepare-audio.py) uses FFmpeg to level the voice, place pauses and duck the music under speech. For the [renewal example](../src/modules/blog/explainers/hubspot-company-merge-renewals.ts), the first pause leaves room for a piano chord. The next two let the viewer predict a match and trace the wrong ID.
+
+```sh
+python3 tools/explainers/prepare-audio.py voice "$work/marin.wav" "$work/voice.mp3" --pause 0:0.433 --pause 28.55:0.6 --pause 55.5:0.7
+
+python3 tools/explainers/prepare-audio.py music loop.mp3 "$work/voice.mp3" "$work/piano.mp3" --cue 0:24 --cue 30.2:24 --cue 62.6:13.8
+```
+
+Each pair gives a start and duration in seconds. Measure pauses at quiet points on the original take. Measure music cues on the edited narration. Each cue restarts the [downloaded piano loop](https://freesound.org/people/holizna/sounds/629170/), repeats it if needed and fades out. Choose new times for each performance. Keep only the approved voice, prepared music and effects in `tools/explainers/public/` so a normal render needs neither API access nor the scratch files.
+
 ### Time the picture to the words
 
 | Scene | Inputs | When to reveal |

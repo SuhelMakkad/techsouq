@@ -62,7 +62,7 @@ function Register({ frame, scene }: SceneProps<CheckScene>) {
 
   const entries = [
     { text: 'One row per renewal', start: review },
-    { text: 'Correct company', start: company },
+    { text: 'Correct company', start: company + 22 },
     { text: 'Original due date', start: date },
   ];
 
@@ -137,7 +137,7 @@ function ContractCheck(props: SceneProps<CheckScene>) {
 
   if (frame >= review) return <Register {...props} />;
 
-  const fix = progress(frame, correct, correct + 25);
+  const fix = progress(frame, correct + 15, correct + 40);
   const corrected = fix >= 0.5;
   const paused = frame >= hold && !corrected;
 
