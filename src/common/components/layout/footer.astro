@@ -42,7 +42,16 @@ const links = [
           </a>
         </address>
 
-        <Analytics />
+        <div class="flex flex-wrap items-baseline gap-x-5">
+          <Analytics />
+
+          <a
+            href="/privacy/"
+            class="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-mist underline underline-offset-4 hover:text-saffron"
+          >
+            Website privacy
+          </a>
+        </div>
 
         {cta && (
           <a
