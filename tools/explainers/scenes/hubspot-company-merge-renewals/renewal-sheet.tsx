@@ -64,26 +64,32 @@ function RenewalSheet({ scene, frame }: SceneProps<RenewalScene>) {
     if (release) result = 'One row per renewal. Check company and date.';
   }
 
+  // Native captions enter the upper half of the video in the 320px article viewport.
   const storedCues = [cue('first'), cue('second'), cue('third')];
-  const firstRowY = 306;
+  const firstRowY = 173;
 
   return (
     <>
-      <Label display x={76} y={112} size={76} color="white">
+      <Label display x={76} y={55} size={62} color="white">
         {scene.heading}
       </Label>
-      <Label x={80} y={173} size={37} color="white">
+      <Label x={80} y={83} size={31} color="white">
         {subtitle}
       </Label>
-      <rect x="75" y="221" width="1130" height="253" rx="24" fill="white" />
+      <rect x="75" y="91" width="1130" height="38" rx="12" fill={caution ? saffron : ink} />
+      <Label x={109} y={118} size={32} color={caution ? ink : 'white'} weight={650}>
+        {result}
+      </Label>
+
+      <rect x="75" y="137" width="1130" height="137" rx="15" fill="white" />
       {columnsForStage.map((label, index) => (
-        <Label key={index} x={columns[index]} y={264} size={31} color={blue} weight={650}>
+        <Label key={index} x={columns[index]} y={159} size={27} color={blue} weight={650}>
           {label}
         </Label>
       ))}
 
       {rows.map((row, index) => {
-        const y = firstRowY + index * 61;
+        const y = firstRowY + index * 35;
         const inMerge = row.stored !== row.approved;
         const showsWrong = row.renewal === 'R-22' && caution;
         const isExactMatch = row.stored === (keptPrimary ? '101' : '303') || !inMerge;
@@ -112,14 +118,14 @@ function RenewalSheet({ scene, frame }: SceneProps<RenewalScene>) {
 
         return (
           <g key={row.renewal}>
-            <rect x="94" y={y - 26} width="1092" height="57" rx="11" fill={rowColor} />
+            <rect x="94" y={y - 4} width="1092" height="34" rx="8" fill={rowColor} />
             <g opacity={isStored ? 0.35 + 0.65 * reveal : 1}>
               {values.map((value, column) => (
                 <Label
                   key={column}
                   x={columns[column]}
                   y={y + 14}
-                  size={36}
+                  size={34}
                   weight={column === 0 ? 700 : 550}
                 >
                   {value}
@@ -127,25 +133,11 @@ function RenewalSheet({ scene, frame }: SceneProps<RenewalScene>) {
               ))}
             </g>
             {isMap && separate && inMerge && (
-              <rect
-                x="94"
-                y={y - 26}
-                width="1092"
-                height="57"
-                rx="11"
-                fill="none"
-                stroke={blue}
-                strokeWidth="3"
-              />
+              <rect x="96" y={y - 5} width="5" height="26" rx="2.5" fill={blue} />
             )}
           </g>
         );
       })}
-
-      <rect x="75" y="491" width="1130" height="67" rx="19" fill={caution ? saffron : ink} />
-      <Label x={109} y={537} size={40} color={caution ? ink : 'white'} weight={650}>
-        {result}
-      </Label>
     </>
   );
 }
