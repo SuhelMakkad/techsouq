@@ -98,6 +98,8 @@
 </section>
 
 <script>
+  import { trackToolResult } from '@/utils/analytics';
+
   import {
     checkExamplePermission,
     DEFAULT_PERMISSION_EXAMPLE,
@@ -138,6 +140,7 @@
         });
 
         if (checked.invalidFields[0]) control(checked.invalidFields[0]).focus();
+        else if (!resetExample) trackToolResult();
       }
 
       form.addEventListener('submit', (event) => {

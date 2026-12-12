@@ -46,7 +46,11 @@ const currentState = (href: string) => {
       </nav>
 
       <div class="flex items-center justify-end gap-2">
-        <a href="/#contact" class="header-cta hidden whitespace-nowrap md:inline-flex">
+        <a
+          href="/#contact"
+          data-analytics-placement="desktop_header"
+          class="header-cta hidden whitespace-nowrap md:inline-flex"
+        >
           Start a project
           <span class="header-cta-icon">
             <ArrowIcon class="size-3.5" direction="diagonal" />
@@ -74,6 +78,7 @@ const currentState = (href: string) => {
       {links.map(({ label, href }, index) => (
         <a
           class="mobile-menu-link"
+          data-analytics-placement="mobile_menu"
           href={href}
           aria-current={currentState(href)}
           style={`--i: ${index}`}
@@ -83,7 +88,12 @@ const currentState = (href: string) => {
       ))}
     </div>
 
-    <a href="/#contact" class="mobile-menu-cta" style={`--i: ${links.length}`}>
+    <a
+      href="/#contact"
+      data-analytics-placement="mobile_menu"
+      class="mobile-menu-cta"
+      style={`--i: ${links.length}`}
+    >
       Start a project
       <span class="mobile-menu-cta-icon">
         <ArrowIcon direction="diagonal" />

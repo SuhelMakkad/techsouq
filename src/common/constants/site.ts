@@ -1,3 +1,5 @@
+export const GA_MEASUREMENT_ID = 'G-KH5ZTX2QS7';
+
 export const SITE_NAME = 'Techsouq';
 export const SITE_TITLE = `${SITE_NAME} | Websites, web apps and custom software`;
 

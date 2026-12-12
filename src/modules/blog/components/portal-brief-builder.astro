@@ -170,6 +170,8 @@ const defaultBrief = createPortalBrief(DEFAULT_PORTAL_BRIEF);
 </portal-brief-builder>
 
 <script>
+  import { trackToolExport, trackToolResult } from '@/utils/analytics';
+
   import { createPortalBrief } from '@/modules/blog/utils/portal-brief';
   import type { BillingScope, DocumentHandling } from '@/modules/blog/utils/portal-brief';
 
@@ -255,6 +257,8 @@ const defaultBrief = createPortalBrief(DEFAULT_PORTAL_BRIEF);
             successMetric: fieldValue('successMetric'),
           });
 
+          trackToolResult();
+
           if (next === output.value) {
             generationStatus.textContent =
               'The brief already matches these inputs. You can edit it directly below.';
@@ -304,6 +308,7 @@ const defaultBrief = createPortalBrief(DEFAULT_PORTAL_BRIEF);
           if (!navigator.clipboard) throw new Error('Clipboard unavailable');
 
           await navigator.clipboard.writeText(output.value);
+          trackToolExport('clipboard');
           actionStatus.textContent = 'Brief copied, including your edits.';
         } catch {
           output.focus();
@@ -331,6 +336,7 @@ const defaultBrief = createPortalBrief(DEFAULT_PORTAL_BRIEF);
 
         link.click();
         link.remove();
+        trackToolExport('download');
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 
         actionStatus.textContent =

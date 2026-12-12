@@ -85,6 +85,8 @@ import {
 </section>
 
 <script>
+  import { trackToolResult } from '@/utils/analytics';
+
   import {
     calculatePerformanceBudget,
     parseTransferKb,
@@ -154,6 +156,8 @@ import {
 
         formula.textContent = `${format(values.current)} kB current + ${format(values.added)} kB additions − ${format(values.removed)} kB net removals = ${format(result.total)} kB. ${format(values.ceiling)} − ${format(result.total)} = ${format(result.remaining)} kB remaining.`;
         formula.hidden = false;
+
+        if (!reset) trackToolResult();
       } catch (cause) {
         title.textContent = 'Check your inputs';
         message.textContent = 'Correct the highlighted input, then calculate again.';
