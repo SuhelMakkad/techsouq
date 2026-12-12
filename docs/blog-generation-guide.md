@@ -9,7 +9,7 @@ Apply the [quality bar](#the-quality-bar), Answer Engine Optimization (AEO), and
 Work through these steps in order. Each step links to the section that holds its rules.
 
 1. **Preflight.** Read the task's authorizations for revisions, commits, pushes, and deployment. Confirm which independent reviewer the run will use for the [editorial gate](#editorial-gate) and where its working notes and [run report](#run-report) will be kept. For a run expected to publish, confirm how it will verify the production deployment. If the checkout holds uncommitted changes that are not yours, work in a separate git worktree created from the authorized base.
-2. **Research.** Follow [Research before writing](#1-research-before-writing), including the five-article comparison in [Vary the collection](#vary-the-collection). Pass the [topic gate](#topic-gate) or choose another candidate.
+2. **Research.** Check [service fit](#service-fit) before researching each candidate. Compare the [five most recent articles](#vary-the-collection), follow [Research before writing](#1-research-before-writing), and pass the [topic gate](#topic-gate) before drafting.
 3. **Brief.** Complete the [article brief](#2-complete-a-short-article-brief).
 4. **Draft.** Write the article and build any reader-facing tool, fixture, or graphic it depends on, following sections 3, 5, and 6.
 5. **Editorial gate.** Have the independent reviewer run the [editorial gate](#editorial-gate) and the [AEO and GEO checks](#aeo-and-geo-checks). Revise and review again as the gate requires.
@@ -51,6 +51,26 @@ Every article should help a reader make a specific decision or produce something
 
 Before drafting, finish this sentence: “After reading this, a reader facing **[specific situation]** can **[observable action]**, using **[example, tool, or method]**, which the best existing answers do not provide because **[gap]**.” If the answer is only “understand the importance of something,” narrow the topic.
 
+### Service fit
+
+Start with a decision a founder or business owner faces about a project Techsouq could deliver. Check the [current service descriptions](../src/modules/marketing/content/services.ts) and name one primary service for each candidate.
+
+- **Websites** cover decisions such as how to redesign a site without losing enquiries, migrate content, or verify a performance improvement.
+- **Web apps** cover decisions such as which workflow a customer portal needs first, who can approve a document, or how a booking system should handle cancellations.
+- **Custom software** covers decisions such as when to replace a spreadsheet, connect existing systems, or build an internal tool around a business rule.
+
+**Require a direct connection.** Who owns the decision? What could they hire Techsouq to build or change? How will the answer help them decide whether to proceed, define the work, compare options, or verify the result? Reject a candidate if any answer depends on imagining a future project unrelated to the reader's immediate problem.
+
+Apply this check to supplied topics and scheduled runs alike. A vendor can be central to the question when its capabilities affect the project decision. Routine product support, billing calculations, and day-to-day operations alone fall outside scope. A service link, a sales pitch, or a closing paragraph about custom development cannot establish fit.
+
+| Question to reject | Project question worth researching |
+| --- | --- |
+| How many Zapier tasks will a replay consume? | When do repeated outages justify replacing a Zap with a custom integration? |
+| How do I repair a renewal spreadsheet after a HubSpot merge? | Can the team keep its renewal spreadsheet, or does it need a sync that preserves contract ownership after merges? |
+| How do I enable SharePoint file requests? | Can SharePoint meet a client's upload and approval requirements, or does the team need a portal? |
+
+Research the revised question from scratch if it changes the decision. Show when keeping the existing tool wins. A well-supported recommendation to avoid a build can pass.
+
 ### Vary the collection
 
 Readers and search systems judge the site as well as the page. Any shape repeated on every run makes the collection read as mass-produced, even when each article is careful. It has happened twice: most of the first 19 articles shared a “This guide…” scope paragraph, a fictional worked example, and a downloadable supplier worksheet, and the next five, published 21–25 November 2026, all had question titles and mostly centered on a test or rehearsal before a purchase.
@@ -70,7 +90,7 @@ The forms below are prompts for that choice. Combine them when the reader's deci
 | Supplier rehearsal or acceptance brief | Verify a supplier's work | Observable checks with expected results and a completed specimen |
 | Decision-shaping explainer | Use a term correctly with a supplier | A definition tied to what it changes in scope, cost, or risk |
 
-Balance topics across the buying journey: deciding whether to build, budgeting, choosing and briefing a supplier, delivery, acceptance and launch, and operating afterward. When candidates are otherwise equal, prefer a stage that the five most recent articles do not cover.
+Use variety to choose among candidates that pass [service fit](#service-fit). Balance decisions across planning, budgeting, choosing and briefing a supplier, delivery, acceptance, launch, and improvements after launch. When candidates are otherwise equal, prefer a stage that the five most recent articles do not cover.
 
 ## 1. Research before writing
 
@@ -124,7 +144,12 @@ Four early articles show the standard and what would lift each one to the best a
 
 ### Topic gate
 
-**Proceed when you can name a decision the existing answers leave unresolved and show how this article will resolve it.** Otherwise narrow the question, obtain the missing evidence, or choose another topic, and record why.
+**Both conditions must pass before drafting.**
+
+1. **Service fit.** The primary question and planned answer address the [project decision](#service-fit) directly. Record the buyer, service, and specific work the decision affects.
+2. **Original contribution.** Name the decision the best existing answers leave unresolved and show how the article will resolve it.
+
+Record why each rejected candidate failed. Reframe the question within the task's scope, obtain missing evidence, or choose another candidate under the [run limit](#the-quality-bar). Search demand and novelty cannot override a failed service fit check.
 
 ## 2. Complete a short article brief
 
@@ -132,6 +157,8 @@ Use this template before writing prose. It is a working brief, not extra frontma
 
 ```text
 Reader and situation:
+Primary Techsouq service and the specific work the buyer could commission:
+Project decision and how the answer changes what the buyer will do:
 Primary question / search intent:
 AEO questions and expected answers: record the exact primary question, a rephrasing in the words of a buyer who does not know the technical term, and a scenario question with an explicit decision-changing fact. For each, record the expected action and qualification separately from the question text:
 Related search wording, with evidence if available:
@@ -447,12 +474,15 @@ Run this gate on the complete draft before implementation polish. The author doe
 
 1. **Confirm a reviewer before drafting.** Use a human who did not write the draft, or a separate agent session started fresh with only the reviewer materials below, such as a new subagent or a separate CLI run. If neither is available, do not publish; report `blocked: independent review unavailable`.
 2. **Review in two stages.** First give the reviewer the three AEO question texts, the complete draft, and any reader-facing artifact or prototype. Withhold the brief, research notes, and expected answers. Ask the reviewer to:
+   - identify the buyer, the project decision, and the work it affects from the title, opening, and main example, ignoring promotional copy and service links;
    - state the article's answer, recommendation, and original contribution in one sentence each;
    - record the action and qualification they recover for each AEO question and point to the supporting passage;
    - name the first paragraph worth keeping and any passage a reader would not miss;
    - flag generic passages, unsupported claims, and unnecessary hedges.
 
    Once the reviewer records those responses, compare them with the brief and record any material mismatch. Then give the reviewer the comparators from step 3 of [Research before writing](#1-research-before-writing), the evidence for consequential claims, and the locations of the declared GEO targets. Ask the reviewer to reconstruct each target from its visible passage and evidence, verify the consequential evidence, exercise the artifact or next step without the author's notes, and identify the strongest reason to choose a cheaper or simpler option and the case most likely to make the recommendation fail. Resolve material mismatches before passing the gate.
+
+   **Verify [service fit](#service-fit) separately from the score.** In the second stage, give the reviewer the [current service descriptions](../src/modules/marketing/content/services.ts). Ask them to match the decision they identified to a service and cite the passage that helps the buyer make it. If the project decision is incidental or missing, the draft fails even with a score of 10/10. Return to the [topic gate](#topic-gate) if the question changes.
 
 3. **The reviewer scores each criterion from 0 to 2,** citing the passage, source, or result behind each score. A 0 is absent or misleading, a 1 is present but incomplete, and a 2 is demonstrated by an exact passage, verified result, or usable output. For any score below 2, the reviewer names the correction that would raise it.
 
@@ -464,7 +494,7 @@ Run this gate on the complete draft before implementation polish. The author doe
    | Specificity | Instructions name the actor, input, expected result, and failure action; no generic patterns remain. |
    | Fidelity to the question | The article answers the question the reader asked, at the scope its title and opening promise. |
 
-4. **Pass at 9 of 10, with a 2 for original contribution and for evidence,** no missing element from the [quality bar](#the-quality-bar), and passing [AEO and GEO checks](#aeo-and-geo-checks). A tolerated 1 must be a polish issue that leaves the promised decision, its qualification, and the reader's ability to act intact. An unsupported material claim, a fabricated or implied experience, or an example that disagrees with its tool, table, or graphic blocks release regardless of score.
+4. **Require a passing service fit check, at least 9 of 10 overall, and a 2 for both original contribution and evidence.** Every element of the [quality bar](#the-quality-bar) and the [AEO and GEO checks](#aeo-and-geo-checks) must also pass. A tolerated 1 must be a polish issue that leaves the promised decision, its qualification, and the reader's ability to act intact. An unsupported material claim, a fabricated or implied experience, or an example that disagrees with its tool, table, or graphic blocks release regardless of score.
 5. **Revise and review again.** Re-review any material change to the recommendation, qualifications, evidence, worked example, or artifact output before release. If any required part of the gate still fails after two revisions, reject the candidate, count it toward the run's candidate limit, and narrow the question or choose another topic. Record the scores, the reviewer's main objections, and what changed in the run report.
 
 ### AEO and GEO checks
@@ -540,6 +570,7 @@ End every run with one report, whatever the outcome. Include it in the final res
 
 - **Outcome:** what was published or prepared, or `skipped: editorial gate` or `blocked` as defined in [the quality bar](#the-quality-bar). List the candidates considered and what happened to each, with the reason for any rejection.
 - **Location:** the article URL, or where a draft was saved, or that none was saved.
+- **Service fit.** Name the buyer, the primary service, the project decision, and the reviewer's verdict with its supporting passage.
 - **Contribution:** the decision the article resolves, its original contribution, and whether that is cited, observed, or derived. For a test, say what was exercised and where its fixture and output are kept.
 - **Collection:** the form, the buying stage, and the five-article comparison, with the reason for any reused form.
 - **Review:** who or what reviewed the draft, the gate scores, the reviewer's main objections, and what changed.
