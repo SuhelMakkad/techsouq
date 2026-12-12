@@ -56,7 +56,7 @@ const origin = import.meta.env.PUBLIC_GA_MEASUREMENT_ID
 
   const root = document.querySelector<HTMLElement>('[data-analytics-id]');
 
-  if (root && setupAnalytics(root)) setupJourneyTracking();
+  if (root) setupAnalytics(root, setupJourneyTracking);
 </script>
 
 <style>

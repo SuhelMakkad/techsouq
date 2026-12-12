@@ -170,7 +170,7 @@ const defaultBrief = createPortalBrief(DEFAULT_PORTAL_BRIEF);
 </portal-brief-builder>
 
 <script>
-  import { trackToolExport, trackToolResult } from '@/utils/analytics';
+  import { analyticsSignal, trackToolExport, trackToolResult } from '@/utils/analytics';
 
   import { createPortalBrief } from '@/modules/blog/utils/portal-brief';
   import type { BillingScope, DocumentHandling } from '@/modules/blog/utils/portal-brief';
@@ -307,8 +307,9 @@ const defaultBrief = createPortalBrief(DEFAULT_PORTAL_BRIEF);
         try {
           if (!navigator.clipboard) throw new Error('Clipboard unavailable');
 
+          const consent = analyticsSignal();
           await navigator.clipboard.writeText(output.value);
-          trackToolExport('clipboard');
+          if (consent && !consent.aborted) trackToolExport('clipboard');
           actionStatus.textContent = 'Brief copied, including your edits.';
         } catch {
           output.focus();

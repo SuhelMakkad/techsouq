@@ -173,7 +173,7 @@ const facts = [
 </html>
 
 <script>
-  import { track } from '@/utils/analytics';
+  import { analyticsSignal, track, trackGuideSearch } from '@/utils/analytics';
 
   const browser = document.querySelector<HTMLElement>('[data-post-browser]');
   const controls = browser?.querySelector<HTMLElement>('[data-filters]');
@@ -199,7 +199,7 @@ const facts = [
     let topic = topics.has(requested) ? requested : 'all';
     let resultsCount = 0;
     let searchTimer: number | undefined;
-
+    let searchSignal: AbortSignal | undefined;
     let lastTrackedSearch = '';
 
     const apply = () => {
@@ -272,13 +272,10 @@ const facts = [
 
     function trackSearch() {
       window.clearTimeout(searchTimer);
+      if (!searchSignal || searchSignal.aborted) return;
 
       const term = search.value.trim().toLowerCase();
-      if (
-        term &&
-        term !== lastTrackedSearch &&
-        track('guide_search', { guide_topic: topic, results_count: resultsCount })
-      ) {
+      if (term && term !== lastTrackedSearch && trackGuideSearch(topic, resultsCount)) {
         lastTrackedSearch = term;
       }
     }
@@ -286,8 +283,9 @@ const facts = [
     search.addEventListener('input', () => {
       apply();
       window.clearTimeout(searchTimer);
+      searchSignal = analyticsSignal();
 
-      if (search.value.trim()) searchTimer = window.setTimeout(trackSearch, 700);
+      if (searchSignal && search.value.trim()) searchTimer = window.setTimeout(trackSearch, 700);
       else lastTrackedSearch = '';
     });
 
