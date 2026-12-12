@@ -1,6 +1,7 @@
 ---
 import ArrowIcon from '@/components/arrow-icon.astro';
 import Brand from '@/components/brand.astro';
+import Analytics from '@/components/layout/analytics.astro';
 import FooterSkyline from '@/components/layout/footer-skyline.astro';
 
 import { SITE_ADDRESS, SITE_PHONE, SITE_PHONE_HREF } from '@/constants/site.ts';
@@ -41,8 +42,14 @@ const links = [
           </a>
         </address>
 
+        <Analytics />
+
         {cta && (
-          <a href="/#contact" class="button button-saffron mt-9">
+          <a
+            href="/#contact"
+            data-analytics-placement="footer_cta"
+            class="button button-saffron mt-9"
+          >
             Start a project
             <span class="button-icon">
               <ArrowIcon class="size-4" direction="diagonal" />
@@ -55,7 +62,7 @@ const links = [
         <ul class="border-t border-white/14">
           {links.map(({ label, href }) => (
             <li class="border-b border-white/14">
-              <a class="footer-link group" href={href}>
+              <a class="footer-link group" href={href} data-analytics-placement="footer_nav">
                 {label}
                 <ArrowIcon class="size-5 text-mist transition-transform duration-500 ease-out-expo group-hover:translate-x-1 group-hover:text-saffron" />
               </a>

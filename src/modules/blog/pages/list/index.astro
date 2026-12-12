@@ -153,7 +153,11 @@ const facts = [
               </h2>
             </div>
 
-            <a href="/#contact" class="button button-saffron shrink-0 self-start lg:self-auto">
+            <a
+              href="/#contact"
+              data-analytics-placement="guides_cta"
+              class="button button-saffron shrink-0 self-start lg:self-auto"
+            >
               Start a project
               <span class="button-icon">
                 <ArrowIcon class="size-4" direction="diagonal" />
@@ -169,6 +173,8 @@ const facts = [
 </html>
 
 <script>
+  import { track } from '@/utils/analytics';
+
   const browser = document.querySelector<HTMLElement>('[data-post-browser]');
   const controls = browser?.querySelector<HTMLElement>('[data-filters]');
   const search = browser?.querySelector<HTMLInputElement>('[data-search]');
@@ -191,6 +197,10 @@ const facts = [
     const topics = new Set(chips.map((chip) => chip.dataset.topicFilter));
     const requested = new URL(window.location.href).searchParams.get('topic') ?? 'all';
     let topic = topics.has(requested) ? requested : 'all';
+    let resultsCount = 0;
+    let searchTimer: number | undefined;
+
+    let lastTrackedSearch = '';
 
     const apply = () => {
       const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -207,6 +217,8 @@ const facts = [
       chips.forEach((chip) => {
         chip.setAttribute('aria-pressed', String(chip.dataset.topicFilter === topic));
       });
+
+      resultsCount = shown;
 
       // The lead wrapper carries the spacing, so collapse it when its card is filtered out.
       lead.hidden = cards[0]?.card.hidden ?? true;
@@ -240,6 +252,8 @@ const facts = [
     };
 
     const selectTopic = (next: string) => {
+      if (topic !== next) track('guide_filter', { guide_topic: next });
+
       topic = next;
       syncUrl();
       revealPressed();
@@ -256,9 +270,33 @@ const facts = [
       chip.addEventListener('click', () => selectTopic(chip.dataset.topicFilter ?? 'all'));
     });
 
-    search.addEventListener('input', apply);
+    function trackSearch() {
+      window.clearTimeout(searchTimer);
+
+      const term = search.value.trim().toLowerCase();
+      if (
+        term &&
+        term !== lastTrackedSearch &&
+        track('guide_search', { guide_topic: topic, results_count: resultsCount })
+      ) {
+        lastTrackedSearch = term;
+      }
+    }
+
+    search.addEventListener('input', () => {
+      apply();
+      window.clearTimeout(searchTimer);
+
+      if (search.value.trim()) searchTimer = window.setTimeout(trackSearch, 700);
+      else lastTrackedSearch = '';
+    });
+
+    search.addEventListener('change', trackSearch);
 
     browser.querySelector('[data-reset]')?.addEventListener('click', () => {
+      window.clearTimeout(searchTimer);
+      lastTrackedSearch = '';
+
       search.value = '';
       selectTopic('all');
       search.focus();

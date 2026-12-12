@@ -214,6 +214,8 @@ const fields = [
 </cost-calculator>
 
 <script>
+  import { trackToolExport, trackToolResult } from '@/utils/analytics';
+
   import {
     calculateCosts,
     createCostComparison,
@@ -279,7 +281,7 @@ const fields = [
         });
       };
 
-      const update = () => {
+      const update = (interaction = false) => {
         form
           .querySelectorAll('[aria-invalid]')
           .forEach((field) => field.removeAttribute('aria-invalid'));
@@ -352,19 +354,21 @@ const fields = [
 
           error.hidden = true;
           error.textContent = '';
+
+          if (interaction) trackToolResult();
         } catch (cause) {
           error.textContent = `${cause instanceof Error ? cause.message : 'Check your inputs.'} Results show the last valid comparison.`;
           error.hidden = false;
         }
       };
 
-      form.addEventListener('input', update);
-      form.addEventListener('change', update);
+      form.addEventListener('input', () => update(true));
+      form.addEventListener('change', () => update(true));
       form.addEventListener('reset', () => queueMicrotask(update));
 
       form.addEventListener('submit', (event) => {
         event.preventDefault();
-        update();
+        update(true);
       });
 
       this.querySelector('[data-copy-comparison]')?.addEventListener('click', async () => {
@@ -372,6 +376,7 @@ const fields = [
           if (!navigator.clipboard) throw new Error('Clipboard unavailable');
 
           await navigator.clipboard.writeText(copyOutput.value);
+          trackToolExport('clipboard');
           copyStatus.textContent = error.hidden
             ? 'Comparison copied with your inputs, formulas, and model limitations.'
             : 'The last valid comparison was copied. Correct the input error to include new values.';

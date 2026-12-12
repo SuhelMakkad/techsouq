@@ -111,6 +111,24 @@ With JavaScript enabled, the website sends URL-encoded values using a credential
 
 After changing the mapping or Google Form settings, send a clearly labelled test enquiry and verify its values in the Responses tab, including a blank company and multiline project details. Confirm the form remains accessible without signing in before deploying the site.
 
+## Analytics
+
+The [Techsouq GA4 property](https://analytics.google.com/analytics/web/#/a392586452p569271383/admin) has one production web stream (`G-KH5ZTX2QS7`). The site loads the Google tag after a visitor chooses **Allow analytics**. Visitors can change that choice from the footer. The tag sends one page view per page load or browser back/forward cache restoration, along with permitted campaign tags and a referrer. Keep Enhanced Measurement off in the stream so the site's event definitions control what gets reported. Google Analytics receives no enquiry fields, search text, tool inputs, transcripts, or generated documents.
+
+The [Techsouq enquiry journey](https://analytics.google.com/analytics/web/#/analysis/a392586452p569271383/edit/bKwQhNYpRRKy5j8KGxY3uw) shows page views → enquiry section views → starts → submit attempts → dispatched requests. Its steps allow intervening events and break down results by device category. Use Path exploration with page paths or event names to see journeys through services, process pages, and guides before a visitor arrives at the form.
+
+| Events | What they measure |
+| --- | --- |
+| `navigation_click`, `home_section_view`, `contact_cta_click` | Internal navigation, visible home section headings, and clicks into the enquiry section. |
+| `contact_view`, `inquiry_start`, `inquiry_validation_error`, `inquiry_submit_attempt`, `inquiry_request_dispatched`, `inquiry_submit_error` | Enquiry reach, first input, validation, submission, dispatch, and network or timeout errors. A dispatch means the browser completed the request to Google Forms. Check the Forms Responses tab for confirmed enquiries. |
+| `phone_click` | Clicks that open the device's phone handler. GA4 counts this key event once per session. |
+| `guide_filter`, `guide_search`, `guide_scroll`, `guide_feature_click` | Topic selection, settled searches with result counts, article depth at 25/50/75/90%, and jumps to tools and videos. |
+| `tool_start`, `tool_result`, `tool_export` | First interaction, first valid result, and copy or download actions from guide tools. |
+| `video_start`, `video_progress`, `video_complete` | Video playback, 25/50/75% played, and reaching the end. |
+| `file_download`, `outbound_click` | Clicks on worksheets and other site downloads, and outbound link clicks grouped by destination domain. |
+
+Production tracking runs on `https://www.techsouqhq.com`. For a build with a dedicated test measurement ID, set `PUBLIC_GA_MEASUREMENT_ID` and `SITE_URL` to the test destination. A blank `PUBLIC_GA_MEASUREMENT_ID` disables collection. Astro development mode also disables it.
+
 ## Writing blog articles
 
 Follow the [blog generation guide](docs/blog-generation-guide.md) for the full research, writing, interactive-tool, graphics, SEO, and validation workflow, including a reusable brief and generation request.

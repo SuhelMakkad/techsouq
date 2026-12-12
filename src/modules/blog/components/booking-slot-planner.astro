@@ -160,6 +160,8 @@ const exampleSlots = calculateBookingSlots(BOOKING_SLOT_EXAMPLE);
 </section>
 
 <script>
+  import { trackToolResult } from '@/utils/analytics';
+
   import {
     BookingSlotInputError,
     calculateBookingSlots,
@@ -226,6 +228,8 @@ const exampleSlots = calculateBookingSlots(BOOKING_SLOT_EXAMPLE);
             row.insertCell().textContent = formatBookingTime(time);
           }
         }
+
+        if (!reset) trackToolResult();
 
         results.hidden = slots.length === 0;
         status.textContent = `${reset ? 'Example reset. ' : ''}${formatBookingSlotCount(slots.length)}`;

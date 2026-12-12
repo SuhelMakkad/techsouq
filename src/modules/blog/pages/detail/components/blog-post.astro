@@ -254,14 +254,22 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
               </p>
 
               <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <a href="/#contact" class="button button-saffron">
+                <a
+                  href="/#contact"
+                  data-analytics-placement="article_cta"
+                  class="button button-saffron"
+                >
                   Start a project
                   <span class="button-icon">
                     <ArrowIcon class="size-4" direction="diagonal" />
                   </span>
                 </a>
 
-                <a href="/#services" class="text-link text-white">
+                <a
+                  href="/#services"
+                  data-analytics-placement="article_cta"
+                  class="text-link text-white"
+                >
                   See what we build <ArrowIcon class="size-4" />
                 </a>
               </div>

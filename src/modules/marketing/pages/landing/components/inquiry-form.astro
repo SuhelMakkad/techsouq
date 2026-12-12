@@ -30,6 +30,7 @@ const inputClass =
       Prefer to call?{' '}
       <a
         href={SITE_PHONE_HREF}
+        data-analytics-placement="contact"
         class="font-semibold whitespace-nowrap text-brand underline underline-offset-4"
       >
         {SITE_PHONE}
@@ -128,6 +129,8 @@ const inputClass =
 </form>
 
 <script>
+  import { track, trackInquiryStart } from '@/utils/analytics';
+
   const form = document.querySelector<HTMLFormElement>('#inquiry-form');
   const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const buttonLabel = button?.querySelector<HTMLSpanElement>('[data-submit-label]');
@@ -136,6 +139,27 @@ const inputClass =
 
   if (form && button && buttonLabel && status) {
     let submitting = false;
+    let validationPending = false;
+
+    form.addEventListener(
+      'invalid',
+      () => {
+        trackInquiryStart();
+        trackOnceValidation();
+      },
+      true,
+    );
+
+    function trackOnceValidation() {
+      // Native constraint validation can emit one event per invalid field.
+      if (validationPending) return;
+
+      validationPending = true;
+      track('inquiry_validation_error');
+      window.setTimeout(() => {
+        validationPending = false;
+      });
+    }
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -152,6 +176,8 @@ const inputClass =
         }
       }
 
+      trackInquiryStart();
+      track('inquiry_submit_attempt');
       submitting = true;
       button.disabled = true;
       buttonLabel.textContent = 'Sending…';
@@ -173,8 +199,12 @@ const inputClass =
         });
 
         // Google returns an opaque response, so this does not confirm receipt.
+        track('inquiry_request_dispatched');
         status.textContent = 'Thanks for your enquiry.';
       } catch {
+        track('inquiry_submit_error', {
+          error_type: controller.signal.aborted ? 'timeout' : 'network',
+        });
         status.textContent =
           'We couldn’t confirm your enquiry was sent. Your details are still here. Please try again.';
       } finally {
@@ -188,6 +218,8 @@ const inputClass =
     });
 
     form.addEventListener('input', () => {
+      trackInquiryStart();
+
       if (!submitting) {
         status.textContent = '';
       }
