@@ -85,9 +85,19 @@ Create a storyboard at `src/modules/blog/explainers/<article-slug>.ts` using the
 
 1. Write a specific `title` for the player. Give each scene a short `chapter` for navigation and a `heading` for the frame. The chapter defaults to the heading. Keep the answer out of the chapter label when you want the viewer to guess.
 2. Choose the diagram that shows the change. The [scene types](../src/modules/blog/utils/explainer.ts) define the inputs. The [renderers](../tools/explainers/scenes/) draw the results.
-3. Read the script aloud. Keep a single thought per cue and leave a beat after a question. Describe important visual changes in the narration so someone listening can follow the reasoning. Put the recording in `tools/explainers/public/` and set `audio` to its filename. The included recordings use [OpenAI text to speech](https://developers.openai.com/api/docs/guides/text-to-speech/) with `gpt-4o-mini-tts` and the `marin` voice. Record related lines together for a conversational delivery. Check each take against the script, especially the numbers and the final sentence, and identify the AI voice in `narrationCredit`.
+3. Read the script aloud. Keep a single thought per cue and describe important visual changes so someone listening can follow the reasoning. [Record the voiceover](#record-the-voiceover) before setting the animation timing.
 4. Mark each cue’s end on the recording, including pauses. Multiply the cumulative seconds by 30, round to a whole frame and subtract the preceding cut frame to get `frames`. Set `action` on the spoken line that triggers a reveal. Adding a caption between two actions then leaves their meaning intact.
 5. Pick a settled `posterFrame` that makes sense before playback. If the article has an interactive tool, use `toolPrompt` to propose one small experiment. The player links it to the existing `#interactive-tool` anchor.
+
+### Record the voiceover
+
+Use **GPT-Realtime 2.1 Mini** (`gpt-realtime-2.1-mini`) through the [OpenAI Realtime API](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) for every new or re-recorded voiceover. Choose **Marin** (`marin`) or **Cedar** (`cedar`) and keep the same voice throughout the video.
+
+Record related lines together. Ask the narrator to speak to one person and give specific directions for changes in tone, pace and emphasis. For example, ask “Is that enough time?” with genuine curiosity, pause so the viewer can predict the answer, then slow down and stress “five minutes” when revealing the overlap.
+
+Check each take against the script, especially the numbers and the final sentence. Save the chosen recording in `tools/explainers/public/`, set `audio` to its filename and identify the AI voice in `narrationCredit`.
+
+Once the narration is in place, consider [subtle background audio or sound effects from Openverse](#background-audio-and-sound-effects). Keep the voiceover on its own when the extra sound would distract from the lesson.
 
 ### Time the picture to the words
 
@@ -211,23 +221,35 @@ Drive animation from `frame` so the outgoing image holds still during a transiti
 
 - **At phone size**, review the actual 16:9 player at about 350 pixels wide. Check the smallest times, narrowest bars and longest labels. Place deliberate breaks with `\n` in display copy. Leave the bottom 160 pixels of the 720p frame clear for captions and the poster’s lower left clear for Play.
 - **With the sound muted**, follow the example once without captions. Identify the decision by text, shape or position as well as color. Then enable English captions. Use one or two lines of up to 42 characters each, split at a natural pause. Shorten the script if reading the captions leaves no time to see what moved.
-- **With the screen hidden**, listen for the numbers, the reason and the final action. Check how a generated voice pronounces clock times. Listen on a small speaker for effects that obscure speech or an ending cut short.
+- **With the screen hidden**, listen for the numbers, the reason and the final action. Check how a generated voice pronounces clock times. Play the exported video on a phone speaker. Lower or remove any music or effect that masks a word, and check that the ending sounds natural.
 - **With a keyboard**, start playback, jump to a chapter before and after loading the MP4, seek backwards, pause and expand the transcript. Confirm the active chapter follows playback. On a narrow screen open Chapters first. With JavaScript disabled, check native playback, captions and the transcript.
 - **With the planner**, reproduce the expected starts and change only the suggested input. Check the full article for contradictions. For the pilot, the [tests](../src/modules/blog/utils/__test__/explainer.test.ts) compare the three choices against the planner and exercise the zero-cleanup case.
 
 Keep the storyboard, any new components and renderers, source audio, credits and three exported files together. Verify that playback waits for the reader to press Play and a neighboring article still displays its cover.
 
-## Find a sound on Openverse
+## Background audio and sound effects
 
-The pilot opens with gis_sweden’s 1.56-second bicycle bell, mixed at 19% volume beneath the voice. The storyboard records the creator, title, Openverse ID, original source and license. The player shows the source credit alongside the transcript. [Openverse record](https://openverse.org/audio/c6e5438a-e933-46c8-9b4c-09d09d9dd851) · [Original recording](https://freesound.org/people/gis_sweden/sounds/536554/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+Use the [Openverse API](https://api.openverse.org/v1/) for both background audio and sound effects. Both are optional.
 
-Search the audio endpoint by the sound you need. This query reproduces the search used for the pilot.
+- **Background audio** — Choose a quiet instrumental track or gentle ambience that fits the scene. Keep it low enough to hear every word. Leave room for the viewer to think during a prediction pause.
+- **Sound effects** — Use a short, recognizable sound when it helps the viewer notice an action or understand the setting. Time it to the relevant frame and avoid giving away an answer before the reveal.
+
+Search the audio endpoint for the sound you need. These examples look for CC0 recordings.
 
 ```sh
-curl --fail --get 'https://api.openverse.org/v1/audio/' \
-  --data-urlencode 'q=bicycle bell' \
-  --data 'license=cc0' \
-  --data 'page_size=10'
+search_openverse_audio() {
+  curl --fail --get 'https://api.openverse.org/v1/audio/' \
+    --data-urlencode "q=$1" \
+    --data 'license=cc0' \
+    --data 'page_size=10'
+}
+
+search_openverse_audio 'soft piano loop'
+search_openverse_audio 'bicycle bell'
 ```
 
-Open the result’s `foreign_landing_url` to check the recording and license, then download the chosen audio from its `url` into `tools/explainers/public/`. Add an entry to the storyboard’s `sounds` array with the filename, start frame, volume and credits. Local audio keeps repeat renders independent of network availability. [Openverse API](https://api.openverse.org/v1/)
+1. Open the result’s `foreign_landing_url` to check the recording and license. Download the chosen audio from its `url` into `tools/explainers/public/`.
+2. Trim the clip and add any fades or loops before rendering. The renderer plays each file once at a fixed volume, starting at frame `from`.
+3. Keep `audio` for narration. Add each background track or effect to the storyboard’s `sounds` array with `file`, `from`, `volume`, `title`, `creator`, `source`, `openverseId`, `license` and `licenseUrl`. Check the credits alongside the transcript.
+
+For example, the [booking storyboard](../src/modules/blog/explainers/online-booking-availability-requirements.ts) opens with gis_sweden’s 1.56-second bicycle bell at `volume: 0.19`. Adjust the level for each recording. [Openverse record](https://openverse.org/audio/c6e5438a-e933-46c8-9b4c-09d09d9dd851) · [Original recording](https://freesound.org/people/gis_sweden/sounds/536554/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
