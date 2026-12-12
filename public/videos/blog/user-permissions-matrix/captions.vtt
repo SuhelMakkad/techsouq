@@ -1,75 +1,78 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.600
+00:00:00.000 --> 00:00:02.533
 Alex can read this job.
 
-00:00:01.600 --> 00:00:04.533
-Why can’t Alex edit it
-or see the invoice?
+00:00:02.533 --> 00:00:05.267
+Why are editing and billing off limits?
 
-00:00:04.533 --> 00:00:07.233
+00:00:05.267 --> 00:00:08.733
 Alex is a technician
 with an active account.
 
-00:00:07.233 --> 00:00:09.667
-J101 is assigned to Alex,
+00:00:08.733 --> 00:00:11.333
+J101 is assigned to Alex.
 
-00:00:09.667 --> 00:00:12.033
-so Alex can read the work details.
+00:00:11.333 --> 00:00:14.033
+That’s what lets Alex read
+the work details.
 
-00:00:12.033 --> 00:00:14.967
-It’s open, so Alex can update
+00:00:14.033 --> 00:00:17.733
+It’s open too, so Alex can update
 the work notes.
 
-00:00:14.967 --> 00:00:18.767
-Technicians can’t see billing fields
-or export jobs.
+00:00:17.733 --> 00:00:22.200
+Technicians can’t export jobs,
+and billing details stay hidden.
 
-00:00:18.767 --> 00:00:21.600
-J103 is still assigned, but closed.
+00:00:22.200 --> 00:00:26.300
+Now look at J103.
+Still assigned, but closed.
 
-00:00:21.600 --> 00:00:24.067
+00:00:26.300 --> 00:00:29.000
 Can Alex save a note?
 
-00:00:24.067 --> 00:00:26.500
-No. Editing requires an open job.
+00:00:29.000 --> 00:00:32.100
+No. The job has to be open for that.
 
-00:00:26.500 --> 00:00:28.733
-The assignment still allows reading.
+00:00:32.100 --> 00:00:34.100
+Alex can still read it, though.
 
-00:00:28.733 --> 00:00:31.267
-J102 is open, but unassigned.
+00:00:34.100 --> 00:00:38.300
+Let’s flip it. J102 is open,
+but it’s unassigned.
 
-00:00:31.267 --> 00:00:33.433
-Can Alex read it?
+00:00:38.300 --> 00:00:40.700
+Can Alex read this one?
 
-00:00:33.433 --> 00:00:35.633
+00:00:40.700 --> 00:00:43.067
 No assignment, no details.
 
-00:00:35.633 --> 00:00:39.000
-Now remove Alex’s assignment on J101.
+00:00:43.067 --> 00:00:46.500
+Back to J101. Take Alex off the job.
 
-00:00:39.000 --> 00:00:41.767
-The next requests to read and edit
-both fail.
+00:00:46.500 --> 00:00:50.433
+The next time Alex tries to read or edit,
+both requests fail.
 
-00:00:41.767 --> 00:00:45.467
-Finance can see billing fields
-only on invoiced jobs.
+00:00:50.433 --> 00:00:54.633
+Even finance can only see billing fields
+once the job’s been invoiced.
 
-00:00:45.467 --> 00:00:49.267
-Even with a hidden button,
-the server must check every request.
+00:00:54.633 --> 00:00:59.267
+Hiding a button isn’t enough.
+The server has to check every request.
 
-00:00:49.267 --> 00:00:51.467
+00:00:59.267 --> 00:01:01.467
 Try Alex’s rule in the explorer.
 
-00:00:51.467 --> 00:00:54.633
-On an assigned, open job,
-choose “Edit work notes”.
+00:01:01.467 --> 00:01:05.633
+Start with an assigned, open job.
+Choose “Edit work notes”.
 
-00:00:54.633 --> 00:00:56.433
+00:01:05.633 --> 00:01:07.733
 Close the job and check again.
 
-00:00:56.433 --> 00:00:59.033
-Then switch to “View work details”.
+00:01:07.733 --> 00:01:12.400
+Now switch to “View work details”.
+What changed?

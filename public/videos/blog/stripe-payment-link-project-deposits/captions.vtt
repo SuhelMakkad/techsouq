@@ -1,68 +1,71 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.433
-One customer owes two $500 deposits.
+00:00:00.000 --> 00:00:04.267
+Northline owes you two deposits
+of $500 each.
 
-00:00:03.433 --> 00:00:05.567
-A $500 payment arrives.
+00:00:04.267 --> 00:00:07.367
+A payment just came in. $500.
 
-00:00:05.567 --> 00:00:08.533
-Which job can start?
+00:00:07.367 --> 00:00:10.167
+Which job can you start?
 
-00:00:08.533 --> 00:00:10.867
-Neither. Northline used a shared link.
+00:00:10.167 --> 00:00:12.867
+Neither. Both jobs use the same link.
 
-00:00:10.867 --> 00:00:13.800
-The customer, amount, and date
+00:00:12.867 --> 00:00:17.100
+The customer, the amount, even the date,
 fit both jobs.
 
-00:00:13.800 --> 00:00:16.533
-The transaction ID identifies the payment,
+00:00:17.100 --> 00:00:20.100
+The transaction ID tells you
+which payment you’ve got.
 
-00:00:16.533 --> 00:00:18.567
-but which job was it for?
+00:00:20.100 --> 00:00:22.033
+But which job was it for?
 
-00:00:18.567 --> 00:00:21.367
-Now there’s a second $500 payment.
+00:00:22.033 --> 00:00:24.533
+Oh, here’s another $500.
 
-00:00:21.367 --> 00:00:23.100
+00:00:24.533 --> 00:00:25.933
 One for each job?
 
-00:00:23.100 --> 00:00:26.033
+00:00:25.933 --> 00:00:29.100
 Or did Northline pay twice
-for the same job?
+for the same one?
 
-00:00:26.033 --> 00:00:27.733
-Keep both on hold.
+00:00:29.100 --> 00:00:30.800
+Keep both jobs on hold.
 
-00:00:27.733 --> 00:00:29.100
+00:00:30.800 --> 00:00:32.000
 Let’s rewind.
 
-00:00:29.100 --> 00:00:30.533
-Before you send the invoice,
+00:00:32.000 --> 00:00:34.067
+Give each job its own invoice.
 
-00:00:30.533 --> 00:00:33.567
-save its number on job J-105.
+00:00:34.067 --> 00:00:37.867
+Before you send it, save the invoice
+number on J-105.
 
-00:00:33.567 --> 00:00:35.300
-Check that exact invoice.
+00:00:37.867 --> 00:00:39.867
+Now check that exact invoice.
 
-00:00:35.300 --> 00:00:38.767
+00:00:39.867 --> 00:00:43.267
 There’s a successful payment
 for 500 US dollars.
 
-00:00:38.767 --> 00:00:40.933
+00:00:43.267 --> 00:00:45.200
 J-105 is still active,
 
-00:00:40.933 --> 00:00:42.100
-so it can start.
+00:00:45.200 --> 00:00:46.967
+so you can get started!
 
-00:00:42.100 --> 00:00:44.567
+00:00:46.967 --> 00:00:49.900
 J-104 still needs proof.
 
-00:00:44.567 --> 00:00:46.467
+00:00:49.900 --> 00:00:51.933
 Compare the three setups below.
 
-00:00:46.467 --> 00:00:52.467
+00:00:51.933 --> 00:00:57.933
 What record would your scheduling team use
-to match a deposit to a specific project?
+to match a deposit to one specific job?

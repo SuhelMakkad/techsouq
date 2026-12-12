@@ -1,91 +1,92 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.033
-The create request timed out.
+00:00:00.000 --> 00:00:02.900
+Your request to create a project
+just timed out.
 
-00:00:02.033 --> 00:00:05.333
-Would pressing Retry
-create a second project?
+00:00:02.900 --> 00:00:06.167
+If you hit Retry, could you end up
+with two projects?
 
-00:00:05.333 --> 00:00:07.233
-Follow booking B-112.
+00:00:06.167 --> 00:00:08.267
+Let’s follow booking B-112.
 
-00:00:07.233 --> 00:00:09.433
+00:00:08.267 --> 00:00:10.067
 The project system gets the request,
 
-00:00:09.433 --> 00:00:11.333
-but the reply never arrives.
+00:00:10.067 --> 00:00:12.100
+but the reply never makes it back.
 
-00:00:11.333 --> 00:00:14.933
-The ledger says Unknown.
-Would you risk a retry?
+00:00:12.100 --> 00:00:17.067
+Your work ledger shows “Unknown”.
+Would you risk another try?
 
-00:00:14.933 --> 00:00:18.067
+00:00:17.067 --> 00:00:20.800
 First, search the project system
 by booking reference.
 
-00:00:18.067 --> 00:00:20.433
-There’s already a project, P-812.
+00:00:20.800 --> 00:00:23.633
+Oh, it’s already there! Project P-812.
 
-00:00:20.433 --> 00:00:21.733
+00:00:23.633 --> 00:00:24.700
 The customer matches.
 
-00:00:21.733 --> 00:00:22.833
-Record the link.
+00:00:24.700 --> 00:00:25.867
+Save that link.
 
-00:00:22.833 --> 00:00:25.367
-Here, a retry could create a duplicate.
+00:00:25.867 --> 00:00:27.933
+A retry here could create a duplicate.
 
-00:00:25.367 --> 00:00:28.033
-If the evidence were unclear,
-keep it Unknown.
+00:00:27.933 --> 00:00:29.833
+If you can’t tell, keep it “Unknown”.
 
-00:00:28.033 --> 00:00:30.533
-Name an owner and set a review time.
+00:00:29.833 --> 00:00:33.367
+Give someone the job of checking,
+and set a review time.
 
-00:00:30.533 --> 00:00:32.167
-Now look at the whole batch.
+00:00:33.367 --> 00:00:34.867
+Now zoom out.
 
-00:00:32.167 --> 00:00:33.767
+00:00:34.867 --> 00:00:36.200
 15 notifications.
 
-00:00:33.767 --> 00:00:35.033
+00:00:36.200 --> 00:00:37.333
 Three were repeats,
 
-00:00:35.033 --> 00:00:36.333
-leaving 12 bookings.
+00:00:37.333 --> 00:00:38.867
+so that’s 12 bookings.
 
-00:00:36.333 --> 00:00:38.533
-At first, 10 links were verified.
+00:00:38.867 --> 00:00:41.133
+At first, we had 10 verified links.
 
-00:00:38.533 --> 00:00:40.867
-One booking lacked a customer reference.
+00:00:41.133 --> 00:00:43.367
+One booking had no customer reference.
 
-00:00:40.867 --> 00:00:42.833
-And B-112 was Unknown.
+00:00:43.367 --> 00:00:46.300
+And B-112 was still “Unknown”.
 
-00:00:42.833 --> 00:00:45.767
+00:00:46.300 --> 00:00:48.933
 Confirming P-812 brings us to 11.
 
-00:00:45.767 --> 00:00:48.767
-For B-111, correct the customer reference.
+00:00:48.933 --> 00:00:51.767
+For B-111, fix the customer reference.
 
-00:00:48.767 --> 00:00:50.367
-Check that it’s still eligible,
+00:00:51.767 --> 00:00:53.233
+Check it’s still eligible,
 
-00:00:50.367 --> 00:00:52.333
-and that no project exists.
+00:00:53.233 --> 00:00:55.400
+and make sure there’s no project yet.
 
-00:00:52.333 --> 00:00:54.667
-Only this booking needs a new project.
+00:00:55.400 --> 00:00:57.433
+Only this booking needs a new one.
 
-00:00:54.667 --> 00:00:58.533
-Now all 12 bookings have
+00:00:57.433 --> 00:01:01.800
+There we go. All 12 bookings have
 one verified project each.
 
-00:00:58.533 --> 00:01:00.133
+00:01:01.800 --> 00:01:03.133
 In the automation worksheet,
 
-00:01:00.133 --> 00:01:04.400
-name the evidence your operator
-should look for before retrying.
+00:01:03.133 --> 00:01:07.333
+what evidence should your operator
+look for before trying again?

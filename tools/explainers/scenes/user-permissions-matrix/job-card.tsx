@@ -276,13 +276,13 @@ function JobCard({ scene, frame }: SceneProps<JobScene>) {
         y={322}
         label="Billing fields"
         result={state.billing}
-        reveal={step === 'question' ? show(36) : step === 'limits' ? show() : 1}
+        reveal={step === 'question' ? show(36) : step === 'limits' ? show(57) : 1}
       />
       <Decision
         y={394}
         label="Export jobs"
         result={state.exportJobs}
-        reveal={step === 'limits' ? show(56) : step === 'question' ? show(44) : 1}
+        reveal={step === 'limits' ? show(17) : step === 'question' ? show(44) : 1}
       />
       <path d="M58 447H1222V514Q1222 548 1188 548H92Q58 548 58 514Z" fill={predict ? gold : ink} />
       <Label

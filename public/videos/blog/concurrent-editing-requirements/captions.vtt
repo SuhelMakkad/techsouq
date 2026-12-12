@@ -1,81 +1,80 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.933
+00:00:00.000 --> 00:00:02.933
 Two people edit the same quote.
 
-00:00:01.933 --> 00:00:06.633
-How can a successful save
-erase $135 from the draft?
+00:00:02.933 --> 00:00:07.900
+How can a successful save wipe $135
+off the draft?
 
-00:00:06.633 --> 00:00:10.033
-Alex and Sam open quote Q17,
-version 7.
+00:00:07.900 --> 00:00:12.300
+Alex and Sam open quote Q17, version 7.
 
-00:00:10.033 --> 00:00:13.533
-12 units at $50 each. $600.
+00:00:12.300 --> 00:00:16.367
+12 units at $50 each.
+That’s $600.
 
-00:00:13.533 --> 00:00:15.200
-Alex saves 15 units.
+00:00:16.367 --> 00:00:19.067
+Alex bumps it up to 15 units and saves.
 
-00:00:15.200 --> 00:00:18.100
-Version 8 totals $750.
+00:00:19.067 --> 00:00:22.167
+Version 8. $750.
 
-00:00:18.100 --> 00:00:19.867
-Sam’s still on version 7.
+00:00:22.167 --> 00:00:24.267
+But Sam’s still looking at version 7.
 
-00:00:19.867 --> 00:00:22.900
-Sam changes the unit price to $45.
+00:00:24.267 --> 00:00:27.033
+Sam changes the price to $45 each.
 
-00:00:22.900 --> 00:00:27.167
-When Sam saves,
-will it be 12 or 15?
+00:00:27.033 --> 00:00:33.067
+When Sam hits save, how many units
+will we have? 12 or 15?
 
-00:00:27.167 --> 00:00:30.067
+00:00:33.067 --> 00:00:36.500
 Without a check, Sam’s whole form
 replaces the quote.
 
-00:00:30.067 --> 00:00:31.733
-That brings back 12 units.
+00:00:36.500 --> 00:00:38.900
+Look! We’re back to 12 units.
 
-00:00:31.733 --> 00:00:34.600
+00:00:38.900 --> 00:00:42.233
 The draft drops to $540.
 
-00:00:34.600 --> 00:00:35.767
-Rewind.
+00:00:42.233 --> 00:00:43.367
+Let’s rewind.
 
-00:00:35.767 --> 00:00:39.433
-This time, the app blocks the save.
+00:00:43.367 --> 00:00:47.633
+This time the app stops the save.
 Version 7 is out of date.
 
-00:00:39.433 --> 00:00:40.967
+00:00:47.633 --> 00:00:49.333
 Version 8 stays put.
 
-00:00:40.967 --> 00:00:43.333
-Sam can still review the unsaved price.
+00:00:49.333 --> 00:00:51.800
+Sam can still see that unsaved price,
 
-00:00:43.333 --> 00:00:45.300
-Sam keeps Alex’s 15 units
+00:00:51.800 --> 00:00:53.533
+keep Alex’s 15 units,
 
-00:00:45.300 --> 00:00:47.600
-and confirms $45 each.
+00:00:53.533 --> 00:00:56.033
+and confirm $45 each.
 
-00:00:47.600 --> 00:00:51.033
-Now version 9 totals $675.
+00:00:56.033 --> 00:00:59.233
+Now version 9 comes to $675.
 
-00:00:51.033 --> 00:00:53.967
-The two drafts differ by $135.
+00:00:59.233 --> 00:01:01.767
+That’s a difference of $135.
 
-00:00:53.967 --> 00:00:55.967
-Three attempts. Two changes.
+00:01:01.767 --> 00:01:04.000
+Three attempts to save two changes.
 
-00:00:55.967 --> 00:00:58.700
-Use the acceptance worksheet
-to try two sessions.
+00:01:04.000 --> 00:01:07.367
+Open the acceptance worksheet.
+Try this in two sessions.
 
-00:00:58.700 --> 00:01:01.400
-Can the second editor recover
-the unsaved price
+00:01:07.367 --> 00:01:09.433
+Can the second editor recover that price
 
-00:01:01.400 --> 00:01:04.467
-without undoing
-the first editor’s quantity?
+00:01:09.433 --> 00:01:13.800
+without undoing the first editor’s
+quantity?

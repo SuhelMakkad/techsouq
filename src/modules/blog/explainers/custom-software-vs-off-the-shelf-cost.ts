@@ -40,12 +40,47 @@ const chart = {
 
 export default {
   title: 'How staff hours change the cost of building vs. buying',
-  posterFrame: 209,
+  posterFrame: 241,
   audio: 'custom-software-vs-off-the-shelf-cost.mp3',
   narrationCredit:
-    'AI narration generated with OpenAI’s Marin voice. Original graphics by Techsouq.',
+    'AI narration generated with OpenAI GPT-Realtime 2.1 Mini using the Marin voice. Original graphics by Techsouq.',
   toolPrompt:
     'Reset the calculator. Set “Staff hours / month” for the SaaS portal to 20. Which option now has the lower combined cost?',
+  sounds: [
+    {
+      file: 'custom-software-vs-off-the-shelf-cost-music.mp3',
+      from: 0,
+      volume: 0.81,
+      title: 'Chill Lofi Epiano Loop 80 BPM.wav',
+      creator: 'holizna',
+      source: 'https://freesound.org/people/holizna/sounds/629170/',
+      openverseId: 'dc318916-e4a2-4902-a481-6140e7b4ea23',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+    {
+      file: 'hollow-pop.mp3',
+      from: 1259,
+      volume: 0.069,
+      title: 'UI Series: Hollow pop',
+      creator: 'brandondelehoy',
+      source: 'https://freesound.org/people/brandondelehoy/sounds/333428/',
+      openverseId: '2485943f-8c26-4537-a7c1-048f21a8ef86',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+    {
+      file: 'ui-button.mp3',
+      from: 1927,
+      volume: 0.15,
+      title: 'UI Button Click',
+      creator: 'benzix2',
+      source: 'https://freesound.org/people/benzix2/sounds/467951/',
+      openverseId: 'd3ab488b-dee1-4c40-89ab-67837664b616',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+  ],
   scenes: [
     {
       ...chart,
@@ -53,8 +88,8 @@ export default {
       chapter: 'Less overall, more cash?',
       data: { ...example, step: 'question' },
       cues: [
-        { frames: 126, text: 'Can custom software cost\n$2,800 less overall' },
-        { frames: 115, action: 'premium', text: 'and still need $47,600 more cash?' },
+        { frames: 147, text: 'How can custom software cost\n$2,800 less overall,' },
+        { frames: 148, action: 'premium', text: 'yet take $47,600 more in cash?' },
       ],
     },
     {
@@ -63,10 +98,13 @@ export default {
       chapter: 'Cash over 36 months',
       data: { ...example, step: 'cash' },
       cues: [
-        { frames: 127, text: 'Imagine two portals for the same reports.\nCompare 36 months.' },
-        { frames: 119, action: 'saas', text: 'Off the shelf, you spend\n$29,200 in cash.' },
-        { frames: 84, action: 'custom', text: 'Custom takes $76,800.' },
-        { frames: 103, action: 'compare', text: 'That’s an extra $47,600.' },
+        {
+          frames: 134,
+          text: 'Picture two portals for the same reports.\nLet’s give them 36 months.',
+        },
+        { frames: 104, action: 'saas', text: 'Off the shelf, you’ll spend $29,200.' },
+        { frames: 100, action: 'custom', text: 'Build your own? $76,800.' },
+        { frames: 124, action: 'compare', text: 'That’s $47,600 more in cash.' },
       ],
     },
     {
@@ -75,24 +113,28 @@ export default {
       chapter: 'What staff time adds',
       data: { ...example, step: 'time' },
       cues: [
-        { frames: 86, text: 'Now value staff time at $40 an hour.' },
+        { frames: 116, text: 'What’s an hour of staff time worth?\nLet’s say $40 an hour.' },
         {
-          frames: 84,
+          frames: 101,
           action: 'saas-hours',
           text: 'The off-the-shelf portal takes\n40 hours a month.',
         },
-        { frames: 54, action: 'custom-hours', text: 'Custom takes just 5.' },
+        { frames: 64, action: 'custom-hours', text: 'The custom one? Just five.' },
         {
-          frames: 151,
+          frames: 128,
           action: 'saas',
-          text: 'Including staff time, the off-the-shelf\ntotal is $86,800.',
+          text: 'Count those hours, and off the shelf\ncomes to $86,800.',
         },
-        { frames: 74, action: 'custom', text: 'Custom costs $84,000.' },
-        { frames: 99, action: 'compare', text: 'So custom costs $2,800 less overall.' },
+        { frames: 79, action: 'custom', text: 'Custom comes to $84,000.' },
         {
-          frames: 98,
+          frames: 139,
+          action: 'compare',
+          text: 'There’s the twist.\nCustom’s $2,800 less overall.',
+        },
+        {
+          frames: 111,
           action: 'payroll',
-          text: 'Freeing up time doesn’t\nautomatically cut payroll.',
+          text: 'Of course, freeing up time doesn’t\nautomatically cut payroll.',
         },
       ],
     },
@@ -102,10 +144,10 @@ export default {
       chapter: 'Change one assumption',
       data: { ...example, step: 'change' },
       cues: [
-        { frames: 123, text: 'What if the off-the-shelf work takes\njust 20 hours a month?' },
-        { frames: 81, action: 'reduce', text: 'Its total drops to $58,000.' },
-        { frames: 71, text: 'Custom stays at $84,000.' },
-        { frames: 63, action: 'fixed', text: 'Both cash amounts stay the same.' },
+        { frames: 139, text: 'What if the off-the-shelf work\nonly takes 20 hours a month?' },
+        { frames: 85, action: 'reduce', text: 'That total drops to $58,000.' },
+        { frames: 72, text: 'Custom stays at $84,000.' },
+        { frames: 64, action: 'fixed', text: 'And neither cash figure moved.' },
       ],
     },
     {
@@ -114,13 +156,13 @@ export default {
       chapter: 'Try the calculator',
       data: { ...example, step: 'calculator' },
       cues: [
-        { frames: 61, text: 'Try it. Reset the calculator.' },
+        { frames: 68, text: 'Try it. Reset the calculator.' },
         {
-          frames: 98,
+          frames: 101,
           action: 'input',
-          text: 'Set “Staff hours / month” to 20\nfor the SaaS portal.',
+          text: 'For the SaaS portal, change staff hours\nper month to 20.',
         },
-        { frames: 91, action: 'check', text: 'Which option has the lower combined cost?' },
+        { frames: 107, action: 'check', text: 'Which option costs less overall now?' },
       ],
     },
   ] satisfies [CostScene, ...CostScene[]],

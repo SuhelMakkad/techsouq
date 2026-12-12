@@ -19,6 +19,7 @@ const { slug, story, hasTool } = Astro.props;
 const base = `/videos/blog/${slug}`;
 const duration = videoTime(totalFrames(story) / FPS);
 const sections = chapters(story);
+const twoLines = sections.some(({ scene }) => scene.cues.some(({ text }) => text.includes('\n')));
 ---
 
 <figure
@@ -26,7 +27,7 @@ const sections = chapters(story);
   class="mt-10 overflow-hidden rounded-[1.25rem] border border-line bg-card lg:mt-12 lg:rounded-[2rem]"
 >
   <div class="grid grid-cols-1 items-center lg:grid-cols-[minmax(0,1fr)_minmax(20rem,30%)]">
-    <div class="relative min-w-0 bg-ink" class:list={{ 'reserve-controls': story.reserveControls }}>
+    <div class="video-frame relative min-w-0 bg-ink" class:list={{ 'two-lines': twoLines }}>
       <video
         aria-label={story.title}
         controls
@@ -194,14 +195,19 @@ const sections = chapters(story);
 </script>
 
 <style>
-  .reserve-controls {
+  .video-frame {
     container-type: inline-size;
   }
 
-  /* The diagram ends at y = 560 in a 1280px-wide frame. Allow one caption line plus controls below it. */
-  .reserve-controls video:not(:fullscreen) {
+  /* Diagrams end at y = 560 in a 1280px-wide picture. Leave room for the native controls and captions. */
+  .video-frame video:not(:fullscreen) {
     min-height: calc(43.75cqw + 92px);
     object-position: top;
+  }
+
+  .two-lines video:not(:fullscreen) {
+    /* Two caption lines scale with the picture. The control bar stays the same height. */
+    min-height: calc(43.75cqw + 6.5cqw + 80px);
   }
 
   .transcript[open] {

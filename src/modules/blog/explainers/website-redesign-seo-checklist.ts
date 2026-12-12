@@ -51,12 +51,47 @@ const map = {
 
 export default {
   title: 'Where should five old links land?',
-  posterFrame: 139,
+  posterFrame: 138,
   audio: 'website-redesign-seo-checklist.mp3',
   narrationCredit:
-    'AI narration generated with OpenAI’s Marin voice. Original illustrations by Techsouq. The studio and its URLs are fictional.',
+    'AI narration generated with OpenAI GPT-Realtime 2.1 Mini using the Cedar voice. Original illustrations by Techsouq. The studio and its URLs are fictional.',
   toolPrompt:
     'Clear the Move destination and press “Check my map”. Restore /website-design and check again.',
+  sounds: [
+    {
+      file: 'website-redesign-seo-checklist-music.mp3',
+      from: 0,
+      volume: 0.93,
+      title: 'rhodes progression.wav',
+      creator: 'scruzmusic',
+      source: 'https://freesound.org/people/scruzmusic/sounds/502937/',
+      openverseId: 'e5291e19-a329-4f85-9844-fe00023be65b',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+    {
+      file: 'ui-button.mp3',
+      from: 157,
+      volume: 0.19,
+      title: 'UI Button Click',
+      creator: 'benzix2',
+      source: 'https://freesound.org/people/benzix2/sounds/467951/',
+      openverseId: 'd3ab488b-dee1-4c40-89ab-67837664b616',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+    {
+      file: 'soft-button-click.mp3',
+      from: 1423,
+      volume: 0.35,
+      title: 'Soft UI Button Click',
+      creator: 'Jummit',
+      source: 'https://freesound.org/people/Jummit/sounds/528561/',
+      openverseId: 'aa763a9d-65bd-4f53-b1ad-a38a4dc1e475',
+      license: 'CC0 1.0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    },
+  ],
   scenes: [
     {
       ...map,
@@ -64,13 +99,13 @@ export default {
       heading: 'Where should\nfive old links\nland?',
       data: { step: 'bookmark', routes },
       cues: [
-        { frames: 54, text: 'Your redesign is live.' },
+        { frames: 62, text: 'Your redesign’s live.' },
         {
-          frames: 102,
+          frames: 84,
           action: 'hover',
-          text: 'Where does an old link to your\nweb design service take me?',
+          text: 'I’ve still got my old bookmark\nfor your web design service.',
         },
-        { frames: 50, action: 'click', text: 'I click my bookmark.' },
+        { frames: 56, action: 'click', text: 'Let’s see where it takes me.' },
       ],
     } satisfies RouteScene,
     {
@@ -80,14 +115,14 @@ export default {
       data: { step: 'service', routes },
       cues: [
         {
-          frames: 135,
+          frames: 109,
           action: 'move',
-          text: 'One permanent redirect takes me straight\nto the new website design page.',
+          text: 'One permanent redirect, and I’m right\non the new website design page.',
         },
         {
-          frames: 125,
+          frames: 115,
           action: 'keep',
-          text: 'The services page keeps its address.\nIt returns a 200.',
+          text: 'Services hasn’t moved.\nSame address, a 200 response.',
         },
       ],
     } satisfies RouteScene,
@@ -97,21 +132,17 @@ export default {
       heading: 'The new site',
       data: { step: 'strategy', routes },
       cues: [
-        { frames: 64, action: 'audit', text: 'Now I try the website audit link.' },
+        { frames: 59, action: 'audit', text: 'What about my website audit link?' },
         {
-          frames: 88,
+          frames: 101,
           action: 'checks',
           text: 'The new strategy page lists\nthe checks in an audit.',
         },
+        { frames: 58, action: 'review', text: 'Conversion review lands here too.' },
         {
-          frames: 93,
-          action: 'review',
-          text: 'The conversion review link\nlands on that same page.',
-        },
-        {
-          frames: 130,
+          frames: 120,
           action: 'section',
-          text: 'The merge works because a second section\ncovers where shoppers drop out.',
+          text: 'That works! There’s a whole section\non where shoppers drop out.',
         },
       ],
     } satisfies RouteScene,
@@ -121,10 +152,14 @@ export default {
       heading: 'The new site',
       data: { step: 'workshop', routes },
       cues: [
-        { frames: 85, action: 'workshop', text: 'The old workshop has\nno useful replacement.' },
-        { frames: 97, action: 'home', text: 'Would you send me to the homepage?' },
-        { frames: 63, action: 'reject', text: 'I’d still be looking for the workshop.' },
-        { frames: 80, action: 'remove', text: 'Return a real 404 instead.' },
+        {
+          frames: 126,
+          action: 'workshop',
+          text: 'Now, the old workshop is gone.\nThere’s no useful replacement.',
+        },
+        { frames: 98, action: 'home', text: 'Would you send me to the homepage?' },
+        { frames: 62, action: 'reject', text: 'I’d still be looking for that workshop.' },
+        { frames: 74, action: 'remove', text: 'Better to return a real 404.' },
       ],
     } satisfies RouteScene,
     {
@@ -140,13 +175,13 @@ export default {
         count: sampleRedirectRows.length,
       },
       cues: [
-        { frames: 90, text: 'Keep. Move. Merge. Remove.' },
-        { frames: 46, action: 'plan', text: 'The planner checks your map.' },
-        { frames: 96, action: 'limits', text: 'It can’t test live pages\nor guarantee rankings.' },
-        { frames: 66, action: 'clear', text: 'Clear the Move row’s destination.' },
-        { frames: 47, action: 'check', text: 'Press “Check my map”.' },
-        { frames: 61, action: 'error', text: 'See the missing path error?' },
-        { frames: 65, action: 'restore', text: 'Restore /website-design' },
+        { frames: 84, text: 'Keep, move, merge, remove.' },
+        { frames: 46, action: 'plan', text: 'Check your map in the planner.' },
+        { frames: 82, action: 'limits', text: 'It can’t test live pages\nor guarantee rankings.' },
+        { frames: 71, action: 'clear', text: 'Try clearing the destination\nin the Move row.' },
+        { frames: 41, action: 'check', text: 'Press “Check my map”.' },
+        { frames: 67, action: 'error', text: 'See the missing path error?' },
+        { frames: 66, action: 'restore', text: 'Put /website-design back,' },
         { frames: 76, action: 'recheck', text: 'and check again.' },
       ],
     } satisfies PlannerScene,

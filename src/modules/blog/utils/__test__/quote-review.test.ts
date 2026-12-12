@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import story from '../../explainers/concurrent-editing-requirements.ts';
-import { actionFrames, chapters, FPS, totalFrames } from '../explainer.ts';
+import { actionFrames, chapters, FPS } from '../explainer.ts';
 import { draftTotal, q17, trySave } from '../quote-review.ts';
 
 test('Q17 rejects the old form, preserves the price, and saves only after review', () => {
@@ -39,5 +39,7 @@ test('the prediction holds before the hypothetical, and confirmation precedes v9
   assert.ok(risk.from - prediction.from - actionFrames(prediction.scene, 'predict')[0] >= 4 * FPS);
   const order = ['block', 'unchanged', 'review', 'keep', 'confirm', 'last-save'];
   assert.deepEqual(review.scene.cues.map((cue) => cue.action).filter(Boolean), order);
-  assert.ok(totalFrames(story) <= 65 * FPS);
+
+  const [saved] = actionFrames(review.scene, 'last-save');
+  assert.ok(review.duration - saved >= 3 * FPS, 'Hold the reviewed total before comparing drafts.');
 });
