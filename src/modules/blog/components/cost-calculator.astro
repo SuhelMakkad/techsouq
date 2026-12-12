@@ -214,7 +214,7 @@ const fields = [
 </cost-calculator>
 
 <script>
-  import { trackToolExport, trackToolResult } from '@/utils/analytics';
+  import { analyticsSignal, trackToolExport, trackToolResult } from '@/utils/analytics';
 
   import {
     calculateCosts,
@@ -375,8 +375,9 @@ const fields = [
         try {
           if (!navigator.clipboard) throw new Error('Clipboard unavailable');
 
+          const consent = analyticsSignal();
           await navigator.clipboard.writeText(copyOutput.value);
-          trackToolExport('clipboard');
+          if (consent && !consent.aborted) trackToolExport('clipboard');
           copyStatus.textContent = error.hidden
             ? 'Comparison copied with your inputs, formulas, and model limitations.'
             : 'The last valid comparison was copied. Correct the input error to include new values.';

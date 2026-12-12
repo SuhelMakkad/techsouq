@@ -1,4 +1,4 @@
-import { track, trackOnce } from './analytics';
+import { track, trackInquiryStart, trackOnce } from './analytics.ts';
 
 const HOME_SECTIONS = new Set(['services', 'approach', 'contact']);
 const GUIDE_FEATURES = new Set(['interactive-tool', 'video-guide']);
@@ -43,11 +43,12 @@ function trackLink(event: MouseEvent) {
   }
 }
 
-function observeHomeSections() {
+function observeHomeSections(signal: AbortSignal) {
   if (location.pathname !== '/' || !('IntersectionObserver' in window)) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
+      if (signal.aborted) return;
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting || document.visibilityState === 'hidden') continue;
 
@@ -63,28 +64,55 @@ function observeHomeSections() {
     { rootMargin: '-15% 0px -15% 0px' },
   );
 
-  for (const section of HOME_SECTIONS) {
-    const heading = document.getElementById(`${section}-title`);
-    if (heading) observer.observe(heading);
-  }
-
-  // A visitor may opt in while a section is already visible.
   function refresh() {
+    observer.disconnect();
+    if (document.visibilityState === 'hidden') return;
+
     for (const section of HOME_SECTIONS) {
       const heading = document.getElementById(`${section}-title`);
-      if (!heading) continue;
-
-      observer.unobserve(heading);
-      observer.observe(heading);
+      if (heading) observer.observe(heading);
     }
   }
 
-  window.addEventListener('pageshow', refresh);
-  document.addEventListener('visibilitychange', refresh);
-  document.querySelector('[data-analytics-panel]')?.addEventListener('click', refresh);
+  refresh();
+  document.addEventListener('visibilitychange', refresh, { signal });
+  signal.addEventListener('abort', () => observer.disconnect(), { once: true });
 }
 
-function trackGuideScroll() {
+function trackInquiryForm(signal: AbortSignal) {
+  const form = document.querySelector<HTMLFormElement>('#inquiry-form');
+  if (!form) return;
+
+  form.addEventListener(
+    'input',
+    ({ target }) => {
+      if (
+        (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) &&
+        target.value.trim()
+      ) {
+        trackInquiryStart();
+      }
+    },
+    { signal },
+  );
+
+  // Native validation can report several invalid fields for one submission.
+  let validationPending = false;
+  form.addEventListener(
+    'invalid',
+    () => {
+      if (validationPending) return;
+      validationPending = true;
+      track('inquiry_validation_error');
+      window.setTimeout(() => {
+        validationPending = false;
+      });
+    },
+    { capture: true, signal },
+  );
+}
+
+function trackGuideScroll(signal: AbortSignal) {
   const article = document.querySelector('.article-body');
   if (!article) return;
 
@@ -99,48 +127,90 @@ function trackGuideScroll() {
           trackOnce('guide_scroll', { percent_scrolled: percent }, `scroll-${percent}`);
       }
     },
-    { passive: true },
+    { passive: true, signal },
   );
 }
 
-function trackBlogMedia() {
+function trackBlogMedia(signal: AbortSignal) {
   const video = document.querySelector<HTMLVideoElement>('#video-guide video');
   if (!video) return;
 
-  video.addEventListener('playing', () => trackOnce('video_start'));
+  // video.played includes playback from before consent. Start a new range on
+  // each seek and merge overlaps so replays never count the same seconds twice.
+  const ranges: { start: number; end: number }[] = [];
+  let position: number | undefined = video.currentTime;
+  const resetPosition = () => {
+    position = video.currentTime;
+  };
 
-  video.addEventListener('timeupdate', () => {
-    if (video.paused || video.seeking || !Number.isFinite(video.duration) || video.duration <= 0)
-      return;
+  video.addEventListener(
+    'playing',
+    () => {
+      resetPosition();
+      trackOnce('video_start');
+    },
+    { signal },
+  );
+  video.addEventListener(
+    'seeking',
+    () => {
+      position = undefined;
+    },
+    { signal },
+  );
+  video.addEventListener('seeked', resetPosition, { signal });
 
-    trackOnce('video_start');
+  video.addEventListener(
+    'timeupdate',
+    () => {
+      if (video.seeking || position === undefined || video.paused) return;
 
-    let watched = 0;
-    for (let index = 0; index < video.played.length; index += 1) {
-      watched += video.played.end(index) - video.played.start(index);
-    }
+      const start = position;
+      position = video.currentTime;
+      if (position <= start || !Number.isFinite(video.duration) || video.duration <= 0) return;
+      trackOnce('video_start');
 
-    for (const percent of [25, 50, 75]) {
-      if (watched >= (video.duration * percent) / 100) {
-        trackOnce('video_progress', { video_percent: percent }, `video-${percent}`);
+      const range = { start, end: position };
+      for (let i = ranges.length - 1; i >= 0; i--) {
+        const previous = ranges[i];
+        if (previous.end < range.start || previous.start > range.end) continue;
+        range.start = Math.min(range.start, previous.start);
+        range.end = Math.max(range.end, previous.end);
+        ranges.splice(i, 1);
       }
-    }
-  });
+      ranges.push(range);
+      const watched = ranges.reduce((total, { start, end }) => total + (end - start), 0);
 
-  video.addEventListener('ended', () => trackOnce('video_complete', { video_percent: 100 }));
+      for (const percent of [25, 50, 75]) {
+        if (watched >= (video.duration * percent) / 100) {
+          trackOnce('video_progress', { video_percent: percent }, `video-${percent}`);
+        }
+      }
+    },
+    { signal },
+  );
+
+  video.addEventListener('ended', () => trackOnce('video_complete', { video_percent: 100 }), {
+    signal,
+  });
 }
 
-export function setupJourneyTracking() {
-  document.addEventListener('click', trackLink, { capture: true });
-  document.addEventListener('auxclick', trackLink, { capture: true });
+export function setupJourneyTracking(signal: AbortSignal) {
+  if (/^\/services\/[a-z0-9-]+\/$/.test(location.pathname)) {
+    trackOnce('service_view', { destination: location.pathname });
+  }
+
+  document.addEventListener('click', trackLink, { capture: true, signal });
+  document.addEventListener('auxclick', trackLink, { capture: true, signal });
 
   const tool = document.getElementById('interactive-tool');
 
   for (const type of ['input', 'change', 'submit']) {
-    tool?.addEventListener(type, () => trackOnce('tool_start'), { capture: true });
+    tool?.addEventListener(type, () => trackOnce('tool_start'), { capture: true, signal });
   }
 
-  observeHomeSections();
-  trackGuideScroll();
-  trackBlogMedia();
+  observeHomeSections(signal);
+  trackInquiryForm(signal);
+  trackGuideScroll(signal);
+  trackBlogMedia(signal);
 }

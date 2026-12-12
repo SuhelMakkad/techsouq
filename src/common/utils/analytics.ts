@@ -13,6 +13,7 @@ type Consent = 'granted' | 'denied';
 type AnalyticsEvent =
   | 'page_view'
   | 'navigation_click'
+  | 'service_view'
   | 'home_section_view'
   | 'contact_cta_click'
   | 'contact_view'
@@ -24,6 +25,7 @@ type AnalyticsEvent =
   | 'inquiry_submit_error'
   | 'guide_filter'
   | 'guide_search'
+  | 'zero_search_results'
   | 'guide_scroll'
   | 'guide_feature_click'
   | 'tool_start'
@@ -36,7 +38,6 @@ type AnalyticsEvent =
   | 'outbound_click';
 
 type EventParameters = {
-  page_location?: string;
   placement?: string;
   destination?: string;
   section?: string;
@@ -55,7 +56,6 @@ type AnalyticsWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
-const browser: AnalyticsWindow = window;
 const denied = {
   ad_storage: 'denied',
   ad_user_data: 'denied',
@@ -63,10 +63,14 @@ const denied = {
   analytics_storage: 'denied',
 };
 
-let tagLoaded = false;
-let collecting = false;
-let pageLocation: string;
+const granted = { ...denied, analytics_storage: 'granted' };
+let journey: AbortController | undefined;
 const recorded = new Set<string>();
+
+// Async work can outlive the consent under which it started.
+export function analyticsSignal() {
+  return journey?.signal;
+}
 
 export function analyticsPageLocation(url: URL) {
   const location = new URL(url.origin);
@@ -74,9 +78,10 @@ export function analyticsPageLocation(url: URL) {
 
   for (const key of CAMPAIGN_KEYS) {
     const value = url.searchParams.get(key);
-    if (value && /^[a-z0-9][a-z0-9 ._+-]{0,79}$/i.test(value)) {
-      location.searchParams.set(key, value);
-    }
+    // Accept short campaign slugs, excluding free text and phone-like digit sequences.
+    if (!value || !/^[a-z0-9][a-z0-9_-]{0,79}$/i.test(value)) continue;
+    if (/\d{7}/.test(value.replace(/[-_]/g, ''))) continue;
+    location.searchParams.set(key, value);
   }
 
   return location.href;
@@ -93,11 +98,20 @@ function pageReferrer() {
     : `${referrer.origin}/`;
 }
 
-export function track(event: AnalyticsEvent, parameters: EventParameters = {}) {
-  if (!collecting) return false;
+function sendToTag(...args: unknown[]) {
+  const browser: AnalyticsWindow = window;
+  try {
+    if (!browser.gtag) return false;
+    browser.gtag(...args);
+    return true;
+  } catch {
+    // A failing tag must never interrupt an enquiry or prevent cookie cleanup.
+    return false;
+  }
+}
 
-  browser.gtag?.('event', event, parameters);
-  return true;
+export function track(event: AnalyticsEvent, parameters: EventParameters = {}) {
+  return !!journey && sendToTag('event', event, parameters);
 }
 
 export function trackOnce(
@@ -124,6 +138,12 @@ export function trackInquiryStart() {
   trackOnce('inquiry_start');
 }
 
+export function trackGuideSearch(topic: string, resultsCount: number) {
+  if (!track('guide_search', { guide_topic: topic, results_count: resultsCount })) return false;
+  if (resultsCount === 0) track('zero_search_results', { guide_topic: topic });
+  return true;
+}
+
 function readConsent(): Consent | undefined {
   try {
     const value = localStorage.getItem(CONSENT_KEY);
@@ -143,19 +163,8 @@ function removeAnalyticsCookies(id: string) {
   }
 }
 
-function applyConsent(id: string, consent: Consent | undefined) {
-  const wasCollecting = collecting;
-  collecting = consent === 'granted';
-  Object.assign(browser, { [`ga-disable-${id}`]: !collecting });
-
-  if (!collecting) {
-    if (wasCollecting || consent === 'denied') removeAnalyticsCookies(id);
-    return;
-  }
-
-  if (tagLoaded) return;
-
-  tagLoaded = true;
+function loadTag(id: string) {
+  const browser: AnalyticsWindow = window;
   browser.dataLayer = browser.dataLayer || [];
 
   browser.gtag = function () {
@@ -165,18 +174,16 @@ function applyConsent(id: string, consent: Consent | undefined) {
   };
 
   browser.gtag('consent', 'default', denied);
-  browser.gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
+  browser.gtag('consent', 'update', granted);
   browser.gtag('js', new Date());
 
   browser.gtag('config', id, {
     send_page_view: false,
-    page_location: pageLocation,
+    page_location: analyticsPageLocation(new URL(location.href)),
     page_referrer: pageReferrer(),
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
-
-  track('page_view');
 
   const script = document.createElement('script');
   script.async = true;
@@ -186,17 +193,55 @@ function applyConsent(id: string, consent: Consent | undefined) {
   document.head.append(script);
 }
 
-export function setupAnalytics(root: HTMLElement) {
+export function setupAnalytics(root: HTMLElement, startJourney: (signal: AbortSignal) => void) {
   const { analyticsId: id, analyticsOrigin: origin } = root.dataset;
   const panel = root.querySelector<HTMLElement>('[data-analytics-panel]');
   const settings = root.querySelector<HTMLButtonElement>('[data-analytics-settings]');
 
-  if (!id || !panel || !settings || !origin || location.origin !== origin) return false;
+  if (!id || !panel || !settings || !origin || location.origin !== origin) return;
 
-  pageLocation = analyticsPageLocation(new URL(location.href));
+  const browser: AnalyticsWindow = window;
+  const disableKey = `ga-disable-${id}`;
   let consent = readConsent();
+  let tagLoaded = false;
+  let pageViewPending = true;
 
-  applyConsent(id, consent);
+  const applyConsent = () => {
+    if (consent !== 'granted') {
+      Object.assign(browser, { [disableKey]: true });
+      if (journey) {
+        journey.abort();
+        journey = undefined;
+        sendToTag('consent', 'update', denied);
+      }
+      if (tagLoaded || consent === 'denied') removeAnalyticsCookies(id);
+      return;
+    }
+
+    // A grant in another tab must not create views for background pages.
+    if (document.visibilityState === 'hidden' || (journey && !pageViewPending)) return;
+
+    if (!journey) {
+      Object.assign(browser, { [disableKey]: false });
+      if (tagLoaded) {
+        if (!sendToTag('consent', 'update', granted)) return;
+      } else {
+        loadTag(id);
+        tagLoaded = true;
+      }
+    }
+
+    journey?.abort();
+    journey = new AbortController();
+    if (pageViewPending) {
+      recorded.clear();
+      track('page_view');
+      pageViewPending = false;
+    }
+    startJourney(journey.signal);
+  };
+
+  applyConsent();
   settings.hidden = false;
 
   const showPanel = (show: boolean) => {
@@ -231,7 +276,7 @@ export function setupAnalytics(root: HTMLElement) {
       const { top, bottom } = settings.getBoundingClientRect();
       const returnFocus =
         document.activeElement === button && bottom > 0 && top < window.innerHeight;
-      applyConsent(id, consent);
+      applyConsent();
       showPanel(false);
 
       if (returnFocus) {
@@ -240,27 +285,24 @@ export function setupAnalytics(root: HTMLElement) {
     });
   }
 
-  window.addEventListener('storage', (event) => {
-    if (event.key !== CONSENT_KEY && event.key !== null) return;
-
+  const syncConsent = () => {
     consent = readConsent();
-    applyConsent(id, consent);
+    applyConsent();
     showPanel(!consent);
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (consent === 'granted') applyConsent();
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === CONSENT_KEY || event.key === null) syncConsent();
   });
 
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
 
-    consent = readConsent();
-    const alreadyLoaded = tagLoaded;
-    applyConsent(id, consent);
-    showPanel(!consent);
-
-    if (alreadyLoaded && collecting) {
-      recorded.clear();
-      track('page_view');
-    }
+    pageViewPending = true;
+    syncConsent();
   });
-
-  return true;
 }
