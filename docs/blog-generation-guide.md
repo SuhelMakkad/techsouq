@@ -534,7 +534,7 @@ Apply feature-specific checks only where the feature exists. Record checks for a
 
 - [ ] Inspect the article and blog index on desktop and mobile. Check the homepage preview if the article appears among the latest three.
 - [ ] The cover comes from `src/modules/blog/covers/<slug>.ts` and was drawn with `pnpm covers`. Its headline and card titles read easily on a phone's blog card, its facts match the article and `heroImageAlt`, and the social PNG shows the same drawing.
-- [ ] Confirm the explainer is embedded and [review playback](blog-explainers.md#review-the-exported-article) on desktop and mobile with sound on and off. Verify chapter jumps, captions and the worked result against the article.
+- [ ] Confirm the explainer is embedded and [review playback](blog-explainers.md#review-the-exported-article) on desktop and mobile with sound on and off. Browser emulation is sufficient for the mobile check. Verify chapter jumps, captions and the worked result against the article.
 - [ ] Check headings, contents links, readable tables, and diagrams. Confirm there is no unintended page-wide horizontal overflow. At a narrow viewport, tab to any table that overflows and scroll to its last column.
 - [ ] Use the tool with a keyboard. Check focus, labels, errors, announcements, reset or preset behavior, and editing without unexpected data loss.
 - [ ] Exercise normal, empty, zero, invalid, and boundary inputs as applicable. Verify copy and download contents, filenames, escaping, and failure behavior.
