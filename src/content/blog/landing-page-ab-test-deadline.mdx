@@ -1,0 +1,84 @@
+---
+title: 'When to Pay for a Landing Page A/B Test on a Deadline'
+description: 'Decide whether to pay for a landing page A/B test by working back from the last sales report that can show which visitors became qualified leads in time.'
+pubDate: 2026-12-14
+category: 'Websites & search'
+heroImage: '../../assets/blog/landing-page-ab-test-deadline.svg'
+heroImageAlt: 'Two fictional Monday reports show expected visitors per page with full follow-up. Saturday coverage reaches 1,040 but misses the final day. Sunday coverage includes all 1,120.'
+socialImage: '/images/blog/landing-page-ab-test-deadline.png'
+---
+
+Imagine two sales reports arriving on Monday morning. You expect both to clear your target of 1,000 visitors per landing page. Only one covers everyone in the two full weeks you agreed to measure. The difference is a day of sales records.
+
+Before paying for a landing page A/B test to choose a page by a deadline, ask sales **which day’s records will be complete in the last report you can use**. Fund the comparison only if each version can attract the required sample and the report gives every planned visitor the full time to become a qualified lead. If either falls short, keep one page and track its leads unless you can change the schedule. Even a complete test can end without a winner.
+
+## Agree what the second page has to prove
+
+A fictional training company has to choose a page on Tuesday 23 February 2027 for its next campaign. Its website supplier offers to build a second version that shows group prices up front. The extra work includes randomly assigning visitors to the two pages and linking each enquiry to the version its visitor saw. The owner wants to know whether publishing prices brings in more qualified group enquiries per visitor.
+
+Sales marks an enquiry as qualified when it confirms a group of at least ten and agrees a date for a call. For each page, divide the number of visitors with at least one such qualification within seven days of first seeing the page by **all eligible visitors assigned to that page**. Count each visitor once, even if they send three forms. [Define a qualified website enquiry](/blog/website-lead-tracking-plan/) before asking the supplier to size the test.
+
+Ask the analyst for the minimum visitors per page using that same seven-day rate, a comparable audience and the smallest improvement worth paying for. Have them document the traffic split, statistical power and false-positive risk behind the number. [Statsig’s power analysis guide](https://docs.statsig.com/statsig-warehouse-native/features/power-analysis) shows how these inputs affect the plan. For this example, assume a minimum of **1,000 visitors per page**.
+
+## Count back from the last complete day in the report
+
+In this example, the campaign sends visitors from **1 to 14 February** inclusive. The owner wants a single comparison covering both full weeks to include two Sundays when the company advertises group courses. Assume an even split with **80 new eligible visitors per page per day** expected. The analyst needs the sales export by 09:00 on Monday 22 February to check the records before Tuesday’s decision. All times are UTC.
+
+For a fixed landing page test, subtract the qualification window from the last instant the sales report fully covers. That gives the latest first visit with complete follow-up. If it falls before the end of the agreed test period, the report misses part of the comparison, even when each page has enough visitors. For the visitor count, add up the expected new assignments to each page through that cutoff or the planned end, whichever comes first.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Expected visitors per landing page with seven full days of follow-up in two fictional Monday exports"
+>
+  <thead>
+    <tr>
+      <th scope="col">Monday report complete through</th>
+      <th scope="col">First visits covered in full</th>
+      <th scope="col">Expected visitors per page</th>
+      <th scope="col">Two-week comparison</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Saturday 20 February</th>
+      <td>1–13 February</td>
+      <td>13 × 80 = 1,040</td>
+      <td>Missing 14 February</td>
+    </tr>
+    <tr>
+      <th scope="row">Sunday 21 February</th>
+      <td>1–14 February</td>
+      <td>14 × 80 = 1,120</td>
+      <td>Full period covered</td>
+    </tr>
+  </tbody>
+</table>
+
+Take someone who first sees the price on 14 February at 16:00. Their seven days run until 16:00 on 21 February. A call agreed on Sunday morning could still qualify them. The report complete only through Saturday would miss it. Even an export refreshed at noon on Sunday would cut their time short.
+
+Check when the supplier stops counting outcomes. [Statsig Warehouse Native](https://docs.statsig.com/statsig-warehouse-native/features/cohort-metrics), for example, cuts off cohort data at experiment end by default. It can also exclude visitors whose windows are incomplete. Ask the supplier to show how they will keep the full 168 hours for a first visit on 14 February, using timestamps precise enough to check the cutoff.
+
+A complete sales file helps only if the website kept the original assignment. In a test copy, have the supplier send two fictional enquiries on separate visits from the same visitor. Trace both enquiry references back to the same visitor, first timestamp and page. Have sales mark just the second enquiry qualified 167 hours after the first visit. Expect one qualified visitor. Mark the other enquiry qualified within the same window and the count should stay at one. If the clock restarts, the page changes, the late record disappears or the visitor counts twice, fix tracking before paying for the comparison.
+
+## Ask for Sunday’s records before buying more traffic
+
+For the agreed 1–14 February test with seven days of follow-up, the report through Saturday would cover 1,040 visitors per page at 80 a day. That clears the illustrative 1,000 minimum by 40 per page. Buying more visits earlier still leaves 14 February uncovered. Ask sales for one extra export with Sunday included. If the team can deliver it in time and the supplier can match the records, the proposed test fits the calendar.
+
+Try the same change at **70 visitors per page per day**. Even with Sunday included, 14 × 70 gives only **980** per page, 20 short. At that traffic level and deadline, keep one measured page for this campaign. It gives the owner a baseline for future work, with no claim about how the other page would have performed.
+
+Before approving the [landing page work](/services/websites/), ask the sales lead in writing.
+
+> Can you deliver the export by 09:00 UTC on Monday 22 February, with every qualification recorded through the end of Sunday 21 February UTC, including the time it happened and the enquiry reference we use to match it to the visitor’s original page?
+
+If sales can only resend Saturday’s file, either move the decision to the first complete report with time for analysis or take the second page out of the quote.
+
+If the test goes ahead, have the analyst check actual visitor counts on **each** page and reconcile the enquiry references before comparing rates. If a page misses the agreed minimum, records are missing or the result is inconclusive, keep the existing page. A quicker count of form submissions answers a different question.
+
+## Sources and further reading
+
+Sources checked **14 December 2026**. The company, dates, sales process, sample target and traffic are illustrative. Techsouq derived the report cutoffs and visitor counts from those assumptions.
+
+- [Statsig Warehouse Native, Power Analysis](https://docs.statsig.com/statsig-warehouse-native/features/power-analysis) explains how to plan a test for a specific audience and metric.
+- [Statsig Warehouse Native, Cohort Metrics](https://docs.statsig.com/statsig-warehouse-native/features/cohort-metrics) explains how follow-up windows work and what happens at the end of an experiment.
+- [Techsouq’s website lead tracking plan](/blog/website-lead-tracking-plan/) separates submissions, qualified enquiries and wins.
