@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Imagine six places left in a workshop.
+
+00:00:03.000 --> 00:00:05.300
+Two desks can’t talk to each other.
+
+00:00:05.300 --> 00:00:07.867
+Can they guarantee all six sales?
+
+00:00:07.867 --> 00:00:11.167
+Give North three tickets and South three.
+
+00:00:11.167 --> 00:00:13.633
+Four people come to North,
+and two to South.
+
+00:00:13.633 --> 00:00:16.167
+Who has to wait?
+
+00:00:16.167 --> 00:00:17.633
+North sells three.
+
+00:00:17.633 --> 00:00:18.967
+South sells two.
+
+00:00:18.967 --> 00:00:21.233
+One ticket sits unused at South.
+
+00:00:21.233 --> 00:00:23.867
+The fourth person at North has to wait.
+
+00:00:23.867 --> 00:00:25.100
+Now swap the queues.
+
+00:00:25.100 --> 00:00:28.067
+It’s South that needs a fourth ticket.
+
+00:00:28.067 --> 00:00:30.833
+To cover either queue with fixed batches,
+
+00:00:30.833 --> 00:00:32.900
+each desk needs four tickets.
+
+00:00:32.900 --> 00:00:34.733
+That takes eight places.
+
+00:00:34.733 --> 00:00:38.133
+Six tickets sell, and two go unused.
+
+00:00:38.133 --> 00:00:40.100
+Only six places available?
+
+00:00:40.100 --> 00:00:41.967
+If everyone can join one queue,
+
+00:00:41.967 --> 00:00:44.467
+give one seller all six tickets.
+
+00:00:44.467 --> 00:00:47.167
+Everyone gets a place.

@@ -1,0 +1,84 @@
+---
+title: 'Why Six Offline Tickets Can Leave One Customer Waiting'
+description: 'Decide whether two offline box offices can promise every customer a place. Compare fixed ticket limits with one queue or a shared booking system.'
+pubDate: 2026-12-15
+category: 'Product planning'
+heroImage: '../../assets/blog/offline-ticket-sales.svg'
+heroImageAlt: 'In a fictional workshop, either desk could get four requests and the other two. Three tickets per desk guarantee five immediate sales. Four per desk guarantee all six but require eight places.'
+socialImage: '/images/blog/offline-ticket-sales.png'
+---
+
+The fourth customer at the North box office has to wait while an unsold ticket sits across town at South. North has sold its share and can’t reach South. South could sell that ticket while North is promising it to someone else.
+
+Two offline box offices can sell the same workshop without overselling if each has an **exclusive batch of tickets** and stops when it runs out. Before approving that change to your booking app, add up the largest number of tickets each desk must be able to sell on its own. If the total exceeds the places you can set aside, use one queue, connect the desks to a shared reservation system or agree who has to wait.
+
+## Why splitting six tickets evenly leaves one unused
+
+A fictional workshop has six unassigned places left for walk-ins. Online sales have closed and all earlier bookings and holds are accounted for. North and South each have one device. From opening until sales close, neither desk can contact the other or a central system. Each person wants one place and stays in their queue unless the owner switches to a single sales desk. There are no returns or transfers.
+
+More than six people could show up, so staff must always stop at six sales. The owner also wants to promise immediate confirmation in two particular cases. Four people could queue at North and two at South, or the queues could be reversed. The supplier proposes giving each desk three tickets in advance.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Immediate workshop sales with six places split between two disconnected desks"
+>
+  <thead>
+    <tr>
+      <th scope="col">Requests at North and South</th>
+      <th scope="col">Three tickets each</th>
+      <th scope="col">Four at North, two at South</th>
+      <th scope="col">One queue for all six tickets</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">North 4, South 2</th>
+      <td>5 sold, 1 waits at North</td>
+      <td>6 sold</td>
+      <td>6 sold</td>
+    </tr>
+    <tr>
+      <th scope="row">North 2, South 4</th>
+      <td>5 sold, 1 waits at South</td>
+      <td>4 sold, 2 wait at South</td>
+      <td>6 sold</td>
+    </tr>
+  </tbody>
+</table>
+
+With four tickets at North and only two buyers there, North sells two. South can sell only two to its four buyers. That leaves two people waiting and two tickets unused. Favouring North guarantees all six sales only if you can rule out the second queue pattern.
+
+**Three tickets per desk guarantee five immediate sales, the best any fixed split of six can do for these two queues.** One desk has to get three tickets or fewer. Put the four buyers there and at least one has to wait. Splitting the tickets evenly keeps the wait to one person either way. If everyone can buy at the workshop instead, a single seller with all six tickets can serve all six buyers.
+
+## Add the busiest queue at each desk
+
+To size a fixed allocation for disconnected sales, write one row per pattern of requests you want to cover during the same offline period. Give each desk a column. Take the largest request count in each column and add those counts. **That sum is the minimum number of places to reserve if every listed request must be confirmed at its original desk without a transfer.** Anything less leaves at least one desk short in a row it has to cover.
+
+In the workshop example, North needs four tickets to cover the first row. South needs four to cover the second. **Four plus four means eight places** even though only six people arrive in either case. With eight places reserved exclusively for walk-ins, four tickets per desk cover both queues offline. With seven, one desk still gets at most three. If five people queue at North and one at South, even four tickets each leave one person waiting. Add that row and the minimum rises to nine places, five at North and four at South.
+
+Use requests when you build those rows. A sales report showing three North tickets tells you nothing about how many people asked after North sold out. Have the desk lead count requests they couldn’t fill as well as tickets sold, counting each buyer once. If you only have receipts, label the queue sizes you want to cover as assumptions.
+
+## What the offline feature has to enforce
+
+Ask the supplier to show where each desk’s tickets come out of general sale. Each confirmation must use up one of that desk’s tickets, even after the app restarts. Have the supplier sell three test tickets at North in a demo with payments and messages disabled. Restart the device offline. If it confirms a fourth ticket from that batch, keep using the paper book until the supplier fixes the count. A second disconnected device needs its own share. Giving both devices a copy of the same allowance would let both sell it. This applies the principle behind [Balegas and colleagues’ research on bounded counters](https://arxiv.org/pdf/1503.09052), which divides the right to spend a limited quantity between independent systems.
+
+Check exactly what the supplier means by offline sales. For example, the [pretixPOS 6.0.0 manual, section 1.4.2](https://download.pretix.eu/pretixpos-en.pdf) requires a live internet connection to sell an item with a quota, the limit on how many can be sold. The separate [pretix Offline sales extension](https://marketplace.pretix.eu/products/offlinesales/) lets organisers print tickets ahead of time and cancel unsold tickets later. Ask to see the reservation itself if a demo only shows staff scanning a ticket or taking payment.
+
+For an occasional workshop, use one book of six unique tickets at one desk if customers can join a single queue. If you need two desks and can let one customer wait in either example, issue two separate books of three. Once sales stop, have the organiser collect both books, match sold ticket numbers to the booking list and account for every unused ticket before offering a remaining place. Keep any missing ticket out of circulation until its status is known.
+
+## Change the booking brief before approving the work
+
+If both desks must serve either queue in full with six places, require both to reach one system that checks and reserves a place in the same operation. For desks in the same building, ask whether a local network can keep the system available during an internet outage. If a desk loses contact with that system, pause confirmations there. If both desks work from a copy of the same balance, a later sync could uncover a seventh booking after staff have already promised it. See [how to check a booking at confirmation](/blog/online-booking-availability-requirements/).
+
+If one customer can wait until sales close, the workshop owner can give the [booking app developer](/services/web-apps/) this brief to price.
+
+> Reserve six places for walk-ins before the desks disconnect. Give North and South three each. Confirm the first three at either desk. Give everyone beyond the first three at each desk a waiting-list entry with no promise of a place. After both desks stop selling, match all six tickets to sales or unused numbers. In the four-and-two example, offer the verified spare to the waiting customer before reopening sales.
+
+## Sources and further reading
+
+Sources checked 15 December 2026. The queues, limits and booking brief are illustrative. We calculated sales from the stated limits.
+
+- [Balegas and colleagues, Extending Eventually Consistent Cloud Databases for Enforcing Numeric Invariants](https://arxiv.org/pdf/1503.09052) explains how a system can use its own allocation when it cannot reach another system.
+- [pretixPOS User Manual, version 6.0.0](https://download.pretix.eu/pretixpos-en.pdf) lists the sales that require a connection in section 1.4.2.
+- [pretix Offline sales](https://marketplace.pretix.eu/products/offlinesales/) describes the separate printed ticket option.
