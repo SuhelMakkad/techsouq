@@ -499,6 +499,7 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
   }
 
   .article-body > :global(p),
+  .article-body > :global(blockquote),
   .article-body > :global(ul),
   .article-body > :global(ol) {
     margin-block: 1.5rem;
@@ -584,16 +585,34 @@ const structuredData = JSON.stringify(schema).replace(/</g, '\\u003c');
   }
 
   .article-body > :global(blockquote) {
-    margin-block: 2.25rem;
-    border-left: 3px solid var(--color-saffron);
-    padding: 0.25rem 0 0.25rem 1.5rem;
+    --quote-gutter: clamp(1.5rem, 12.5vw, 4rem);
 
-    color: var(--color-ink);
-    font-size: 1.15em;
-    font-weight: 500;
+    position: relative;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-brand-soft) 40%, var(--color-paper));
 
-    line-height: 1.55;
-    letter-spacing: -0.012em;
+    padding: 1.125rem clamp(0.75rem, 3.75vw, 1.5rem);
+    padding-inline-start: var(--quote-gutter);
+
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .article-body > :global(blockquote)::before {
+    content: '“' / '';
+    position: absolute;
+    inset-block-start: 1.125rem;
+
+    inset-inline-start: 0;
+    width: var(--quote-gutter);
+    text-align: center;
+
+    color: var(--color-brand);
+    font: 800 3rem/1 var(--font-brand);
+  }
+
+  .article-body > :global(blockquote > * + *) {
+    margin-block-start: 1em;
   }
 
   .article-body :global(p code),
