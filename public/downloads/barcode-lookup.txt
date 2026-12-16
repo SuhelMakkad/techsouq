@@ -1,0 +1,113 @@
+# /// script
+# requires-python = ">=3.12,<3.13"
+# dependencies = ["zxing-cpp==3.2.2", "pillow==13.0.0"]
+# ///
+"""
+Stock receipt worksheet | Techsouq | 16 December 2026
+
+Copy this block into your test notes for each pair and receiving route.
+Record both the characters and the format that reach the lookup.
+Keep codes as text. Leave the format blank when the lookup cannot see it.
+
+Device, app version and receiving screen ______________________________
+Label | Stored code | Received text | Format | Expected item and units
+A     |             |               |        |
+B     |             |               |        |
+Old B |             |               |        |
+
+Group the readings by what the screen can use. If one group has two
+possible outcomes, hold it until the system can distinguish them.
+Start at zero in an isolated test system. Check each saved movement.
+
+Completed example with the two original labels, one unit per scan
+A | 012345000058  | 0012345000058 | EAN-13   | Soap +1
+B | 0012345000058 | 0012345000058 | Code 128 | Dish +1
+With format: soap then dish. Digits alone: hold both.
+With text only while both stickers circulate, try three scans in order.
+Soap: hold. New dish DISH-7: Dish +1. Old dish: hold.
+
+Saved movement for A ____________________ For B ____________________
+Old sticker on return with shared digits only: expect hold, no movement.
+Actual return _______________  Fix owner and retest _________________
+
+Optional developer replay on the unedited download
+Read the source below first. With uv installed, use a scratch folder.
+uv run --script barcode-lookup.txt
+The first run may download Python and the packages listed above.
+No worksheet entries are read. Only fictional labels and in-memory stock.
+"""
+
+from collections import Counter, defaultdict
+from importlib.metadata import version
+import platform
+
+from PIL import Image
+import zxingcpp as z
+
+soap = "012345000058"
+dish = "0012345000058"
+replacement = "DISH-7"
+
+
+def scan(value, label):
+    bars = z.create_barcode(value, label).to_image(scale=3)
+    image = Image.fromarray(bars)
+    read = z.read_barcode(image, formats=[z.UPCA, z.EAN13, z.Code128])
+
+    if not read or not read.valid:
+        raise ValueError(f"Could not read {label} {value}")
+
+    print(f"{label} {value} -> {read.format} {read.text}")
+    return read.format, read.text
+
+
+def receive(name, movements, expected):
+    stock = Counter(movements)
+    counts = (stock["Soap"], stock["Dish"], stock["Hold"])
+
+    print(f"{name}: Soap {counts[0]}, Dish {counts[1]}, Hold {counts[2]}")
+    assert counts == expected
+    if expected == (1, 1, 0):
+        assert movements == ["Soap", "Dish"]
+
+
+def by_text(approved, scans):
+    owners = defaultdict(set)
+    for (_, text), item in approved.items():
+        owners[text].add(item)
+
+    return [
+        next(iter(owners[text])) if len(owners[text]) == 1 else "Hold"
+        for _, text in scans
+    ]
+
+
+print(platform.platform(), platform.python_version(), version("zxing-cpp"), version("pillow"))
+original = [scan(soap, z.UPCA), scan(dish, z.Code128)]
+assert original == [(z.EAN13, dish), (z.Code128, dish)]
+
+# A naive exact search of just the two stored numbers.
+catalogue = {soap: "Soap", dish: "Dish"}
+exact = [catalogue.get(text, "Hold") for _, text in original]
+receive("Exact", exact, (0, 2, 0))
+
+# Approved aliases are supplied independently of the decoder's results.
+labels = {(z.EAN13, "0" + soap): "Soap", (z.Code128, dish): "Dish"}
+receive("Digits only", by_text(labels, original), (0, 0, 2))
+receive("With format", [labels.get(key, "Hold") for key in original], (1, 1, 0))
+
+# Replace the internal label and retire all copies of the old one.
+changed = [original[0], scan(replacement, z.Code128)]
+new_labels = {(z.EAN13, "0" + soap): "Soap", (z.Code128, replacement): "Dish"}
+receive("New dish label, text only", by_text(new_labels, changed), (1, 1, 0))
+
+# A surviving old dish label would now look like soap.
+receive("Old dish label, text only", by_text(new_labels, [original[1]]), (1, 0, 0))
+
+# Keep both possible owners until every old sticker is retired.
+transition = {**labels, **new_labels}
+mixed = by_text(transition, [original[0], changed[1], original[1]])
+print("Soap, new dish, old dish:", ", ".join(mixed))
+
+assert mixed == ["Hold", "Dish", "Hold"]
+receive("During transition", mixed, (0, 1, 2))

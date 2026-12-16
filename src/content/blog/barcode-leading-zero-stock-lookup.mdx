@@ -1,0 +1,97 @@
+---
+title: 'The Extra Zero That Can Send Stock to the Wrong Product'
+description: 'When a UPC scan adds a leading zero, compare two scans to decide whether to keep your warehouse labels, change the lookup or reprint a sticker.'
+pubDate: 2026-12-16
+category: 'Business systems'
+heroImage: '../../assets/blog/barcode-leading-zero-stock-lookup.svg'
+heroImageAlt: 'In a simulated receipt of one soap and one dish, an exact match on digits records two dishes. Matching the format and digits records one soap and one dish.'
+socialImage: '/images/blog/barcode-leading-zero-stock-lookup.png'
+---
+
+Decline a blanket fix that strips leading zeros from barcode scans. If a supplier’s UPC comes through with an extra zero, you can keep your warehouse labels as long as the receiving system can still tell **which product and how many units** to book from each scan. If the lookup can’t tell two products or pack sizes apart, stop automatic receipts for that reading and have staff identify the goods manually.
+
+The trap is a search that finds exactly one product. That product can be the wrong one.
+
+## How one soap and one dish became two dishes
+
+For a local test, we gave a fictional distributor two products sold separately. A bar of soap carries the supplier’s Universal Product Code (UPC), using the example number from [GS1’s retail guideline, table 4-2](https://ref.gs1.org/guidelines/2d-in-retail/). A soap dish carries an internal number printed in another barcode format called Code 128. Staff can receive either on the same screen, one unit per scan, without first selecting an order line.
+
+The two numbers in the catalogue are different. We deliberately chose the dish number to be the soap number with a zero in front. Here’s what [ZXing-C++ 3.2.2 for Python](https://pypi.org/project/zxing-cpp/3.2.2/) returned when we generated and read the two barcode images locally on 16 December 2026.
+
+<table
+  className="[&_code]:whitespace-nowrap"
+  role="table"
+  tabIndex={0}
+  aria-label="Fictional labels and the actual output of the ZXing-C++ 3.2.2 image test"
+>
+  <thead>
+    <tr>
+      <th scope="col">Item</th>
+      <th scope="col">Label we made</th>
+      <th scope="col">Format returned</th>
+      <th scope="col">Text returned</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Soap</th>
+      <td>
+        UPC-A <code>012345000058</code>
+      </td>
+      <td>EAN-13</td>
+      <td>
+        <code>0012345000058</code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Dish</th>
+      <td>
+        Code 128 <code>0012345000058</code>
+      </td>
+      <td>Code 128</td>
+      <td>
+        <code>0012345000058</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+In Techsouq’s simulated stock receipt, **both scans matched the dish**. The lookup searched the two original catalogue numbers for the returned digits. It found the dish immediately each time, so a rule to retry a failed search without the first zero would never run. Starting from zero, the report showed two units received, with zero soap and two dishes. A total count would pass.
+
+Removing a zero from both readings still leaves two identical strings. The useful difference survived in the format. When we told our simulation to recognise the EAN-13 reading as soap and the Code 128 reading as the dish, the same two images yielded one unit of each. With both readings registered but the format withheld, our safer lookup held both scans and added nothing.
+
+An extra zero can be intentional. [Apple’s archived AV Foundation note](https://developer.apple.com/library/archive/technotes/tn2325/_index.html) describes reporting a UPC-A barcode as EAN-13 with a leading zero. Check the output of your own equipment before changing a product number.
+
+{/* prettier-ignore */}
+<p><a href="/downloads/barcode-lookup.txt" download>Download the stock receipt worksheet and replay</a>. Copy the first block into your test notes. A developer with uv installed can inspect the unedited file and run <code>uv run --script barcode-lookup.txt</code> in a scratch folder. It uses Python 3.12, ZXing-C++ 3.2.2 and Pillow 13.0.0. We ran it on macOS 27.2.1 with Python 3.12.13, drawing each barcode at scale 3 and enabling UPC-A, EAN-13 and Code 128 together. Only the image readings came from the library. We wrote the stock rules and used no physical scanner or live inventory.</p>
+
+## Which labels can you keep?
+
+Ask the person who maintains the stock system to list **every reading each active label can produce** on the receiving devices you support. Include returned goods with older stickers. Start with the [original codes as text](/blog/csv-import-requirements/) and record the format and characters that actually reach the lookup on each device. Include any alternative spellings the software accepts.
+
+Group the readings by the text the lookup compares. Beside each group, list every possible product and quantity, even if the catalogue has only one exact match. Where the text points to different outcomes, check whether the lookup also gets a reliable format.
+
+- **One outcome for each reading.** Keep the labels. If the existing system can save the extra spelling against the right product, use that setting and verify the receipt. Several readings for one product are fine when they all mean the same quantity.
+- **Two outcomes, different formats.** Keep both labels if the format reaches the lookup reliably and distinguishes them. Ask for a price to carry it through the integration if your app currently drops it. For example, [Zebra DataWedge 15.0](https://techdocs.zebra.com/datawedge/15-0/guide/output/intent/) can send the label type and the characters separately for a single scan. Check what your own app receives before commissioning the change.
+- **Two outcomes, no reliable distinction.** Hold the affected scans for a person to identify the item against the delivery paperwork. If you control the internal label, compare the work of replacing just that label with the cost of changing the integration. Leave the supplier’s code alone.
+
+Keep a record of the old label when you reprint. In our text-only simulation, changing the dish label to `DISH-7` and assigning the shared digits to soap gave one soap and one dish with the new labels. **An old dish sticker then booked one soap.** If a return can still carry that sticker into the same screen, keep the shared number on hold until you can separate the readings or remove every old sticker from use, including on returns. In a second run we kept both possible products on file for that number and allowed the new code through.
+
+## Check the stock movements before switching the fix on
+
+Have the receiving lead start with zero of both products in a test system disconnected from purchasing and fulfilment. Use your own conflicting pair on each supported route. For the soap example, check the [saved stock records](/blog/business-data-migration-checklist/) against the route you plan to use.
+
+- **With format and digits**, scan the original soap and dish in that order. Expect one soap and zero dishes after the first scan, then one of each. Withhold the format in a separate run. Each reading should go on hold with no stock change.
+- **With text alone during relabelling**, scan the soap, the new dish label and an old dish sticker, in that order. Our replay gave **hold, add one dish, hold**. Neither hold should change stock. Try the old sticker at the returns desk too. Expect a hold there if the same ambiguity exists.
+- **After removing every old sticker**, repeat with the soap and the new dish label. Expect the same movements as the successful format check. If an old sticker turns up, suspend automatic receipts for the shared digits again.
+
+If you see an unexpected hold, a missing movement, the wrong item or the wrong quantity, keep automatic posting off for that reading. Give the maintainer the label, the reading that reached the app and the saved movement or missing entry. Repeat the pair after the fix and whenever a new internal code or scanner setting changes which products a reading could mean.
+
+## Sources and further reading
+
+Sources checked 16 December 2026. The catalogue and stock movements are fictional.
+
+- [GS1’s retail barcode guideline](https://ref.gs1.org/guidelines/2d-in-retail/) supplies the sample UPC-A number. We chose the internal code and the products.
+- [ZXing-C++ 3.2.2 Python bindings](https://pypi.org/project/zxing-cpp/3.2.2/) describe the format and text returned for an image.
+- [Apple technical note TN2325](https://developer.apple.com/library/archive/technotes/tn2325/_index.html) describes how AV Foundation represented UPC-A.
+- [Zebra DataWedge 15.0 Intent Output](https://techdocs.zebra.com/datawedge/15-0/guide/output/intent/) lists the fields available in single decode mode.

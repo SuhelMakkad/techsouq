@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.033
+One bar of soap.
+
+00:00:02.033 --> 00:00:03.700
+One soap dish.
+
+00:00:03.700 --> 00:00:06.433
+How did our test end up with two dishes?
+
+00:00:06.433 --> 00:00:07.800
+Look at the labels.
+
+00:00:07.800 --> 00:00:10.967
+The dish has one more zero at the front.
+
+00:00:10.967 --> 00:00:12.133
+In our image test,
+
+00:00:12.133 --> 00:00:14.967
+the software added a zero
+to the soap code.
+
+00:00:14.967 --> 00:00:17.067
+Now the digits match.
+
+00:00:17.067 --> 00:00:19.633
+Our stock list found the dish both times.
+
+00:00:19.633 --> 00:00:21.800
+Take a zero off both readings.
+
+00:00:21.800 --> 00:00:24.467
+Can you tell them apart?
+
+00:00:24.467 --> 00:00:26.233
+The digits still match.
+
+00:00:26.233 --> 00:00:27.933
+But look at the formats.
+
+00:00:27.933 --> 00:00:30.933
+One says EAN-13.
+
+00:00:30.933 --> 00:00:33.567
+The other says Code 128.
+
+00:00:33.567 --> 00:00:35.367
+Keep the format with the digits,
+
+00:00:35.367 --> 00:00:38.300
+and we get one of each.
+
+00:00:38.300 --> 00:00:40.100
+What if you print a new dish label
+
+00:00:40.100 --> 00:00:43.367
+and give the old number to soap?
+
+00:00:43.367 --> 00:00:46.467
+One old dish sticker
+could add a bar of soap.
+
+00:00:46.467 --> 00:00:50.200
+Hold those shared digits
+until you can tell the two apart.
