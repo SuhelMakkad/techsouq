@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.633
+Would you pay for another crop
+of this bike photo?
+
+00:00:03.633 --> 00:00:07.000
+On a phone, the headline covers
+the bottom of each wheel.
+
+00:00:07.000 --> 00:00:08.467
+Lift it away.
+
+00:00:08.467 --> 00:00:12.300
+In this example, the bike
+is 300 pixels wide.
+
+00:00:12.300 --> 00:00:15.167
+That leaves 60 pixels of road below it.
+
+00:00:15.167 --> 00:00:17.200
+The headline needs 90.
+
+00:00:17.200 --> 00:00:20.167
+It hides the bottom 30 pixels
+of each wheel.
+
+00:00:20.167 --> 00:00:23.567
+What if we make the photo taller?
+
+00:00:23.567 --> 00:00:26.567
+At the full banner width of 360 pixels,
+
+00:00:26.567 --> 00:00:29.167
+we get just 72 pixels of road.
+
+00:00:29.167 --> 00:00:30.567
+To get 90,
+
+00:00:30.567 --> 00:00:34.533
+the bike would have to be
+450 pixels wide.
+
+00:00:34.533 --> 00:00:37.267
+Now we’ve cut off both ends.
+
+00:00:37.267 --> 00:00:38.000
+Keep the photo.
+
+00:00:38.000 --> 00:00:40.867
+Put the headline below it.
+
+00:00:40.867 --> 00:00:43.500
+If all 90 pixels have to stay
+on the photo,
+
+00:00:43.500 --> 00:00:45.667
+ask for a different shot.
+
+00:00:45.667 --> 00:00:47.300
+At 300 pixels wide,
+
+00:00:47.300 --> 00:00:51.333
+the bike needs at least 90 pixels
+of road underneath.

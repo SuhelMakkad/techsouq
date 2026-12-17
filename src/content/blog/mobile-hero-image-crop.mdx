@@ -1,0 +1,99 @@
+---
+title: 'Before You Pay for a Second Mobile Hero Image'
+description: 'When a headline hides part of your product on phones, use two measurements from the photo and your banner dimensions to rule out a crop that won’t work.'
+pubDate: 2026-12-17
+category: 'Websites & search'
+heroImage: '../../assets/blog/mobile-hero-image-crop.svg'
+heroImageAlt: 'A fictional 360 px banner needs 90 px below the bike. The square photo area leaves 60 px and a bike that fills the width leaves 72 px. Moving the headline below the photo clears both wheels.'
+socialImage: '/images/blog/mobile-hero-image-crop.png'
+---
+
+Ask your designer to put the headline **below the photo on phones** before paying for a second hero image, the large picture at the top of your page. Keep the original if the whole product still shows at the size you want and the taller page works for you.
+
+If the photo must fill the banner even behind a full-width headline at the bottom, check how much space the original has below the product. When the headline needs more than any crop can give, ask to see another shot from the same shoot. Even a perfect choice of focal point can’t put more road under a bicycle.
+
+## How much room can another crop buy?
+
+For a proportional crop that must fill the banner edge to edge, including behind a full-width bottom panel, **the most space you could have below a fully visible product is the banner width × the space below the product in the original ÷ the product width in the original**. Treat this as a ceiling. The actual layout can leave less.
+
+Imagine a bike shop redesigning its homepage. The owner wants both wheels in view. The design calls for a photo behind the entire headline panel. The designer opens the original photo and measures two distances in pixels.
+
+- From the outside of the back tyre to the outside of the front tyre, the bike spans **1,000 pixels**.
+- From the lowest point of the tyres to the bottom edge of the file, there are **200 pixels** of road.
+
+That’s one pixel of road for every five pixels of bike width. Cropping can take road away. Enlarging the picture grows the bike and the road together. Those two facts let the owner rule out every ordinary crop of this file in one go.
+
+In a **360-pixel-wide banner**, the whole bike can be at most 360 pixels wide. That leaves at most **360 × 200 ÷ 1,000 = 72 pixels** below it. The shop’s headline panel needs **90 pixels** across the full width, including padding. Reject the quote for a second crop of this file. Even in the best case, the shop is 18 pixels short.
+
+Measure the banner and panel in the page’s layout pixels (CSS pixels). Use the same units for both measurements on the original. Doubling the resolution with identical framing leaves the ratio unchanged.
+
+## Would a taller banner or a different focal point help?
+
+Starting from a 360-pixel square, a taller banner buys this shop another 12 pixels of road before the wheels start getting cut off at the sides.
+
+The fictional photo is 2,400 × 1,200 pixels with the bike centred horizontally. The website uses `object-fit: cover`, which scales the picture proportionally until it fills the frame and clips the excess. The designer can adjust which part shows with `object-position`. The [W3C image sizing and positioning rules](https://www.w3.org/TR/css-images-3/#the-object-fit) explain both controls.
+
+In these three frames, the height sets the scale. Divide the frame height by 1,200, then multiply the original bike width and the road below it by that factor. The full photo height stays in view, so moving the focal point can only change which parts of the sides get cut off while the photo fills the frame.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="A centred bike under a full-width 90 px bottom panel, in CSS pixels"
+>
+  <thead>
+    <tr>
+      <th scope="col">Banner size</th>
+      <th scope="col">Bike width before clipping</th>
+      <th scope="col">Road below</th>
+      <th scope="col">With a 90 px bottom panel</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">360 × 360</th>
+      <td>300 px</td>
+      <td>60 px</td>
+      <td>Bottom 30 px hidden</td>
+    </tr>
+    <tr>
+      <th scope="row">360 × 432</th>
+      <td>360 px</td>
+      <td>72 px</td>
+      <td>Bottom 18 px hidden</td>
+    </tr>
+    <tr>
+      <th scope="row">360 × 540</th>
+      <td>450 px</td>
+      <td>90 px</td>
+      <td>45 px lost on each side</td>
+    </tr>
+  </tbody>
+</table>
+
+Change just the panel to **48 pixels** and the original square layout works. The 60 pixels of road leave 12 clear above the panel. Use that version if the real headline fits comfortably. Ask the designer to [try your longest wording with enlarged text](/blog/website-accessibility-brief/). If it wraps and the panel grows beyond 60 pixels, it starts covering the tyres again.
+
+## What if the headline sits on a solid background?
+
+Ask whether the photo really needs to continue behind the panel. If a solid panel always hides the bottom 90 pixels and the top 30 pixels show only sky, the designer can slide the picture up 30 pixels inside the square. That removes 30 pixels from the top and leaves 30 pixels at the bottom with no photo behind the panel. The bottom of each tyre moves from 300 to 270 pixels down the square, exactly where the panel begins. The bike stays 300 pixels wide.
+
+Check that the top has those 30 pixels to spare and that the panel covers the empty strip at every size. If the design uses a translucent panel or the photo has to fill the whole square when the headline is hidden, reject that shortcut. The [W3C positioning rules](https://www.w3.org/TR/css-images-3/#the-object-position) explain why the background shows wherever the image leaves a gap.
+
+## Keep the shot or change the brief
+
+The bike shop can keep its 300-pixel-wide bike by moving the 90-pixel panel below the square photo. The whole section now takes **450 pixels** of page height. If the section must stay 360 pixels tall, try a 270-pixel-high photo above the same panel. With the same file and centred crop, the bike shrinks to **225 pixels** wide. The owner can judge whether that still shows enough detail.
+
+If a proportional crop must fill the area behind a full-width bottom panel, work backwards from the **displayed product width**. For a bike shown 300 pixels wide above a 90-pixel panel, the road must measure at least 90 ÷ 300, or **30% of the bike’s width**. In another photo with a 1,000-pixel-wide bike, ask for at least 300 pixels below the tyres. That’s the minimum before any bottom cropping. Allow more for a visible gap.
+
+Here’s what the owner can send to the designer.
+
+> Leave desktop as it is. Show me a 360-pixel square mobile banner with the bike 300 pixels wide and the full 90-pixel headline panel over the bottom. Try another shot from the same shoot with 360 pixels of road below a 1,000-pixel-wide bike. Fill the square behind the panel and show the whole bike, handlebars included. Keep all that road in the frame. I expect 108 pixels below the wheels, leaving an 18-pixel gap. If no shot fits, price a new composition. If we can move the headline, show me the separate panel first.
+
+Have the designer check the actual page at the narrowest supported width and drag through to the desktop layout with your final copy. If a wheel gets clipped or the words no longer fit, switch to the separate panel where allowed. Otherwise hold approval until a new composition passes. Check any replacement against the [page’s image budget](/blog/website-performance-budget/).
+
+This calculation applies to a full-width bottom panel over a proportional crop. A small label beside the bike might miss it entirely. Extending the background or putting the bike on a new canvas changes the picture itself. Ask to see those designs at actual size.
+
+## Sources and further reading
+
+Source checked 17 December 2026.
+
+- [W3C, CSS Images Module Level 3](https://www.w3.org/TR/css-images-3/#the-object-fit), sections 4.3.2 and 4.5 on sizing and clipping, plus [section 4.6 on positioning](https://www.w3.org/TR/css-images-3/#the-object-position). The bike shop and measurements are illustrative. Techsouq derived the limit and the photography brief from the proportions above.

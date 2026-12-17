@@ -124,7 +124,7 @@ Assume the proposed booking widget and all its additional initial dependencies a
 
 The team then proposes smaller replacement images that reduce the existing image transfer by **140 kB net**. “Net” matters: count the old images removed minus the new images added, not the whole size of the old files. The revised estimate is **640 + 240 − 140 = 740 kB**, leaving **800 − 740 = 60 kB** of headroom.
 
-That revision fits the chosen transfer ceiling. It does not establish an LCP, INP, or CLS result. The developer still needs to verify the actual requests, test the widget's behavior, and check that the smaller images remain useful. If the feature is essential and the target cannot be met, discuss an alternative implementation or a documented change to the budget; do not quietly redefine the test.
+That revision fits the chosen transfer ceiling. It does not establish an LCP, INP, or CLS result. The developer still needs to verify the actual requests, test the widget's behavior, and [check that the smaller images remain useful](/blog/mobile-hero-image-crop/). If the feature is essential and the target cannot be met, discuss an alternative implementation or a documented change to the budget; do not quietly redefine the test.
 
 ## Check your own proposed change
 
