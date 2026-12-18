@@ -1,0 +1,99 @@
+---
+title: 'Which Slots Can You Reopen After a Monthly Booking Import?'
+description: 'If the repeat rule goes missing when you switch booking apps, use earlier visits to work out which room hours to protect and which you can put back on sale.'
+pubDate: 2026-12-18
+category: 'Product planning'
+heroImage: '../../assets/blog/monthly-booking-import.svg'
+heroImageAlt: 'A fictional studio holds seven hours on 28–31 March and 28–30 April 2027 using 28 February alone. Adding 30 November leaves three hours on 30–31 March and 30 April, and adding 30 December leaves two, on 30 March and 30 April.'
+socialImage: '/images/blog/monthly-booking-import.png'
+---
+
+You can know exactly when a regular customer needs the room in April and still be unsure about March. For a studio switching booking apps, that can mean taking a new booking for 29 April while keeping 31 March off sale.
+
+If your new booking app has the dates but the monthly repeat rule is missing, first ask for the original agreement or a complete list of confirmed dates through the last day you plan to sell. If neither is available, **block every time the customer could still be due**. Reopen other slots only after checking the rest of the diary and proving those blocks work. If you can’t narrow down the possibilities reliably, keep the affected room off sale for that period.
+
+## What did the import leave behind?
+
+Ask your supplier to show you one regular booking and the instruction that makes it repeat. A row for 28 February could represent a standing booking for the 28th or a promise to use the last day of each month. Starting a fresh series on the 28th could let a second customer book the regular customer’s usual day in March.
+
+For example, [Google Calendar’s API](https://developers.google.com/workspace/calendar/api/guides/recurringevents) can return individual visits without the repeating event when a developer lists events with `singleEvents=true`. Each visit lacks the repeat rule. If the original calendar is still available, ask the developer to follow `recurringEventId` back to the series and check for changes to individual visits. The `originalStartTime` field identifies when a visit was supposed to start even if someone moved it.
+
+## Seven hours to protect for two visits
+
+Take a fictional studio opening Room A for March and April 2027. The manager knows one customer has the room from 10:00 to 11:00 local time once each month through April. The studio sells whole hours on the hour, every day, with no setup time. All other bookings have been checked and the hours below are otherwise free.
+
+The studio has one monthly policy. The customer picks a day number and keeps it. If the month is too short, the booking falls on its last calendar day. The manager has verified that the agreement hasn’t changed and there are no moves or cancellations in March or April. Only the chosen number is missing.
+
+Start with the original booking for 28 February 2027. Add one verified original date at a time from the same series. Each row keeps the evidence in the rows above it.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Room A hours to block at 10:00 to 11:00 local time as the studio recovers original dates"
+>
+  <thead>
+    <tr>
+      <th scope="col">Original date found</th>
+      <th scope="col">Possible chosen days</th>
+      <th scope="col">Block in March 2027</th>
+      <th scope="col">Block in April 2027</th>
+      <th scope="col">Hours blocked</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">28 February 2027 alone</th>
+      <td>28, 29, 30 or 31</td>
+      <td>28, 29, 30 and 31</td>
+      <td>28, 29 and 30</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th scope="row">Add 30 November 2026</th>
+      <td>30 or 31</td>
+      <td>30 and 31</td>
+      <td>30</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <th scope="row">Add 30 December 2026</th>
+      <td>30</td>
+      <td>30</td>
+      <td>30</td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table>
+
+In this fixed-day example with a last-day fallback and no exceptions, **one November record frees four room hours**. An ordinary 28 February 2027 visit leaves four possible March dates and three in April. An ordinary 30 November 2026 visit rules out the 28th and 29th in both months. Keep 30 and 31 March blocked. Both remaining choices land on 30 April, so once the blocks pass the booking check, the studio can sell 29 April even before it knows which March day to reserve.
+
+Keep the uncertainty on the staff calendar. Seven possible hours represent two visits. Creating seven customer bookings would give the regular customer five appointments they never asked for.
+
+## Which old booking is worth finding?
+
+For an unchanged monthly booking on a fixed day with a last-day fallback, **any original scheduled date in a 31-day month reveals the chosen day**. So does a date before the end of a shorter month. On the last day of a shorter month, keep every day number from that date through 31.
+
+Keep only day numbers that fit every original date from the unchanged series. For each month you want to open, take each remaining day number or the last day of that month, whichever comes first. Block each distinct result once for that customer.
+
+Look for a 31-day month. November ends on the 30th, so another copy of that November entry won’t separate the two possibilities. December has a 31st. An original 30 December booking proves the customer chose the 30th. Release 31 March after checking the booking page still protects 30 March and 30 April.
+
+A receipt for a session held on 30 December is weaker evidence. If staff moved that session from the 31st, the date on the receipt would lead you to sell the very hour the customer needs in March. Use the original scheduled date to recover the pattern and the agreed changes to decide when the room is actually occupied.
+
+Stop if the records contradict each other, you can’t rule out a change, or the customer might have booked by weekday. Check the agreement with the customer before releasing affected times. Even a rule labelled “monthly on the 30th” needs checking. Under the [base iCalendar standard](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10), a rule that generates 30 February skips that invalid date. The studio’s last-day fallback is a separate promise.
+
+## Open only the dates your team can protect
+
+For a short list of confirmed dates, use individual reservations in the new app. Give the manager responsibility for checking changes and keep later months closed until the next batch is ready. If the app would put new dates on sale faster than staff can verify them, ask the supplier to carry over the series, its end date and each exception, and flag any series it can’t reproduce for staff review.
+
+Before the switch, have the manager and developer rehearse the November row in a private copy with messages, payments and outgoing integrations off. Set staff blocks for the three possible hours. From the customer page, try to reserve Room A at 10:00 on 31 March and 29 April. The first must fail and the second must succeed. Check the staff diary for just the new April reservation alongside the blocks. Repeat for every affected hour and sales channel, resetting test bookings between attempts.
+
+If a protected hour sells or a free one stays hidden, keep the affected window closed and have the supplier fix the [availability rules](/blog/online-booking-availability-requirements/).
+
+At the [final transfer](/blog/business-data-migration-checklist/), pause changes in the old diary, reconcile any late bookings or moves and repeat the checks on a private copy of the final schedule. Confirm the same blocks are in place before directing customers to the new app.
+
+## Sources and further reading
+
+- [Google Calendar API guide to recurring events](https://developers.google.com/workspace/calendar/api/guides/recurringevents) explains what survives when a series is expanded into visits.
+- [iCalendar recurrence rules in RFC 5545, section 3.3.10](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10) specify what happens to invalid dates.
+
+Sources checked on 18 December 2026. Techsouq calculated the hours from the fictional studio’s policy and calendar dates. No booking service was tested.
