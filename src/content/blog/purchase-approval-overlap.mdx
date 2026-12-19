@@ -1,0 +1,92 @@
+---
+title: 'Two-Step Purchase Approvals When the Teams Overlap'
+description: 'Compare Odoo Studio and ApprovalMax settings and work out who can sign a purchase order first when two teams share an approver and one person is away.'
+pubDate: 2026-12-19
+category: 'Business systems'
+heroImage: '../../assets/blog/purchase-approval-overlap.svg'
+heroImageAlt: 'In a fictional shop with Lee away, Sam signing first leaves nobody else in Finance. If Jo signs first, Sam can sign for Finance.'
+socialImage: '/images/blog/purchase-approval-overlap.png'
+---
+
+Give your software supplier two lists of people who can approve a purchase order. Ask them to cross out one person on leave, then show you **every person they would let sign first**. For each name, who else can still sign for the second team?
+
+If your policy requires two different people, keep a simple two-step setup when it enforces that rule and every allowed first choice leaves a second signer. If just one person can sign second, reserve them for that step. Assign the first task by hand if you can limit it to your chosen signer. If no pair works, hold the order and arrange cover. Pay for extra routing only when you have a valid pair and can’t enforce that choice any other way.
+
+## What two approval steps buy you
+
+Say you’re choosing software for a fictional shop. Someone from the shop checks the quantities on a purchase order. Someone else from Finance then approves the spend. Both sign the same version before the buyer can place the order. The buyer stays off both lists, and each approver has one account of their own.
+
+We compared the documented settings in two products on 19 December 2026. We didn’t run either product.
+
+**ApprovalMax.** Its [sequential steps](https://support.approvalmax.com/en/articles/413479-configuring-parallel-and-sequential-approvals) put the reviews in order. Under the [default decision policy](https://support.approvalmax.com/en/articles/462762-can-the-next-approval-step-be-skipped-if-the-same-approvers-are-assigned), someone assigned to consecutive steps who approves the first gets asked again. With “All steps at once”, their decision carries across their assigned steps. Neither setting alone proves two people took part. Ask the supplier to show what else keeps the same person from satisfying both steps, or use separate lists with no shared names.
+
+**Odoo Studio 20.0.** Its [approval rules](https://www.odoo.com/documentation/20.0/applications/studio/approval_rules.html) let you order the steps on a button and use Exclusive Approval to prevent a user who approves one step from approving another on that record. That addresses the shop’s requirement for different signers. It still leaves a staffing question. What if the person who just signed was the only one available for Finance?
+
+## When Sam must wait
+
+Jo and Sam can sign for the shop. Sam and Lee can sign for Finance. Each team has a backup. When Lee takes leave, Sam could approve the quantities immediately, but then the order would have to wait for another Finance approver.
+
+Here’s the shop’s plan for one absence known before the order starts. Everyone else is available through both steps and willing to approve this order. Only one person needs to sign for each team.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Two different signers for a purchase order with one person away"
+>
+  <thead>
+    <tr>
+      <th scope="col">Away</th>
+      <th scope="col">Shop signs first</th>
+      <th scope="col">Finance signs second</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Jo</th>
+      <td>Sam</td>
+      <td>Lee</td>
+    </tr>
+    <tr>
+      <th scope="row">Sam</th>
+      <td>Jo</td>
+      <td>Lee</td>
+    </tr>
+    <tr>
+      <th scope="row">Lee</th>
+      <td>Jo</td>
+      <td>Sam</td>
+    </tr>
+  </tbody>
+</table>
+
+Taking Sam off one list permanently leaves the shop short of cover. Remove Sam from the shop list and nobody can start when Jo is away. Remove Sam from Finance and nobody can finish when Lee is away.
+
+## Which team needs another backup?
+
+**If you can assign the pair in advance**, two ordered approvals by different people can survive any one known absence with at least two names on each list and at least three different people across the lists. Each list needs a spare. With only two people in total, one absence would leave just one signer. With both minimums met, each list still has someone and at least two different people remain between them. If Finance has only one person left, save them for Finance. Otherwise anyone left on the first list can start.
+
+**If anyone on the first team can go first**, two ordered approvals by different people need at least two names on the first list and, when the lists overlap, at least three on the second to cover any one absence. One person could be away from the second team and another could have signed first. A third name leaves someone to finish. With no overlap, two names on each list suffice because the first signature never uses up a second signer.
+
+Try adding Kim to the shop list. With Lee away, Sam can still sign first and strand the order. Put Kim on Finance instead and Kim can finish after Sam. Only count people already authorised to make that decision. With two suitable people exclusive to each team, you can keep fixed lists. Either shop signer leaves the Finance list untouched.
+
+## What to put in the supplier brief
+
+Have your purchasing lead use the [permissions matrix](/blog/user-permissions-matrix/) to list the people eligible for each step on one order, including anyone covering leave. Remove the requester and anyone outside their spending limit. Cross out each possible absence in turn, then cross out each possible first signer from the remaining second list, one trial at a time. If the first list is empty or no first choice works, hold the order and arrange authorised cover. Software alone can’t supply a missing signer.
+
+Where only some first choices work, try assigning the pair by hand. For the shop, the buyer can use the table if they control who gets the first task and nobody else can take it. If the team works from a shared queue and can’t enforce that assignment, ask for a price on [changing the approval workflow](/services/custom-software/) to offer the first task only to people who leave a second signer available.
+
+For the original three people, give each supplier the same instruction. Use sample orders in a test environment. Disconnect the system from real suppliers and disable outgoing messages.
+
+> Mark Lee away. Sam must be unable to take the shop step. On a fresh order, let Jo sign for the shop. The order must stay on hold until Sam signs for Finance. Show us both names and the order version in the approval history, then show that the order is ready to place. On another order, mark Lee back and Jo away. Have Sam sign for the shop and then try to sign for Finance. That second attempt must fail and the order must stay on hold. Now let Lee approve. Only then should the order be ready to place.
+
+Reject any setup that releases an order early or blocks the valid pair. Test one edit separately with Lee away. After Jo signs, change the quantity before Sam approves. Either the system must prevent the edit or the revised order must wait for two fresh approvals. If the old signature still counts towards release, reject that setup.
+
+If you discover that Sam has already signed first while Lee is away, keep the order on hold. Arrange another authorised Finance signer or use a controlled restart that preserves the [original approval history](/blog/audit-trail-requirements/) and requires two fresh decisions. If cover changes during an order, check the remaining assignment again.
+
+## Sources and further reading
+
+Sources checked 19 December 2026.
+
+- [ApprovalMax on parallel and sequential approvals](https://support.approvalmax.com/en/articles/413479-configuring-parallel-and-sequential-approvals)
+- [ApprovalMax on assigning the same approver to consecutive steps](https://support.approvalmax.com/en/articles/462762-can-the-next-approval-step-be-skipped-if-the-same-approvers-are-assigned)
+- [Odoo Studio 20.0 approval rules](https://www.odoo.com/documentation/20.0/applications/studio/approval_rules.html)
