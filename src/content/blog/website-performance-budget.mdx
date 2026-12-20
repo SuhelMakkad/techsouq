@@ -83,6 +83,8 @@ Consider a fictional service business adding online booking. It chooses an **800
 
 For this example, count network bytes transferred during the first ten seconds after navigation, with the browser cache disabled, no service worker controlling the page, a fixed viewport and connection profile, optional tracking declined, and no user interaction. The ten-second window is a measurement boundary, not a ten-second loading target. Count the initial third-party requests too. Record later requests and the opened widget in a separate interaction test; delaying a request beyond the window does not remove its cost to the visitor.
 
+For a store locator, [compare the cost of map previews and interactive loads](/blog/store-locator-map-cost/) as well as the bytes they transfer.
+
 Use **decimal kB: 1 kB = 1,000 bytes**, with whole-kB estimates throughout this worksheet. Do not mix transferred size with uncompressed resource size or numbers from a different cache state. Chrome DevTools reports transferred and loaded resource totals separately, and only counts requests captured while its Network panel is recording. [The Network reference](https://developer.chrome.com/docs/devtools/network/reference#total-size) explains the distinction. Open the panel before navigation and clear the previous capture.
 
 <table tabIndex="0" aria-label="Fictional current page transfer estimates">

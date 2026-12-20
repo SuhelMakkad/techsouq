@@ -1,0 +1,110 @@
+---
+title: 'The Store Locator That Costs More Before Anyone Clicks'
+description: 'Compare Google Maps costs for a store locator with one interactive map, a preview per shop or one shared image. Try your own monthly counts in the calculator.'
+pubDate: 2026-12-20
+category: 'Websites & search'
+heroImage: '../../assets/blog/store-locator-map-cost.svg'
+heroImageAlt: 'For 20,000 fictional monthly views with both free allowances available, one immediate interactive map costs $70. With 4,000 later opens, three previews per view cost $100 and one shared preview costs $20.'
+socialImage: '/images/blog/store-locator-map-cost.png'
+---
+
+Three small Google Maps previews can cost more than one interactive store locator even if nobody clicks. Before paying for a redesign to cut your map bill, **price the images with zero clicks**. If they already cost as much as showing the interactive map immediately, the change can’t save you money on map loads.
+
+If customers can choose a branch by address, start with a list and a **Show map** button. If they need to see where the shops are first, try one shared preview with a pin for each shop. Count the images and the interactive maps people open afterwards against the separate free allowances left on your billing account.
+
+## What does the customer need to see?
+
+For a single selected address, try [place mode in the Maps Embed API](https://developers.google.com/maps/documentation/embed/embedding-map). [Google charges nothing for Embed usage](https://developers.google.com/maps/documentation/embed/usage-and-billing), though you need an API key. If a list and that map do the job, keep them.
+
+Take a fictional retailer with three shops in one city. Shoppers want to compare locations. They can tap a pin on the interactive map to highlight the corresponding shop in the list. The retailer wants to keep that feature and already has the coordinates. The choice is what to show before the first tap.
+
+[Google’s cost guide](https://developers.google.com/maps/billing-and-pricing/manage-costs) suggests showing thumbnails until someone wants an interactive map. The catch is how many thumbnails the design calls for. Google counts each image requested from the Maps Static API and each map displayed through the Maps JavaScript API. Panning or zooming an existing map adds no map loads. [Google’s map load definitions](https://developers.google.com/maps/faq) explain what counts.
+
+## A $100 preview for a $70 map
+
+Assume 20,000 visits to the locator in one month. The current page shows one interactive map on every visit. In each alternative, assume shoppers open that same interactive feature on 4,000 visits, once each. Assume every visit requests all the images in its layout and [every map load succeeds](https://developers.google.com/maps/billing-and-pricing/sku-details/maps).
+
+Using [Google’s global pay-as-you-go prices](https://developers.google.com/maps/billing-and-pricing/pricing) checked on 20 December 2026, Dynamic Maps and Static Maps each have 10,000 free loads a month. Through 100,000 monthly loads per service, each additional 1,000 costs $7 for Dynamic Maps or $2 for Static Maps. Start with both allowances untouched.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Illustrative monthly Google Maps usage and cost with both free allowances available"
+>
+  <thead>
+    <tr>
+      <th scope="col">What appears first</th>
+      <th scope="col">Image requests</th>
+      <th scope="col">Interactive loads</th>
+      <th scope="col">Monthly USD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Interactive map</th>
+      <td>0</td>
+      <td>20,000</td>
+      <td>$70</td>
+    </tr>
+    <tr>
+      <th scope="row">Three previews</th>
+      <td>60,000</td>
+      <td>4,000</td>
+      <td>$100</td>
+    </tr>
+    <tr>
+      <th scope="row">One shared preview</th>
+      <td>20,000</td>
+      <td>4,000</td>
+      <td>$20</td>
+    </tr>
+    <tr>
+      <th scope="row">List and button</th>
+      <td>0</td>
+      <td>4,000</td>
+      <td>$0</td>
+    </tr>
+  </tbody>
+</table>
+
+The current map has 10,000 paid loads, costing 10 × $7. Three previews per visit generate 60,000 image requests, leaving 50,000 paid requests at $2 per thousand. The 4,000 interactive loads cost nothing in each alternative. Reducing those opens to zero saves nothing more.
+
+**At 20,000 immediate interactive loads and up to 10,000 later loads in the alternative, 45,000 static image requests a month is the tie** under Google’s global pay-as-you-go rates with both 10,000-load allowances unused. The $70 you avoid buys 35,000 paid images at $2 per thousand. Add 10,000 free images to get 45,000. To save money, stay below 45,000. If later loads rise to 12,000, the 2,000 paid loads cost $14. The remaining $56 buys 28,000 paid images, so the tie drops to 38,000 requests including the free ones.
+
+Ask the designer to put the three shops on one image. [Google’s static map examples](https://developers.google.com/maps/documentation/maps-static/start) show how several pins fit in one request. If shoppers can still distinguish the shops on a phone, the shared preview saves $50 a month against the current map. At those volumes, six months of savings would cover up to $300 of extra work, assuming no extra running costs.
+
+## Another website can reverse the answer
+
+Ask whoever pays the Google bill for the month’s other usage across **every project on the same billing account**. Exclude the locator you are replacing. [Google pools monthly usage across projects](https://developers.google.com/maps/billing-and-pricing/pay-as-you-go) and applies the free allowance separately to each billing item.
+
+Keep the same 20,000 visits, 60,000 images and 4,000 opens. If another project uses 10,000 Dynamic Maps loads and no Static Maps that month, the immediate map adds $140. Three previews now add **$128** a month under global pay-as-you-go pricing, saving $12 against immediate display. The images still cost $100 and every later open is now paid, adding 4 × $7. One shared preview still beats both at $48. Keep those 10,000 other interactive loads and add 10,000 static requests elsewhere on the account. Now the three previews add $120 for images and $28 for opens. At $148 they lose to the $140 map again.
+
+## Compare your locator layouts
+
+Use a single month. For each service, subtract other usage from 10,000 and treat a negative remainder as zero. Subtract that remaining allowance from the new loads, again stopping at zero. Multiply the paid count by the rate per thousand and divide by 1,000. Price the two layouts separately, adding image and later interactive costs together for the second layout.
+
+Enter actual or estimated map counts. Include every interactive map the alternative loads, even one the visitor never asks to see. To estimate image requests, multiply monthly visits by the number of images fetched per visit. If that varies, add the totals for each layout, such as phone and desktop. For a button without previews, enter zero images. Compare only the charges the locator adds.
+
+The calculator stops if either layout takes the account above 100,000 monthly loads for either service. Use the full rate table beyond that point. This estimate excludes India pricing, subscriptions, negotiated rates, taxes, other services such as address lookup, and development costs.
+
+import MapCostCalculator from '@/modules/blog/components/map-cost-calculator.astro';
+
+<MapCostCalculator />
+
+## What to ask for in the quote
+
+Have the developer walk through a phone visit on the proposed page. For the shared preview, expect one image request and no interactive map before the tap. Ask the developer to count actual Dynamic Maps loads, including any the page triggers before the tap. Counting downloads of the script alone won’t tell you how many maps the page displays. One shared preview and one successful Dynamic Maps load before the tap on each of 20,000 visits would cost $20 plus $70 with both allowances unused. Reject that $90 proposal even if only 4,000 people tap.
+
+Open the map, select two different shops and check that the list follows each selection while the page keeps the same interactive map. If the pins overlap and shoppers need to compare locations at a glance, keep the current map. If switching shops creates fresh maps, count those loads and rerun the comparison.
+
+Ask for the one-off price and any new monthly fees beside the estimated savings. Keep the existing locator if the savings won’t cover the change over the time you expect to use it. If the supplier also promises a faster page, check the [initial transfer and the opened map separately](/blog/website-performance-budget/).
+
+## Sources and further reading
+
+Checked on 20 December 2026.
+
+- [Google Maps Platform cost management](https://developers.google.com/maps/billing-and-pricing/manage-costs) and [map load definitions](https://developers.google.com/maps/faq)
+- [Global price list](https://developers.google.com/maps/billing-and-pricing/pricing) and [pay-as-you-go billing](https://developers.google.com/maps/billing-and-pricing/pay-as-you-go)
+- [Google’s billing triggers for map loads](https://developers.google.com/maps/billing-and-pricing/sku-details/maps)
+- [Maps Static API markers](https://developers.google.com/maps/documentation/maps-static/start)
+- [Maps Embed API place mode](https://developers.google.com/maps/documentation/embed/embedding-map) and [usage charges](https://developers.google.com/maps/documentation/embed/usage-and-billing)
