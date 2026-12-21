@@ -1,0 +1,90 @@
+---
+title: 'When Can a Sales Dashboard Name a Win Rate Leader?'
+description: 'Decide when your sales dashboard can name the lead source with the higher final win rate, and which deal to check first while others are still open.'
+pubDate: 2026-12-21
+category: 'Product planning'
+heroImage: '../../assets/blog/sales-dashboard-open-deals.svg'
+heroImageAlt: 'In a fictional October comparison, search can finish between 60% and 70%. While the last referral is open the ranking is unsettled. A loss leaves referrals at 50%, behind search. A signature puts referrals first at 75%.'
+socialImage: '/images/blog/sales-dashboard-open-deals.png'
+---
+
+Two salespeople each have an update for you. One can account for two outstanding quotes from search. The other has news about a single referral. **Take the referral first.** In this example, either answer settles which group will finish with the higher win rate. Even both search updates together can’t tell you that.
+
+If you’re planning a sales dashboard, give it an **Unsettled** label. For two fixed groups of deals where closed decisions stand, name a winner only when its lowest possible final win rate beats the other group’s highest. That can happen while deals are still open. If the groups can still tie, leave the winner blank.
+
+## What the two win rates leave out
+
+A fictional design studio wants to record which source produced the higher share of signed jobs among the deals it opened in October. At the November review, the owner has these figures for deals opened from 1 to 31 October inclusive, by the studio’s local calendar.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Fictional October deals at the November review, by original source"
+>
+  <thead>
+    <tr>
+      <th scope="col">Source and total</th>
+      <th scope="col">Possible final win rate</th>
+      <th scope="col">Won</th>
+      <th scope="col">Lost</th>
+      <th scope="col">Open</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Search (20)</th>
+      <td>60% to 70%</td>
+      <td>12</td>
+      <td>6</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th scope="row">Referrals (4)</th>
+      <td>50% or 75%</td>
+      <td>2</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+
+Each deal is one [distinct enquiry](/blog/website-lead-tracking-plan/) accepted by sales, with one original source and one final outcome. A signature wins the job. A final refusal loses it. Until then it stays open. Assume the studio has every October deal, either outcome is possible for each open deal in any combination, and closed decisions stand.
+
+[Salesforce’s report formulas](https://help.salesforce.com/s/articleView?id=000387867&language=en_US&type=1) give two ways to count the deals in a win rate. Divide by closed deals and both sources have won two thirds, 12 of 18 and 2 of 3. Divide by all deals created in October and search leads 60% to 50% so far. Neither calculation tells the owner which source will finish ahead.
+
+## Which deal should sales check first?
+
+For two fixed, nonempty groups with final wins and losses, the **lowest possible final win rate** is wins divided by all deals in that group. For the **highest possible final win rate**, add the wins and open deals, then divide by the same total. If either outcome remains possible in any combination, a group is sure to finish ahead exactly when its low end exceeds the other’s high end. Otherwise, losing all its remaining deals while the other group wins all of theirs would erase its lead.
+
+Search has 12 signatures and can collect at most two more. That puts its finish between 12 out of 20 and 14 out of 20, or **60% to 70%**. One more search win adds five percentage points to the share signed. One more referral win adds 25 points to its group’s share.
+
+For these fixed October groups, the last referral alone settles the order. If it’s lost, referrals finish at **2 out of 4, or 50%**, below even the worst finish for search. If it’s signed, referrals finish at **3 out of 4, or 75%**, above even the best finish for search. Even if you get both search updates first, search finishes at 60%, 65% or 70%. The referral can still take its group above or below all three.
+
+Before chasing updates, try each open deal twice on a copy of the report. Move it from open to won, then start again and move it from open to lost. Leave every other deal alone. **If both versions settle a previously unsettled ranking, ask that deal’s owner first.** Check the signed agreement or final refusal. If the customer is still thinking, keep the deal open. If no single update settles the ranking both ways, keep the ranking unsettled and recalculate as confirmed outcomes come in. Use this shortcut for missing paperwork only. Keep customer calls on schedule.
+
+## When 75% still leaves the result open
+
+Change one assumption in the example. Suppose a search customer counted as lost had only asked for more time. Search now has 12 wins, five losses and **three** open deals. Even with the referral signed at 3 out of 4, search can still tie at 15 out of 20.
+
+Correct the report to **Unsettled**. One confirmed search loss would bring its maximum back to 14 out of 20 and secure first place for referrals. Three search wins would give the studio a final **Tie**. Compare the fractions before rounding.
+
+## What to put on the first screen
+
+Start with a saved report or a spreadsheet if the sales owner can check the rows at each review. After the referral signs in the original example, the studio’s report could read like this.
+
+> **October deals · November review**
+>
+> **Referrals will finish first.** Referrals have won 3 of 4 (75%). Search has won 12 of 20 with two open and can reach 70%.
+
+Keep the counts even when the order is certain. The owner can finish the comparison, but sales still owes two updates. The ranking describes these October deals alone. It tells you neither what those jobs were worth nor what it cost to win them. Don’t use it alone to set next year’s marketing budget.
+
+Before using the label, have the sales owner match the deal IDs to the original October list by source. Include late updates to those deals and exclude older jobs that happened to close in October. If a group is empty, a deal is missing or duplicated, a source changed or a closed deal can reopen, hide the ranking until sales can establish two complete groups and final outcomes for the closed deals.
+
+Scope a [dashboard for the sales team](/services/web-apps/) when several managers need the same current figures and a way to open just the records they’re allowed to reconcile. Ask the developer to replay the October counts on a test copy. Expect Unsettled, then Search for a refusal or Referrals for a signature. With the referral signed, change one search loss to open. Expect Unsettled again. If the screen still names a winner, keep the ranking out of the release until that case passes.
+
+## Sources and further reading
+
+Sources checked **21 December 2026**. Techsouq derived the ranges and the order for checking updates from the fictional counts above.
+
+- [Salesforce Help on win rates for closed and created opportunities](https://help.salesforce.com/s/articleView?id=000387867&language=en_US&type=1) gives the two snapshot calculations.
+- [Techsouq’s website lead tracking plan](/blog/website-lead-tracking-plan/) explains how to count separate enquiries and keep their outcomes together.
