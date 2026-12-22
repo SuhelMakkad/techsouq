@@ -1,0 +1,96 @@
+---
+title: 'Stop Enter From Placing a Trade Order'
+description: 'Keep a one-page order form if Enter updates the quantity and buyers can check the total before they commit. A browser test shows why hiding a button can fail.'
+pubDate: 2026-12-22
+category: 'Product planning'
+heroImage: '../../assets/blog/trade-order-enter-key.svg'
+heroImageAlt: 'In a local test, Enter in Cases sent an order for 12 with the first Place order button hidden. Disabling that copy produced no request within 800 ms and removing it sent an update for 12.'
+socialImage: '/images/blog/trade-order-enter-key.png'
+---
+
+Our local test recorded a simulated order for 12 cases when we pressed Enter in the quantity box. We tried again, this time clicking **Place order**. The two fields that reached the test server were identical. Those fields alone couldn’t tell a wholesaler whether the buyer meant to order.
+
+If you run a wholesale portal, **hold the release if Enter in a quantity box can place an order**. Keep the one-page form if Enter updates the basket, buyers can check the current total there and only a deliberate order reaches dispatch. If the new quantity changes a charge the buyer has yet to see, require a separate confirmation after you show it.
+
+## One quantity box, three outcomes
+
+Imagine a café buying tea by the case. The buyer changes 2 to 12 to check the bulk price. They might go back to 2. Sending a packing slip now would give the warehouse a job the buyer never agreed to.
+
+We built a small local form for that edit. The two visible buttons were **Update basket** followed by **Place order**. We added an extra Place order button earlier in the form and hid that copy from view.
+
+We tested the form on desktop builds of Chrome, Firefox and WebKit with page scripts off. The visible controls stayed in the same positions across all three versions. We changed 2 to 12 in **Cases**, pressed Enter once and waited 800 milliseconds. Our local server counted a test order only when it received `action=order`.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Enter in Cases with 12 in a local desktop form, scripts off, 800 ms wait"
+>
+  <thead>
+    <tr>
+      <th scope="col">Earlier copy of Place order</th>
+      <th scope="col">Received within 800 ms</th>
+      <th scope="col">Test orders</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Hidden</th>
+      <td>Order 12 cases</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th scope="row">Hidden and disabled</th>
+      <td>Nothing</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th scope="row">Removed</th>
+      <td>Update to 12 cases</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+In our local desktop tests with page scripts off, pressing Enter in the Cases text field with the hidden copy enabled sent `cases=12&action=order`. Clicking the visible Place order button sent the same data. With the copy disabled we saw no request in 800 milliseconds. Removing the hidden copy made Enter in Cases send `cases=12&action=update`. On a fresh run of every version, pressing Enter **on the visible Place order button** still produced one simulated order for 12 cases.
+
+Ask your supplier to show you the update. A demonstration that ends with an empty order queue would pass two of these screens. Only one sent the update the buyer wanted.
+
+## Why the hidden button won
+
+A browser can treat Enter in a text field as a request to submit the form. Under the [HTML rule for implicit submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission), the first submit button belonging to that form in document order is the default. When the browser uses this rule with an ordinary enabled submit button, it clicks that button. A disabled default stops the process there. The browser doesn’t move on to the next button.
+
+For the café, remove the duplicate so Update basket comes first in the form. Put the instruction **Press Enter to update the basket** beside the field once it works. Blocking Enter across the page would also take away the buyer’s way to activate Place order with that key.
+
+## When a basket update is enough
+
+If the café pays a flat rate for delivery and the basket shows the current price for 12 cases, keep the existing screen. Let the buyer change the quantity again and check the new total before ordering. An extra page would repeat figures the buyer can already see.
+
+Suppose the carrier only quotes freight when the portal receives the new quantity. If the buyer must agree to that charge, changing the button order alone won’t do. Have the portal show the revised total with **Edit** and **Confirm order**. If the buyer edits the quantity again, the old confirmation must stop working. Show the new figures for review. This can happen on the same page. The [W3C review and correction technique](https://www.w3.org/WAI/WCAG22/Techniques/general/G98) describes a review opportunity before commitment. The freight rule here is a buying condition for this example.
+
+## Follow one basket into dispatch
+
+Add this [acceptance test](/blog/user-acceptance-testing-checklist/) to the work you agree with your [web app developer](/services/web-apps/). Use an isolated copy of the portal with a test buyer, a test dispatch queue and no live payments, messages or shipments. Choose one product that ships in a single packing job.
+
+Start with an empty order history, an empty queue and a basket of 2 cases. Pick test rates that give different totals for 2 and 12 cases. Write down the expected freight and total for each quantity using the price list and those rates. Have the warehouse lead check the receiving records after processing finishes at each step. If you can’t tell whether the queue has caught up, leave the result open.
+
+1. **Check the edit.** Change 2 to 12 and press Enter in Cases. Reopen the basket. Expect 12 and the correct total, with zero orders and zero packing jobs. If freight needs approval, leave this 12-case review open in a second tab.
+2. **Reverse it.** Change 12 back to 2 and press Enter again. Check the saved basket and revised total for 2 against the expected figures. There should still be no order or packing job.
+3. **If freight needs approval, try the old offer.** In the second tab, the 12-case quote for this basket should be gone or the portal should refuse to accept it when you try. Expect the 2-case quote to appear for fresh approval. Check for zero orders and zero packing jobs.
+4. **Place the order for 2.** Check the new total. Use the keyboard to reach Place order, or Confirm order on the revised quote, and press Enter there. Expect exactly one order and one matching packing job, both for **2 cases**. Compare the order’s freight and total with the amounts the buyer just accepted for 2. A correct quantity at the 12-case price fails. Repeat the sequence from a clean start using a click for the final action.
+
+Repeat on the layouts and keyboards your buyers use. If any check fails or remains open, keep the fix out of production. Give the developer the basket reference and the first step where the records diverged, then replay the full sequence after the repair.
+
+## How to reproduce the result
+
+On 22 December 2026 we used Playwright Core 1.66.0 on macOS 27.2.1 with desktop Chrome 159.0.8154.113, Playwright Firefox 162.0 and Playwright WebKit 27.2. Page JavaScript was off. The test measured requests and simulated order rows. It didn’t save a real basket, take payment or contact a warehouse.
+
+To repeat it locally, give one form a POST destination that logs the body. Add a text input named `cases` set to 2, then three submit buttons named `action` with values `order`, `update` and `order`, in that order. Hide just the first with `display: none`. Repeat with that first button also disabled, then with it deleted.
+
+For each version, replace 2 with 12 and press Enter in the field. Check the log for 800 milliseconds after the keypress. Repeat on fresh forms with the same edit, once clicking the visible Place order button and once focusing it and pressing Enter. Clear the log between runs.
+
+## Sources and further reading
+
+Sources checked **22 December 2026**. The café is fictional. Techsouq ran the local browser comparison and designed the dispatch test.
+
+- [WHATWG HTML, implicit submission](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission) explains how the default button is chosen.
+- [W3C, technique G98](https://www.w3.org/WAI/WCAG22/Techniques/general/G98) describes how users can review and correct information before submitting it.

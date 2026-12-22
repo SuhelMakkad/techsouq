@@ -1,0 +1,77 @@
+import type { Explainer } from '../utils/explainer.ts';
+
+export default {
+  title: 'What happens when you press Enter in Cases?',
+  posterFrame: 150,
+  audio: 'trade-order-enter-key.mp3',
+  narrationCredit: 'AI narration by Marin using OpenAI GPT-Realtime 2.1 Mini.',
+  scenes: [
+    {
+      kind: 'custom',
+      renderer: 'article/order-form',
+      transition: 'cut',
+      heading: 'What did Enter send?',
+      chapter: 'Enter in Cases',
+      data: { mode: 'hidden' },
+      cues: [
+        { frames: 78, text: 'You change two cases to twelve.' },
+        { frames: 64, action: 'press', text: 'You press Enter to check the price.' },
+        { frames: 93, text: 'What did you just send?' },
+        { frames: 107, action: 'result', text: 'In our local test,\nan order for twelve cases.' },
+        { frames: 56, action: 'point', text: 'See that first visible button?' },
+        { frames: 59, text: 'It says Update basket.' },
+        {
+          frames: 105,
+          action: 'copy',
+          text: 'But an extra Place order button\ncame first in the form.',
+        },
+        { frames: 36, text: 'We’d hidden it.' },
+        { frames: 62, action: 'highlight', text: 'Enter still picked it.' },
+      ],
+    },
+    {
+      kind: 'custom',
+      renderer: 'article/order-form',
+      transition: 'cut',
+      heading: 'Disable the hidden copy',
+      chapter: 'Disable the copy',
+      data: { mode: 'disabled' },
+      cues: [
+        { frames: 113, text: 'What if we disable that hidden button?' },
+        { frames: 40, action: 'result', text: 'No order.' },
+        { frames: 48, action: 'silent', text: 'No update either.' },
+        { frames: 62, text: 'Enter stopped there.' },
+      ],
+    },
+    {
+      kind: 'custom',
+      renderer: 'article/order-form',
+      transition: 'cut',
+      heading: 'Remove the hidden copy',
+      chapter: 'Remove the copy',
+      data: { mode: 'removed' },
+      cues: [
+        { frames: 59, text: 'Now remove the extra button.' },
+        { frames: 85, action: 'press', text: 'Press Enter in the quantity field.' },
+        { frames: 86, action: 'result', text: 'This time the form sends\nan update for twelve.' },
+        { frames: 66, action: 'empty', text: 'Zero orders.' },
+      ],
+    },
+    {
+      kind: 'custom',
+      renderer: 'article/order-form',
+      transition: 'cut',
+      heading: 'Try a fresh test',
+      chapter: 'Enter on Place order',
+      data: { mode: 'deliberate' },
+      cues: [
+        { frames: 48, text: 'Try a fresh test.' },
+        { frames: 97, action: 'focus', text: 'Move to Place order and press Enter there.' },
+        { frames: 77, action: 'result', text: 'One order for twelve.' },
+        { frames: 75, action: 'check', text: 'Before you sign off, check both ends.' },
+        { frames: 46, action: 'basket', text: 'Did the basket change?' },
+        { frames: 80, action: 'dispatch', text: 'Did dispatch wait?' },
+      ],
+    },
+  ],
+} satisfies Explainer;

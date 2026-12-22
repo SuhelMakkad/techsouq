@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.600
+You change two cases to twelve.
+
+00:00:02.600 --> 00:00:04.733
+You press Enter to check the price.
+
+00:00:04.733 --> 00:00:07.833
+What did you just send?
+
+00:00:07.833 --> 00:00:11.400
+In our local test,
+an order for twelve cases.
+
+00:00:11.400 --> 00:00:13.267
+See that first visible button?
+
+00:00:13.267 --> 00:00:15.233
+It says Update basket.
+
+00:00:15.233 --> 00:00:18.733
+But an extra Place order button
+came first in the form.
+
+00:00:18.733 --> 00:00:19.933
+We’d hidden it.
+
+00:00:19.933 --> 00:00:22.000
+Enter still picked it.
+
+00:00:22.000 --> 00:00:25.767
+What if we disable that hidden button?
+
+00:00:25.767 --> 00:00:27.100
+No order.
+
+00:00:27.100 --> 00:00:28.700
+No update either.
+
+00:00:28.700 --> 00:00:30.767
+Enter stopped there.
+
+00:00:30.767 --> 00:00:32.733
+Now remove the extra button.
+
+00:00:32.733 --> 00:00:35.567
+Press Enter in the quantity field.
+
+00:00:35.567 --> 00:00:38.433
+This time the form sends
+an update for twelve.
+
+00:00:38.433 --> 00:00:40.633
+Zero orders.
+
+00:00:40.633 --> 00:00:42.233
+Try a fresh test.
+
+00:00:42.233 --> 00:00:45.467
+Move to Place order and press Enter there.
+
+00:00:45.467 --> 00:00:48.033
+One order for twelve.
+
+00:00:48.033 --> 00:00:50.533
+Before you sign off, check both ends.
+
+00:00:50.533 --> 00:00:52.067
+Did the basket change?
+
+00:00:52.067 --> 00:00:54.733
+Did dispatch wait?
