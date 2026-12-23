@@ -1,0 +1,97 @@
+---
+title: 'Why Regulars Still See Old Prices on Your QR Menu'
+description: 'Decide whether to keep printed QR cards when a regular sees old menu prices. Trace one dish to find out where a website change can still reach the diner.'
+pubDate: 2026-12-23
+category: 'Websites & search'
+heroImage: '../../assets/blog/qr-menu-old-prices.svg'
+heroImageAlt: 'In a local Chrome and Firefox café example, redirecting the old page changed soup from $8 to $9 when the browser reused only the first redirect. Reusing both the redirect and page left soup at $8.'
+socialImage: '/images/blog/qr-menu-old-prices.png'
+---
+
+A regular shows your waiter an $8 soup on her phone. Her friend opens the same table’s QR menu and sees $9. Before you order new cards, find out whether the regular’s browser still asks your website for the old menu page.
+
+**Keep the cards if both returning and first-time visitors get the current price before service.** If the regular’s browser reaches an old page you control and can retire, have your developer redirect it to today’s menu and retest. If the browser reuses both the old directions and the old page without a menu request, that fix can’t reach it. Cover the codes and use a checked paper menu until both visits pass.
+
+## Follow the regular’s phone
+
+In this fictional café, every card opens `/menu`. That address sends the browser to `/lunch`, where soup costs $8. The owner moves the menu to `/today`, raises soup to $9 and has the developer point `/menu` there. All three addresses belong to the café. There’s one public menu and no table number or order to carry over.
+
+A successful check in a fresh browser leaves one question open. Did the regular’s browser save the directions to lunch, the lunch page itself, or both? The browser can save each one separately in its cache for repeat visits.
+
+Ask the developer to watch one ordinary return visit from the printed address, with the browser cache still enabled. Compare the price on screen with the addresses and replies in the browser’s network log. Include replies from any delivery service between the browser and your site. An empty log at your own server alone can’t tell you whether another server answered.
+
+## Which address can still fix the price?
+
+In local tests, Techsouq reproduced the same $8 error two ways in Chrome and again in Firefox. When the browser reused the redirect but still asked for `/lunch`, sending it from `/lunch` to `/today` fixed the price. It showed $9 and then followed a second change to $10. When the browser reused both the redirect and the page, it made no menu request and kept showing $8 through both changes. We opened local menu links in new tabs on a computer. We didn’t scan cards or test phone apps.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Returning visits in the local Chrome and Firefox café test. Freshness applies to the initial redirect and lunch page."
+>
+  <thead>
+    <tr>
+      <th scope="col">First visit, fresh for 1 hour</th>
+      <th scope="col">Move to $9</th>
+      <th scope="col">After repair</th>
+      <th scope="col">Raise to $10</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Neither response</th>
+      <td>$9</td>
+      <td>$9</td>
+      <td>$10</td>
+    </tr>
+    <tr>
+      <th scope="row">Lunch page only</th>
+      <td>$9</td>
+      <td>$9</td>
+      <td>$10</td>
+    </tr>
+    <tr>
+      <th scope="row">Redirect only</th>
+      <td>$8</td>
+      <td>$9</td>
+      <td>$10</td>
+    </tr>
+    <tr>
+      <th scope="row">Both responses</th>
+      <td>$8</td>
+      <td>$8</td>
+      <td>$8</td>
+    </tr>
+  </tbody>
+</table>
+
+Giving only the old lunch page an hour of freshness didn’t hide the price change in our local Chrome and Firefox runs. The browsers asked `/menu` again and went straight to `/today`, bypassing lunch. With an hour on the redirect and the lunch page, those same engines reused both and missed the repair. Playwright’s WebKit went back to `/menu` in all four setups and showed each new price. That difference is a reason to check your diners’ usual browsers. It tells us nothing about how often this happens in a dining room.
+
+## What to do before the next service
+
+Give the shift lead the approved price, the actual card and a phone that opened the previous menu. Start with a normal scan on that phone in the same browser. Leave its stored data alone. Have a colleague scan the same card on a phone that hasn’t opened the menu. Read the same dish and size on each screen and compare both with the till.
+
+- **Both phones show the approved price.** Keep the cards for those tested routes. If someone reported a mismatch on another browser, repeat the check there before closing the issue.
+- **The returning phone asks for the old page and gets the old price.** Have the developer redirect that page straight to the current menu if the old one can retire. If it must remain a historical record, keep it intact and use a different tested address on the tables until both scans open the current menu directly.
+- **The returning phone makes no menu request and shows the old price.** Put the cards away for service. A website change needs a request to deliver the correction. If you need a digital menu now, test a sticker with a different address that goes straight to the current menu on both phones.
+- **A first visit is wrong or another address serves the old price.** Have the developer compare the address encoded on the card, each redirect and the published dish with the approved menu. Correct the first wrong destination or price and recheck what the delivery service sends. If nobody can restore control of the printed link, replace it with a tested address you control.
+
+After any fix, repeat both scans. For the next update, ask the developer to demonstrate a second price change on a private test copy. Change the dish in one place and check that both routes follow it. If either route stays at $9 when the test menu reaches $10, hold the change and keep any failing codes covered. Mark the failing route on the [website’s address map](/blog/website-redesign-seo-checklist/) and ask the developer to trace it again before you rely on it.
+
+## How to repeat the browser test
+
+A temporary redirect can still be saved. [HTTP 302](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.3) describes a temporary destination. The [rules for storing responses](https://www.rfc-editor.org/rfc/rfc9111.html#section-3) and [reusing a fresh response](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2) explain why the browser can skip a trip to the site. We used `Cache-Control: max-age=3600` for one hour of freshness and [`Cache-Control: no-store`](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2.5) everywhere else.
+
+Techsouq ran each setup three times on 23 December 2026 with Playwright Core 1.66.0 on macOS 27.2.1, using headless desktop Chrome 159.0.8154.113, Firefox 162.0 and WebKit 27.2. The examples use illustrative US dollars.
+
+1. On a local server, return a 302 from `/menu` to `/lunch` and a plain HTML page showing $8 there. Apply the table’s one-hour policy to neither response, one or the other, then both in separate runs. Start each run with a clean browser session.
+2. Open `/menu`. Close the tab after each visit. Throughout the run, open that same address in a new tab in the same session, without refreshing or clearing anything. Record the server requests, final address and price. Also open it in a separate clean session at every step.
+3. Within the hour, change `/menu` to a 302 to `/today` showing $9. Keep `/lunch` at $8. Send `no-store` on every new response from here on. Visit again.
+4. Change `/lunch` to a 302 to `/today`. Visit again. Finally, change only `/today` to $10 and visit once more. The fresh sessions showed $8, $9, $9 and $10 respectively. All three runs of each setup agreed.
+
+## Sources and further reading
+
+Checked 23 December 2026. The browser results and café decisions are Techsouq’s own example.
+
+- [RFC 9110 on temporary redirects](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.3)
+- [RFC 9111 on storing responses](https://www.rfc-editor.org/rfc/rfc9111.html#section-3), [freshness](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2) and [the no-store response directive](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2.5)
