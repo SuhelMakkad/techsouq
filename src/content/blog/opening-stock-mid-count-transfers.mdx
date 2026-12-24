@@ -1,0 +1,95 @@
+---
+title: 'Opening Stock When Boxes Move Mid-Count'
+description: 'Three stock files agree on the total. Work out which quantities to load into a new picking system and which shelf to recount if a transfer time is missing.'
+pubDate: 2026-12-24
+category: 'Business systems'
+heroImage: '../../assets/blog/opening-stock-mid-count-transfers.svg'
+heroImageAlt: 'Three ways to split 20 boxes across Left, Middle and Right in a fictional stockroom. The count sheets say 8, 5, 7 and replaying both moves gives 6, 9, 5. Checking each shelf gives the correct opening stock of 6, 7, 7.'
+socialImage: '/images/blog/opening-stock-mid-count-transfers.png'
+---
+
+A picker needs eight boxes from one shelf. An opening stock file showing **8, 5, 7** sends them to Left. A second file showing **6, 9, 5** sends them to Middle. Both files account for all 20 boxes in this example. Neither shelf can fill the order. The right figures are **6, 7, 7**.
+
+When switching stock systems, **pause movements from the first count through the import check**. If boxes have already moved between counts, stop now. Bring each reliable count forward to that stop using only the arrivals and departures that happened **after that shelf’s count**. If you can’t establish whether a count includes a move, hold the import and recount the affected shelf while stock is still.
+
+## Two trips to the middle shelf
+
+Imagine a lighting shop replacing its stock spreadsheet. Staff are counting identical boxes of one lamp model on three shelves. Each count is accurate and nobody touches that shelf while it’s being counted. The only movements are two short trips between shelves, both complete by the time the owner stops all activity at 10:15.
+
+- **09:00** — The picker counts eight on Left.
+- **09:15** — A colleague takes two from Left and puts them on Middle.
+- **09:30** — The picker counts five on Middle.
+- **09:45** — The colleague takes two from Right and puts them on Middle.
+- **10:00** — The picker counts seven on Right.
+
+The first pair appears on two count sheets. The second appears on neither. With two boxes in each pair, those errors cancel in the total.
+
+## The opening file for 10:15
+
+For each shelf, start with its physical count, add later arrivals and subtract later departures through the stop. A lunchtime entry time alone can’t tell you whether a delivery made it onto the 09:30 count sheet.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Opening boxes by shelf at 10:15 after two completed transfers"
+>
+  <thead>
+    <tr>
+      <th scope="col">Shelf</th>
+      <th scope="col">Count</th>
+      <th scope="col">Later change</th>
+      <th scope="col">Load</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Left</th>
+      <td>8</td>
+      <td>2 out at 09:15</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <th scope="row">Middle</th>
+      <td>5</td>
+      <td>2 in at 09:45</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <th scope="row">Right</th>
+      <td>7</td>
+      <td>None</td>
+      <td>7</td>
+    </tr>
+  </tbody>
+</table>
+
+In Techsouq’s fictional stockroom, copying the counts gives **8, 5, 7**. Replaying both transfers in full gives **6, 9, 5** because it adds four to Middle and subtracts two from each outer shelf. Both files total 20. Checking the two ends of each transfer separately gives **6, 7, 7**. Middle’s five already include the first delivery. Right’s seven already reflect the second departure.
+
+Keep both transfers intact in the old records. The table calculates starting quantities for the new system. Posting half a transfer there would leave a misleading history. Posting the completed transfers again on top of those starting quantities would move the boxes twice.
+
+[Odoo 20.0’s inventory guide](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products.html#count-products) describes how moves between counting and applying an adjustment can leave the count out of date. Ask your supplier which times the export records. Can staff tell when the boxes left, when they arrived and when someone entered the transfer?
+
+## When only Middle needs a recount
+
+Now take away the reliable total and the starting balances. You have the same three count sheets, but the second transfer slip only gives the time of data entry. Staff confirm that two boxes left Right before its count and reached Middle before the stop. Nobody can place that arrival on either side of Middle’s count.
+
+**Recount Middle alone** while stock is still if all other counts and movements are proven. An early delivery means the five on the sheet already include the pair, making 18 boxes across the three shelves. A late delivery means seven on Middle and 20 overall. Left has six and Right has seven either way. Replace Middle’s figure with the fresh count. If it’s neither five nor seven, investigate the missing movement or count error before loading.
+
+If you don’t know which shelves a move touched, extend the recount to every possible location for that product. If anything is still on a trolley, finish the transfer and set a fresh stopping time, or agree how the new system will track stock in transit. For example, [Microsoft’s Business Central transfer settings](https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-transfer-between-locations#comparison-of-different-settings-for-transfer-orders) allow separate shipment and receipt with Direct Transfer off and an in-transit location. This example covers physical boxes on shelves only. Reservations, stock value and batch records need separate checks.
+
+## Before you release the first pick
+
+Give the five events to the stock lead and supplier. Have them [rehearse the switch](/blog/business-data-migration-checklist/) in a clean copy disconnected from orders and dispatch. Match each transfer slip to evidence of departure and receipt, such as signed handover times. Flag missing, repeated or late entries. Ask for one opening quantity per product and shelf and a record of which moves each count already includes.
+
+Use a spreadsheet and the standard import if the team can finish inside the pause and the new system preserves those shelf quantities. Test an empty shelf separately. Start it at two in the test system, supply zero in the file and check that the shelf shows zero after import. If two remain, hold the switch and ask for an import that sets the quantity or a verified empty starting system. If checking every row takes too long, extend the pause or ask the supplier to automate the comparison between expected and imported quantities. A faster comparison can’t recover a missing handover time.
+
+Have a picker open the shelf view under their usual role. For these unreserved boxes, check that Left shows six, Middle seven and Right seven. Ask where to collect eight from one shelf. The answer should be nowhere. On any mismatch, keep picking closed, trace the count and movements and repeat the import in a clean copy.
+
+At the real switch, stop the old feeds as well as the boxes. Have the supplier set aside queued transfers already included in the opening file, keep their references and investigate anything unmatched. The owner should release picking only when every shelf agrees, the picker has checked the live view and the supplier has shown that no old move can post again.
+
+## Sources and further reading
+
+Sources checked 24 December 2026. The shelf calculations are our own. We used the documentation to check the timing issues and did not test either product.
+
+- [Odoo 20.0 — Count products](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products.html#count-products)
+- [Microsoft Dynamics 365 Business Central — Compare transfer order settings](https://learn.microsoft.com/en-us/dynamics365/business-central/inventory-how-transfer-between-locations#comparison-of-different-settings-for-transfer-orders)

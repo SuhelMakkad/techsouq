@@ -103,6 +103,8 @@ Microsoft's [cutover guidance](https://learn.microsoft.com/en-us/dynamics365/gui
 
 Agree how changes stop or catch up. A staff announcement alone does not pause a website form, scheduled import, or connected application. List every source of writes and decide who pauses it, preserves any queued work, and restarts it in the correct system. If operations cannot pause, ask for a tested synchronization approach and a final consistency checkpoint; the simple fixed-snapshot example is insufficient.
 
+For a stock system, see [how to calculate opening quantities when boxes move between shelf counts](/blog/opening-stock-mid-count-transfers/).
+
 AWS's [cutover guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html) describes freezing new input, taking a final backup, synchronizing data, switching traffic, and validating the result. It also distinguishes rollback before new data is written from rollback after the new system has accepted changes. Returning to an old copy after staff have created new projects can lose that work unless it is recovered and reconciled.
 
 For the consultancy, define a decision deadline while there is still time to use the rehearsed return path. A wrong customer relationship blocks the switch. If a problem appears after staff begin entering work, the recovery owner first accounts for those new records and edits, then decides whether to repair the new system or return to the old one. “We have a backup” does not answer how today's changes will survive.
