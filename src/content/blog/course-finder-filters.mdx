@@ -1,0 +1,109 @@
+---
+title: 'Should Course Search Link to Each Matching Date?'
+description: 'Decide whether your course finder can link to a timetable or needs to show each matching class. Compare supplier quotes with two four-date schedules.'
+pubDate: 2026-12-25
+category: 'Websites & search'
+heroImage: '../../assets/blog/course-finder-filters.svg'
+heroImageAlt: 'In two illustrative timetables, the Leeds class on 8 May moves from morning to evening. Only the second timetable matches Leeds, May and evening.'
+socialImage: '/images/blog/course-finder-filters.png'
+---
+
+Ask your website supplier to price **one page per course**. You can keep all the dates on that page even when customers filter by city, month and time of day. A course belongs in the results only if **one class meets every choice**.
+
+Start with a **View timetable** link if customers can choose a date on the course page. Ask for **each matching date with its own enquiry link** if customers need to pick a class directly in the search results. Those links can lead to different rows on the same page.
+
+## Three ways to find the wrong class
+
+Imagine a print studio offering a one-day screen printing course. Each row is a separate class in 2027. The studio is deciding between two timetables. In the second, every morning class moves to the evening and every evening class moves to the morning.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Screen printing classes in 2027 under two alternative timetables"
+>
+  <thead>
+    <tr>
+      <th scope="col">Date</th>
+      <th scope="col">City</th>
+      <th scope="col">Timetable A</th>
+      <th scope="col">Timetable B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">8 May</th>
+      <td>Leeds</td>
+      <td>Morning</td>
+      <td>Evening</td>
+    </tr>
+    <tr>
+      <th scope="row">15 May</th>
+      <td>York</td>
+      <td>Evening</td>
+      <td>Morning</td>
+    </tr>
+    <tr>
+      <th scope="row">5 June</th>
+      <td>Leeds</td>
+      <td>Evening</td>
+      <td>Morning</td>
+    </tr>
+    <tr>
+      <th scope="row">12 June</th>
+      <td>York</td>
+      <td>Morning</td>
+      <td>Evening</td>
+    </tr>
+  </tbody>
+</table>
+
+A customer wants a **May evening in Leeds**. Look down timetable A. Leeds in May works on the 8th. Leeds in the evening works on 5 June. A May evening works in York on the 15th. Three different classes have answered three parts of the request. Send this customer to the course page and they’ll hunt for a date you never offered.
+
+In timetable B, the customer can come on 8 May.
+
+With two cities, two months and two times of day, each pair of filters gives four searches. All **12 two-filter searches** find a class in both timetables. Add the third filter and **all eight answers reverse**. Each city and month has exactly one class, and its time changes. Any course finder that keeps only a list of which pairs exist has lost the one fact that distinguishes these timetables.
+
+## When one course link is enough
+
+For a course link, ask the supplier to generate a label like `Leeds-May-Evening` from each real class. When a visitor picks all three options, search for that whole label. For visitors who choose fewer filters, generate the corresponding pairs and single values from the same rows. Have the website do this each time the editor publishes the timetable.
+
+We ran both fictional timetables through Pagefind 1.6.0 on a local computer. In our first setup, we gave the course a label for every real pair and required all three pairs to match. It returned the course for **all eight** three-filter searches on each timetable, including four false matches apiece. Searching for the whole combination instead returned exactly the four real matches on each timetable.
+
+[Pagefind combines filters with AND by default](https://pagefind.app/docs/js-api-filtering/#using-compound-filters). We put the labels on a single course record, the entry the search engine checks. That record really did have all three pairs. The search had no way to tell which class supplied each pair.
+
+## When the results need two links
+
+Add a Leeds evening on **22 May** to timetable B. Both 8 and 22 May now suit the customer. A single **View timetable** link still gives the right answer to “Do you run this course?” It leaves “Which dates?” for the next page.
+
+In our local Pagefind 1.6.0 test with those two matching Leeds evenings, one course record with the full combination returned one address, `/print/`. Giving each class a [search record with its own URL](https://pagefind.app/docs/node-api/#indexaddcustomrecord) returned both `/print/#8-may` and `/print/#22-may` for the same search. We supplied those addresses and checked what search returned. We didn’t build an enquiry form or test a booking.
+
+If both dates must appear in the results, ask for the two rows even if the supplier groups them under one course heading. A supplier can also keep a single search entry and check the actual timetable for matching rows before displaying them. The extra work you’re buying is carrying the right class through to the enquiry.
+
+## Put this in the quote request
+
+Attach the timetable above and ask each supplier to show the following searches in a demo. If you need date links and a supplier can only show the course version, get the extra work and the checks for the date version in writing before you agree a price.
+
+> We’ll edit one screen printing timetable. Please price a course link and a version with a link per matching class separately. Show us the results for Leeds, May and evening. Timetable A should show no course. B should show screen printing, with 8 May in the date version. Add 22 May to B as a second Leeds evening. The course version should still show one course. The date version should offer both dates.
+
+At handover, have the studio manager repeat the demo. For the date version, use B with the added class and follow each link on a test site. The right row should be in view. Send a test enquiry from each row to a private test inbox and match each message to the row you chose. Expect screen printing in Leeds in the evening on 8 May for the first and 22 May for the second. If either link lands on the wrong row, a message is missing or its class details are wrong, hold sign-off until the supplier fixes the problem and both tests pass.
+
+For either version, start from B with both Leeds evenings. Remove 8 May and republish. The course should stay in the results and the date version should offer only 22 May. Remove 22 May as well and the course should disappear from that search. If either change fails, hold sign-off and have the supplier correct the search results and repeat both edits.
+
+If customers are happy to read four rows, publish the timetable and skip the filters altogether. Taking a reservation needs a separate [check that a booking can go ahead](/blog/online-booking-availability-requirements/). A listed date says nothing about remaining places.
+
+## How to repeat the search comparison
+
+We ran the search on 25 December 2026 in Chrome 159.0.8154.113 on macOS 27.2.1, with Node.js 24.18.0 and Pagefind 1.6.0. A developer can repeat it with Pagefind’s `addCustomRecord`. Use English, the class details as content and a fresh index for each design and timetable. Run A, B, then B with the extra date.
+
+1. Give `/print/` separate fields for city, month, time of day and each pair. Store each distinct value once per field, joining words in city, month, time order. For three choices ask for all three pairs together. For one or two ask for that single value or pair.
+2. Repeat with a field for the full combination. Use that field alone for three choices.
+3. Make a separate record for each date with just city, month and time of day. Give it a link ending in the day and month, such as `#5-june`. Apply each selected filter to that record.
+
+Use `pagefind.search(null, { filters })` with no keywords. Try one value per selected filter, covering all six single choices, 12 pairs and eight triples. Compare the returned addresses with the matching timetable rows. For the two course designs expect one address if any row matches and none otherwise. For the date design expect one address per matching row. The pair design fails four triples per schedule. The other two designs pass all 26 searches each time for their respective jobs.
+
+## Sources and further reading
+
+Checked 25 December 2026.
+
+- [Pagefind’s JavaScript filtering rules](https://pagefind.app/docs/js-api-filtering/#using-compound-filters) explain how the search combines conditions.
+- [Pagefind’s Node.js indexing guide](https://pagefind.app/docs/node-api/#indexaddcustomrecord) shows where to set each record’s address and filter values.
