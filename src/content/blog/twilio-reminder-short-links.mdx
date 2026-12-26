@@ -1,0 +1,112 @@
+---
+title: 'A Budget for Short Links in Twilio Booking Reminders'
+description: 'Compare two quotes for shortening SMS booking links. See why the same one-segment cut can save money on one send path and cost extra on another.'
+pubDate: 2026-12-26
+category: 'Business systems'
+heroImage: '../../assets/blog/twilio-reminder-short-links.svg'
+heroImageAlt: 'In an illustrative month with 5,000 reminders scheduled by Twilio and 5,000 timed by the app, shortening every link saves $43 before setup. Shortening only the Twilio-scheduled links saves $59.'
+socialImage: '/images/blog/twilio-reminder-short-links.png'
+---
+
+I’d take the $600 quote over the $500 quote. The extra $100 buys a way to **leave half the booking links alone**. For a fictional repair business that needs to keep its reminder wording, that saves $92 more in year one than shortening every link.
+
+Before paying a developer for Twilio Link Shortening, try a wording edit if you can make one at no cost. Skip both quotes if it does the same job in one SMS segment. If the wording has to stay, **price short links first on reminders that already use Twilio Message Scheduling**. Those messages already count towards the feature fee. Extend shortening to the rest only if the extra segment savings and any reduction in setup cost cover the added fees.
+
+## Try cutting one sentence
+
+North Bikes sends this illustrative text the day before a home visit. A segment is one billable part of a text message. A phone can [join two segments into a single reminder](https://www.twilio.com/docs/glossary/what-sms-character-limit) even when the business pays for both.
+
+`North Bikes: Home repair Tue 12 Jan, 9-11 am. Have your bike ready. Change visit: https://book.example.com/appointments/manage/92ca4edc41a84078bd87091020aaef35 Reply STOP to opt out.`
+
+We ran the text through the [TwilioDevEd segment calculator package](https://github.com/TwilioDevEd/message-segment-calculator) locally on 26 December 2026, using version 1.3.1 with automatic encoding. It estimated **two segments for 182 characters**. Replacing only the URL with `https://go.example.com/a1B2c3D4e5` gave **one for 138**. We supplied that example link using [Twilio’s documented format](https://www.twilio.com/docs/messaging/features/link-shortening) of an owned domain followed by a slash and ten letters or digits. We tested the text only. We didn’t send messages or measure a bill.
+
+You can repeat the count in the [Message Segment Calculator](https://twiliodeved.github.io/message-segment-calculator/). Paste the original as one line. Keep the long address and delete “Have your bike ready.” plus the space after it. Our local result was **160 characters, one segment**. All three versions used the GSM-7 alphabet. If that instruction is optional and every approved variant fits after the edit, skip both quotes. Even one extra space puts this particular 160-character version over the line.
+
+For the budget below, assume the business requires the full wording, including the preparation instruction, and the booking system issues fixed-length links. Every reminder goes from two segments to one with a short link.
+
+## Which system watches the clock?
+
+Ask your developer to follow a reminder all the way to Twilio. **A send time on the booking screen tells you too little to price the change.**
+
+- For 5,000 visits a month the booking system gives Twilio a future time using [Message Scheduling](https://www.twilio.com/docs/messaging/features/message-scheduling).
+- For another 5,000, the booking app waits until the reminder is due and asks Twilio to send it immediately. These messages use no other paid feature.
+
+[Twilio’s Engagement Suite](https://www.twilio.com/en-us/blog/engagement-suite) covers both scheduling and link shortening. Each successful outbound message using one or both features counts once. On the [US price list](https://www.twilio.com/en-us/sms/pricing/us) checked 26 December 2026, the first 1,000 Suite messages each month are free of that fee. Each additional one costs $0.015. The example uses one account, with no other traffic, and assumes all sends and link replacements succeed.
+
+Assume US long-code texts to AT&T numbers. The [US long-code and carrier fee tables](https://www.twilio.com/en-us/sms/pricing/us) give $0.0083 plus $0.0035 in carrier fees per segment, or $0.0118. All amounts are US dollars.
+
+**With the monthly exemption already used, cutting one segment from each of 5,000 Twilio-scheduled reminders saves $59 a month at $0.0118 per segment.** The same cut on 5,000 messages timed by the app saves another $59 in segments but adds $75 in Suite fees. Shortening that second batch **costs $16 extra each month**.
+
+## What the extra switch is worth
+
+Suppose a supplier quotes $500 to shorten every link or $600 to switch shortening on only for requests that already use Twilio scheduling. Twilio lets a developer [request shortening for each message](https://www.twilio.com/docs/messaging/features/link-shortening) through a configured Messaging Service. Both quotes include domain setup, testing and a year of support. Assume twelve identical months, unchanged rates and no other differences in cost or customer experience. The monthly figures cover only outbound segments and Suite fees.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Monthly SMS costs and first-year savings after the quoted change"
+>
+  <thead>
+    <tr>
+      <th scope="col">Short links</th>
+      <th scope="col">Segments</th>
+      <th scope="col">Suite fees</th>
+      <th scope="col">Monthly total</th>
+      <th scope="col">Year one saved</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">None</th>
+      <td>$236</td>
+      <td>$60</td>
+      <td>$296</td>
+      <td>$0</td>
+    </tr>
+    <tr>
+      <th scope="row">All 10,000</th>
+      <td>$118</td>
+      <td>$135</td>
+      <td>$253</td>
+      <td>$16</td>
+    </tr>
+    <tr>
+      <th scope="row">Twilio-scheduled only</th>
+      <td>$177</td>
+      <td>$60</td>
+      <td>$237</td>
+      <td>$108</td>
+    </tr>
+  </tbody>
+</table>
+
+To check the selective quote, count 5,000 one-part texts and 5,000 two-part texts. That’s 15,000 segments at $0.0118, or $177. Only the original 5,000 messages count towards the Suite fee. Take off the 1,000 free messages and 4,000 × $0.015 adds $60.
+
+**For this 50/50 split, selective shortening saves $59 a month before setup against $43 for shortening everything.** Over twelve months, pay less than **$708 total** for the selective change to beat doing nothing, and less than **$192 extra** to beat the blanket change. At either limit you tie that alternative. The $600 quote leaves $708 minus $600, or $108. The $500 quote leaves $516 minus $500, just $16. Raise the selective quote to $700 and the $500 option wins by $8.
+
+If all 10,000 reminders already use Twilio scheduling, both quotes shorten the same messages without increasing the Suite bill. Buy the $500 option. If neither quote beats keeping your current links, keep them.
+
+## Get the two figures for your quote
+
+Ask the booking owner for a month of charges and the developer for the matching send records. Work out two figures for each option before you [compare integration costs](/blog/custom-software-vs-off-the-shelf-cost/).
+
+1. **Segment charges avoided.** Group completed reminders by send path, template and rate. Have the developer compare [final segment counts in the sending logs](https://twiliodeved.github.io/message-segment-calculator/) with estimates for synthetic copies using your proposed domain. Preserve the length and encoding of each field. Include variable dates, names and the full footer. Multiply each drop by its volume and applicable segment rate, then add the results. Keep any increases in the sum.
+2. **Extra feature charges.** Count all messages using the Suite before and after the change, including other traffic sharing the allowance. Subtract the monthly allowance from each count, stopping at zero. Multiply the difference between the two chargeable counts by your fee per message.
+
+Subtract the second amount from the first. Add those net savings across your budget months, allowing for quieter periods, then deduct the full quote and any extra running costs. Choose the largest positive saving. If you can’t tell which system schedules a batch, leave that work out of the order until the developer shows the request.
+
+Pay particular attention to the longer reminders. Suppose 800 of the 5,000 Twilio-scheduled texts each month still need two segments after shortening. Everything else stays the same. Both options lose 800 × $0.0118 × 12, or $113.28, in expected savings. That wipes out even the $108 first-year gain. Decline both quotes.
+
+Make the quote conditional on a demonstration with a dummy booking on each path. Check that each link opens the right visit for as long as customers need it. [Twilio redirects short links to a fallback after 90 days](https://www.twilio.com/docs/messaging/features/link-shortening) and lets you choose whether to send the original link or stop the message during a shortening outage. For next-day visits, ask to keep the original link on failure and budget the extra segment. Reject the change if a required visit link would expire too soon or if the revised costs wipe out the saving.
+
+## Sources and further reading
+
+Checked 26 December 2026.
+
+- [Twilio US SMS prices, carrier fees and Engagement Suite rates](https://www.twilio.com/en-us/sms/pricing/us)
+- [Twilio’s explanation of how Engagement Suite usage is charged](https://www.twilio.com/en-us/blog/engagement-suite)
+- [Twilio Message Scheduling](https://www.twilio.com/docs/messaging/features/message-scheduling)
+- [Twilio Link Shortening, domains, expiry and failures](https://www.twilio.com/docs/messaging/features/link-shortening)
+- [Twilio on SMS character limits and reassembly](https://www.twilio.com/docs/glossary/what-sms-character-limit)
+- [TwilioDevEd calculator source and package instructions](https://github.com/TwilioDevEd/message-segment-calculator)
+- [Message Segment Calculator for replaying the examples](https://twiliodeved.github.io/message-segment-calculator/)
