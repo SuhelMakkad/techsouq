@@ -1,0 +1,212 @@
+---
+import { waitlistFields } from '@/modules/blog/utils/waitlist';
+---
+
+<section
+  id="interactive-tool"
+  data-waitlist
+  class="my-10 rounded-3xl bg-canvas p-5 text-base text-ink sm:p-8"
+  aria-labelledby="waitlist-title"
+>
+  <h3 id="waitlist-title" class="font-display text-2xl font-semibold tracking-tight">
+    Can you offer any seats now?
+  </h3>
+
+  <noscript>
+    <p class="mt-3">
+      Use the table above and look for groups in every choice, or enable JavaScript to try your own
+      list.
+    </p>
+  </noscript>
+
+  <form hidden novalidate autocomplete="off">
+    <fieldset class="mt-4 min-w-0">
+      <legend class="text-sm leading-relaxed text-muted">
+        Use whole numbers separated by commas. No names. Entries stay on this page and reset on
+        reload.
+      </legend>
+
+      {waitlistFields.map(({ key, label, hint, value }) => (
+        <div class="mt-5">
+          <label for={`wait-${key}`} class="font-semibold">
+            {label}
+          </label>
+          <p class="mt-1 text-sm leading-relaxed text-muted" id={`wait-${key}-hint`}>
+            {hint}
+          </p>
+          <input
+            id={`wait-${key}`}
+            name={key}
+            type="text"
+            required
+            value={value}
+            spellcheck="false"
+            aria-describedby={`wait-${key}-hint wait-${key}-error`}
+            class="mt-2 w-full min-w-0 rounded-lg border border-field bg-paper px-3 py-2.5 tabular-nums"
+          />
+          <p id={`wait-${key}-error`} class="mt-2 text-sm font-medium text-red-800" hidden></p>
+        </div>
+      ))}
+    </fieldset>
+
+    <div class="mt-5 flex flex-wrap gap-3 font-semibold">
+      <button
+        type="submit"
+        class="rounded-full bg-brand-dark px-5 py-3 text-paper hover:bg-brand-deep"
+      >
+        Check offers
+      </button>
+      <button
+        type="reset"
+        class="rounded-full border border-brand-dark px-5 py-3 text-brand-deep hover:bg-brand-soft"
+      >
+        Reset example
+      </button>
+    </div>
+  </form>
+
+  <div
+    role="status"
+    aria-atomic="true"
+    class="mt-5 rounded-2xl bg-paper p-4 leading-relaxed sm:p-5"
+  >
+    <p class="text-lg font-semibold" data-verdict></p>
+    <ul class="my-3 space-y-1 font-medium text-brand-deep tabular-nums" data-cases hidden></ul>
+    <p class="text-sm text-muted" data-detail></p>
+  </div>
+
+  <div data-export hidden>
+    <button
+      type="button"
+      class="mt-3 py-2 font-semibold text-brand-deep underline underline-offset-4"
+    >
+      Copy plan
+    </button>
+    <p class="text-sm" role="status" data-message></p>
+    <textarea
+      hidden
+      readonly
+      aria-label="Plan to copy manually"
+      rows="8"
+      class="mt-2 w-full rounded-lg bg-paper p-3"
+    ></textarea>
+  </div>
+</section>
+
+<script>
+  import { trackToolExport, trackToolResult } from '@/utils/analytics';
+  import { planWaitlist, waitlistFields } from '@/modules/blog/utils/waitlist';
+
+  document.querySelectorAll<HTMLElement>('[data-waitlist]').forEach((tool) => {
+    const form = tool.querySelector('form')!;
+    const verdict = tool.querySelector<HTMLElement>('[data-verdict]')!;
+    const cases = tool.querySelector<HTMLElement>('[data-cases]')!;
+    const detail = tool.querySelector<HTMLElement>('[data-detail]')!;
+
+    const output = tool.querySelector<HTMLElement>('[data-export]')!;
+    const message = output.querySelector<HTMLElement>('[data-message]')!;
+    const fallback = output.querySelector('textarea')!;
+
+    const field = (key: string) => form.querySelector<HTMLInputElement>(`[name="${key}"]`)!;
+    const error = (key: string) => form.querySelector<HTMLElement>(`#wait-${key}-error`)!;
+
+    function clearPlan() {
+      output.hidden = true;
+      message.textContent = '';
+      fallback.hidden = true;
+      fallback.value = '';
+
+      cases.replaceChildren();
+      cases.hidden = true;
+      detail.textContent = '';
+
+      for (const { key } of waitlistFields) {
+        field(key).removeAttribute('aria-invalid');
+        error(key).textContent = '';
+        error(key).hidden = true;
+      }
+    }
+
+    function calculate(mode: 'initial' | 'submit' | 'reset') {
+      clearPlan();
+      const plan = planWaitlist({ groups: field('groups').value, totals: field('totals').value });
+
+      if (plan.field) {
+        error(plan.field).textContent = plan.error;
+        error(plan.field).hidden = false;
+
+        verdict.textContent = 'Check the highlighted entry and try again.';
+        field(plan.field).setAttribute('aria-invalid', 'true');
+        field(plan.field).focus();
+        return;
+      }
+
+      verdict.textContent = (mode === 'reset' ? 'Example reset. ' : '') + plan.verdict;
+      detail.textContent = plan.detail;
+
+      for (const line of plan.lines) {
+        const row = document.createElement('li');
+        row.textContent = line;
+        cases.append(row);
+      }
+
+      cases.hidden = false;
+      fallback.value = plan.report;
+      output.hidden = false;
+
+      if (mode === 'submit') trackToolResult();
+    }
+
+    form.addEventListener('input', () => {
+      clearPlan();
+      verdict.textContent = 'Check offers again for these numbers.';
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      calculate('submit');
+    });
+
+    form.addEventListener('reset', () => setTimeout(() => calculate('reset'), 0));
+
+    output.querySelector('button')!.addEventListener('click', async () => {
+      const report = fallback.value;
+      message.textContent = '';
+
+      try {
+        await navigator.clipboard.writeText(report);
+      } catch {
+        if (fallback.value !== report) return;
+
+        message.textContent = 'Copy the selected plan manually.';
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+        return;
+      }
+
+      if (fallback.value !== report) return;
+      fallback.hidden = true;
+      message.textContent = 'Plan copied.';
+      trackToolExport('clipboard');
+    });
+
+    form.hidden = false;
+    calculate('initial');
+  });
+</script>
+
+<style>
+  :is(button, input, textarea):focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  input[aria-invalid='true'] {
+    border-color: var(--color-red-800);
+  }
+
+  [role='status']:has([data-verdict]:empty) {
+    display: none;
+  }
+</style>

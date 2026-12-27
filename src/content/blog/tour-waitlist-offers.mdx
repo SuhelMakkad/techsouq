@@ -1,0 +1,95 @@
+---
+title: 'The Right Time to Make a Tour Waitlist Offer'
+description: 'Two seats open before a family of three can fit. Use the waitlist planner to see when offering them to a couple now could leave a seat empty later.'
+pubDate: 2026-12-27
+category: 'Product planning'
+heroImage: '../../assets/blog/tour-waitlist-offers.svg'
+heroImageAlt: 'On an illustrative tour, the fullest whole-group offer goes to couple B at two seats, family A at three and couples B and C at four. Joining order breaks ties.'
+socialImage: '/images/blog/tour-waitlist-offers.png'
+---
+
+import WaitlistPlanner from '@/modules/blog/components/waitlist-planner.astro';
+
+If your tour booking app can hold returned seats off sale, I’d let it **offer them straight away to the first group that fits**. That way a couple can make plans while the family ahead of them still needs a third seat. Tell guests before they join that a smaller group can go ahead of them.
+
+Change that rule if you want to **offer as many seats as possible to whole groups**, even when that means passing over someone who fits. Set a time to review the cancellations together. You can still make an early offer to a group that gets picked at every possible seat total, provided you can protect those seats and the waiting list stays fixed.
+
+## The third seat changes everything
+
+Imagine a sold-out harbour tour with three groups on the waitlist, in order. **A** is a family of three. **B** and **C** are couples. Nobody will split up. Two seats come back. By the time the desk reviews the list, another one or two could come back.
+
+The table counts every seat returned by review time, including both seats if you’ve already promised them to B. Assume the operator keeps them off general sale, all seats are interchangeable and every group takes its offer. The comparison measures how many seats you can offer under those assumptions. Actual bookings depend on who accepts.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Whole groups that can use the most returned seats on the example tour"
+>
+  <thead>
+    <tr>
+      <th scope="col">Seats returned</th>
+      <th scope="col">With B promised two</th>
+      <th scope="col">With a free choice at review</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">2</th>
+      <td>B takes 2</td>
+      <td>B takes 2</td>
+    </tr>
+    <tr>
+      <th scope="row">3</th>
+      <td>B takes 2, one spare</td>
+      <td>A takes 3</td>
+    </tr>
+    <tr>
+      <th scope="row">4</th>
+      <td>B and C take 4</td>
+      <td>B and C take 4</td>
+    </tr>
+  </tbody>
+</table>
+
+With **two, three or four** seats possible, wait if you want the fullest offer. If three come back after you promise two to B, nobody can use the last one.
+
+**At four seats, who you pick first matters too.** If the desk works down the list at review time, the family fits first. That leaves one seat for two couples who each need two. To offer all four, the desk has to pass over A and take B and C together.
+
+Strict queue order is a different promise. If you’ve told the family that nobody can go ahead of them, keep the two places free until the family gets its turn or its priority ends under your terms.
+
+## Which groups can you promise seats today?
+
+For a fixed waitlist of whole groups competing for identical seats, write down the best choice at **each possible total**. Try each combination of whole groups that fits and take the one using the most seats. If two choices use the same number, read down the list until you find a group in only one choice. Pick the choice that includes that group. That’s how B beats C for two seats.
+
+**To preserve the fullest offer and that tie-break, offer early only to groups in every winning choice.** Include the seats available now as the smallest total. That makes sure those groups fit today. Each later choice already contains them, so you can honour the offer whichever total you reach. Count each early commitment once.
+
+Use the planner before sending offers. Enter group sizes in queue order and every possible total of returned seats. If you already have commitments, set those groups and their seats aside first. Use only the remaining groups and uncommitted seats in the planner.
+
+For the three groups above, the planner recommends waiting. No group appears in all three choices. Keep the sizes at **3, 2, 2** and change the totals from **2, 3, 4** to **2, 4**. Suppose the only remaining booking that can cancel is a couple who must cancel together. Three is now impossible. **B can have two seats immediately.** Add C if four come back. With two seats already available and only a pair still to cancel, the first group that fits gives you the same result. You can skip the scheduled review for this list.
+
+<WaitlistPlanner />
+
+Skip a number only when you can rule it out. If a guest can cancel separately, put three back in and wait. If your list exceeds eight groups or ten possible totals, keep the full list and compare at review time. Never trim it to fit the planner. If groups can join, leave or change size during the wait, review the current list at the agreed time and honour any offers already out.
+
+## What your booking software needs to do
+
+For immediate offers, look for the rule [Zaui describes for Waitlist Automation](https://www.zaui.com/platform/waitlist) on supported tours. It holds seats across connected sales channels for the first whole party that fits and sets a payment deadline. A larger party keeps its place. In our two-seat example, B gets the offer. A stays first for the next opening big enough for three. Neither of B’s seats goes towards that count.
+
+For a scheduled review, try your existing booking desk first. [FareHarbor’s Waitlist overview](https://marketing.fareharbor.com/blog/meet-waitlist-your-new-tool-to-turn-cancellations-into-revenue/) describes staff reviewing the list, emailing guests and booking them from the dashboard. You still need to establish whether the desk can keep returned seats off sale until review and hold two separate offers at once.
+
+Work back from the booking deadline. Say bookings close at noon local time, guests get 15 minutes to pay and the desk needs five minutes to select the groups and send both offers. **Review at 11:40** for one round of offers sent together at 11:45. A second full round after expiry would need an earlier start. Leave later returns out of this round and honour the holds already in place. If you cannot leave guests enough time to respond, stick with immediate offers where your terms allow them.
+
+## Before you commission a change
+
+Have the desk lead use a private test departure with the three groups above, test payments, no customer messages and only test sales channels. For the scheduled rule, return two seats, then two more before review. Look for four places blocked from public sale and two separate holds for B and C at review. Try taking one held place through another test sales channel. It should refuse the booking. Check that accepting B puts two guests on the [confirmed booking record](/blog/online-booking-availability-requirements/) while C’s two places stay protected.
+
+Let C’s offer expire. Only those two seats should return to the desk, and C’s old link must no longer confirm them.
+
+Start over with just one extra seat after the first two. A alone should get all three. If staff can produce both outcomes in the time available, keep the desk process. If seats leak back onto sale or staff miss the deadline, ask a [booking app developer](/services/web-apps/) to price the missing control. Until the desk can protect a place, tell guests it’s an availability alert and leave out any promise to hold it.
+
+## Sources and further reading
+
+Checked 27 December 2026. The tour, timing and group choices are illustrative. We derived the offers by comparing whole groups. The product descriptions come from the vendors’ documentation.
+
+- [Zaui, Waitlist Automation](https://www.zaui.com/platform/waitlist) covers party size, queue position, timed offers and supported activities.
+- [FareHarbor, Meet Waitlist](https://marketing.fareharbor.com/blog/meet-waitlist-your-new-tool-to-turn-cancellations-into-revenue/) describes the actions available to the operator.
