@@ -1,0 +1,100 @@
+---
+title: 'How a Cancelled Sale Can Still Reach Your Homepage'
+description: 'A Saturday demo ends and a cancelled sale appears on Sunday. Use four saved pages to decide whether to schedule separate sections in Contentful Timeline.'
+pubDate: 2026-12-28
+category: 'Websites & search'
+heroImage: '../../assets/blog/contentful-homepage-promotions.svg'
+heroImageAlt: 'In a fictional bike shop’s full-page schedule, cancelling the sale requires edits to two workshop versions. Cancelling the demo requires no edits to the sales team’s versions.'
+socialImage: '/images/blog/contentful-homepage-promotions.png'
+---
+
+**Whose work would we have to reopen if we called off the sale before launch?** Ask your website developer to show you the answer on your homepage calendar.
+
+Keep scheduling the **whole page in Contentful Timeline** if one editor can check every affected version and get any corrections approved in time. Ask for **separately scheduled sections** if another team’s page still advertises the cancelled offer and that team’s approved work has to stay untouched.
+
+## The sale hiding in Sunday’s page
+
+Take a fictional bike shop in the middle of a redesign. Its usual homepage has a **Bikes** banner at the top and a **Repairs** link below. The sales manager wants to swap Bikes for **Sale** over the weekend. The workshop wants to swap Repairs for a **Demo** invitation on Saturday alone.
+
+The developer has prepared four versions of the same page. Each saves **both** choices, including the one nobody asked to change that day. Each has its own release at 08:00 shop time and stays up until the next change. Assume the website displays the published choices promptly and the banners stay available throughout.
+
+<table role="table" tabIndex={0} aria-label="Four planned homepage versions at the bike shop">
+  <thead>
+    <tr>
+      <th scope="col">Saved page</th>
+      <th scope="col">Top</th>
+      <th scope="col">Below</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Friday · Start sale</th>
+      <td>Sale</td>
+      <td>Repairs</td>
+    </tr>
+    <tr>
+      <th scope="row">Saturday · Start demo</th>
+      <td>Sale</td>
+      <td>Demo</td>
+    </tr>
+    <tr>
+      <th scope="row">Sunday · End demo</th>
+      <td>Sale</td>
+      <td>Repairs</td>
+    </tr>
+    <tr>
+      <th scope="row">Monday · End sale</th>
+      <td>Bikes</td>
+      <td>Repairs</td>
+    </tr>
+  </tbody>
+</table>
+
+On Thursday the shop calls off the sale. Cross out Friday and Monday, the two changes that belong to sales. The workshop still needs both its pages. Its editor spots Sale on Saturday and replaces it with Bikes. Saturday’s page now looks perfect.
+
+**The cancelled sale first appears on Sunday.** Each saved page in this example sets both banners. After the shop withdraws both sale dates and corrects only Saturday, Sunday’s page restores Repairs below and puts Sale on top. Even on Monday customers still see Sale because the shop removed the very page that would have taken it down.
+
+We derived that outcome from the saved choices above. We haven’t tested a Contentful account. Ask your editor to check which versions will actually run after a cancellation and which banner choices each will publish.
+
+## Which cancellations need extra work?
+
+Suppose instead the mechanic is away and the shop cancels just the demo before Friday. Cross out Saturday and Sunday on the original calendar. Friday still starts the sale and Monday still ends it. Both keep Repairs below. **If the sale is fixed and only the demo can be cancelled, keep the whole page.** There’s nothing in either surviving version to repair.
+
+For each promotion you might withdraw before launch, remove just its start and end from a fresh copy of the schedule. Count the remaining versions that still select its banner. Include pages whose only job is to **end another promotion**. In the bike shop’s original plan, cancelling the sale leaves **two** workshop pages to correct. Cancelling the demo leaves **zero** sales pages to correct.
+
+Beside each affected version, have the shop manager write down its owner, who can edit it, who can approve the change and the shop’s deadline. Keep those approvals in the shop’s own records. [Timeline doesn’t assign workflow steps to future versions](https://www.contentful.com/help/timeline/).
+
+Keep the current setup if the editor can get both fixes cleared in time. For the cancelled sale, that means **Bikes and Demo** on Saturday and **Bikes and Repairs** on Sunday.
+
+If the shop has already withdrawn both sale dates and approval will come too late, have the publishing lead stop both affected releases before either runs. The shop loses the demo publicity but keeps Bikes and Repairs. If the lead can’t stop them, escalate to whoever controls publication immediately. Don’t promise independent cancellation with that setup.
+
+## What separate sections should buy you
+
+[Contentful’s Timeline guidance](https://www.contentful.com/help/timeline/timeline-best-practices/) supports scheduling a page or a section and keeping reusable banners separate. Here a reference is the saved choice of which banner to display. When [adding a page to a release](https://www.contentful.com/help/timeline/create-a-release/), an editor can choose an existing version as the starting point. Copying Friday’s pair for Sunday carries the sale along with Repairs.
+
+Changing today’s homepage won’t automatically update scheduled future versions, according to [Contentful’s Timeline limitations](https://www.contentful.com/help/timeline/). Editing the Sale banner itself has the opposite problem. [Publishing a shared entry changes it wherever it’s referenced](https://www.contentful.com/help/references/). Another shop page might still need that offer.
+
+If sales must be able to withdraw independently, ask your [website developer](/services/websites/) to keep two fixed places on the homepage. Give each its own section in Contentful, with its own choice of banner. Sales schedules changes to the top section alone. The workshop schedules only the lower section. Now the workshop’s Sunday change has no say over the top banner.
+
+Two boxes in the editor can still belong to one saved page. Ask to see which section each release publishes. If the existing site already keeps the choices independent, skip the change. If the teams compete for the same spot, first agree which offer wins and what replaces it when it ends.
+
+## A change request the workshop can sign off
+
+If the workshop’s approved versions must stay untouched, put this in the change request.
+
+> On a test site, show us Friday’s sale, Saturday’s sale with the demo, Sunday’s sale with Repairs and Monday’s usual homepage. Then start again. Before Friday, withdraw both sale changes without editing either workshop version. Show us Bikes throughout, Demo only from Saturday at 08:00 to Sunday at 08:00, and Repairs the rest of the time.
+
+Have the workshop editor compare the saved versions before and after withdrawal. For independent scheduling, both workshop versions must be unchanged. For the manual option, allow the two approved corrections instead. The customer should see the same result either way.
+
+Have the site owner open the test homepage just before and after each scheduled time, including Monday. Follow both links. If either run differs from the plan, including a correct banner that leads to the wrong offer, [hold sign-off](/blog/user-acceptance-testing-checklist/) and ask the developer to trace the page, section and link together. Repeat both runs after the fix.
+
+At [handover](/blog/software-handover-checklist/), use your own editor’s account on an isolated copy with a test checkout. [Timeline is available on specific plans](https://www.contentful.com/help/timeline/), and its preview leaves out entries using ordinary scheduled publishing. Keep both rehearsals entirely in Timeline. Check discount dates at checkout separately.
+
+## Sources and further reading
+
+Sources checked 28 December 2026. The schedule and cancellation results are Techsouq’s worked example.
+
+- [Contentful on scheduling pages and sections](https://www.contentful.com/help/timeline/timeline-best-practices/)
+- [Choosing content for a Timeline release](https://www.contentful.com/help/timeline/create-a-release/)
+- [Timeline availability, future versions and preview limits](https://www.contentful.com/help/timeline/)
+- [How Contentful references share updates](https://www.contentful.com/help/references/)
