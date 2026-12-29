@@ -1,0 +1,89 @@
+---
+title: 'Can a 100% Freshdesk Score Hide a Late First Reply?'
+description: 'Can you tell a client you met every first reply deadline on Monday? Test a support dashboard with two versions of the same three tickets.'
+pubDate: 2026-12-29
+category: 'Product planning'
+heroImage: '../../assets/blog/freshdesk-first-response-deadlines.svg'
+heroImageAlt: 'In two fictional runs, both first replies sent on Monday are on time. Of the two replies due on Monday, both are on time in Run 1 and only one is on time in Run 2.'
+socialImage: '/images/blog/freshdesk-first-response-deadlines.png'
+---
+
+Before you tell a client **“We met every first reply deadline on Monday,”** ask your dashboard developer to show you every ticket with a **first reply due on Monday**. Even a perfect score for replies **sent on Monday** can hide a customer who waited until Tuesday.
+
+Keep the [Freshdesk first response widget in Helpdesk Performance](https://support.freshdesk.com/support/solutions/articles/50000000022-tickets-first-responded-within-sla-in-analytics-helpdesk-performance-) if you want the share of first responses **sent that day** that met the service level agreement (SLA). Check that the client filter, clock and definition of a response match yours. An [agent’s public note](https://support.freshdesk.com/support/solutions/articles/37626-understanding-sla-policies) can count. For promises due that day, sign off only on a report that checks each ticket against its own deadline, including customers still waiting.
+
+## Who got the three o’clock reply?
+
+A fictional software company promises a client a first reply within 24 hours, weekends included. On Wednesday morning the owner checks all three tickets from that client. Everyone has an answer. Two first replies went out on Monday, both on time. Tuesday’s only first reply was late.
+
+Pick the day of the missed deadline in each run. All times are UTC. Each ticket came in exactly 24 hours before its deadline. Each response is an agent’s email to the customer. The deadlines stay fixed and a reply exactly at the deadline counts as on time.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="First reply deadlines and actual first reply times in two fictional runs, UTC"
+>
+  <thead>
+    <tr>
+      <th scope="col">Ticket</th>
+      <th scope="col">First reply due</th>
+      <th scope="col">Run 1 reply</th>
+      <th scope="col">Run 2 reply</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">A</th>
+      <td>Mon 10:00</td>
+      <td>Mon 09:00</td>
+      <td>Mon 09:00</td>
+    </tr>
+    <tr>
+      <th scope="row">B</th>
+      <td>Mon 16:00</td>
+      <td>Mon 15:00</td>
+      <td>Tue 12:00</td>
+    </tr>
+    <tr>
+      <th scope="row">C</th>
+      <td>Tue 10:00</td>
+      <td>Tue 12:00</td>
+      <td>Mon 15:00</td>
+    </tr>
+  </tbody>
+</table>
+
+In **Run 1**, B gets the three o’clock reply, an hour before it’s due. C waits until noon on Tuesday, two hours late. The missed promise belongs to Tuesday.
+
+In **Run 2**, C gets the three o’clock reply instead. C’s ticket was already in the queue at 10:00 on Monday. B waits until Tuesday noon, **20 hours past Monday’s deadline**.
+
+In this three-ticket example, grouping first replies by the day sent gives **2 of 2 on time on Monday and 0 of 1 on Tuesday** in both runs. Grouping by the day due gives **100% for Monday in Run 1 and 50% in Run 2**. Even knowing how many replies were due each day won’t tell you which promise slipped. You need to match each reply to its own ticket.
+
+## What if B still has no answer?
+
+Once the day ends, list the client’s tickets with a first reply due that day. Count each ticket once. Divide the number answered on time by the total on the list. Count early replies even if they went out the day before. If nothing was due, show **None due**.
+
+Start with the <a href="/downloads/first-reply-deadlines.csv" download>three test tickets (CSV)</a>. Monday is 21 December 2026. In a copy, clear B’s reply time in Run 2. Leave the deadline alone. The same blank can mean two things. Ask the support lead to check the original conversation before choosing a result.
+
+- **Support confirms B is still waiting on Wednesday.** Monday stays at 1 of 2. B missed its deadline whether the answer came late or never came. Give B to an agent now.
+- **The conversation is unavailable and the export might be missing replies.** Mark Monday **Incomplete**. A missing reply could have been on time. Have the developer restore access to the history. Recalculate once support confirms the first reply time or that nobody answered.
+
+## What to accept from the developer
+
+Have the support lead [run the acceptance check](/blog/user-acceptance-testing-checklist/) on a test copy of the report. Ask the developer to load the original CSV twice, using the due column and one reply column per run. Open Monday’s deadlines. Expect **A and B** both times, **2 of 2** in Run 1 and **1 of 2** in Run 2, with **B** named as the miss. If the counts or names differ, send the report back for correction and repeat both runs.
+
+Before sending real figures, have the support lead match the report’s ticket IDs against an independent list of the client’s deadlines from the support system in the agreed time zone. Include tickets opened earlier. If the lists differ or the reply history has gaps, hold the report until the developer accounts for the missing data and the lead checks again. If deadlines can change and you report against the original promise, keep a dated record of it. Without that record, leave the result open.
+
+- **Which clock?** The [Freshdesk ticket fields](https://developers.freshdesk.com/api/#ticket_attributes) give the first response deadline as `fr_due_by`. The similarly named `due_by` is for resolution. A developer can request [ticket statistics](https://developers.freshdesk.com/api/#view_a_ticket) to read `first_responded_at`.
+- **What counts as a reply?** If the promise is an email, try a separate test with B in Run 2. On the test copy, give B an agent’s public note at 15:00 on Monday and keep the first email at noon on Tuesday. The email report must still show B as late. If it credits the note, have the developer use the first qualifying email and repeat the test.
+
+Keep a saved report or a spreadsheet if the lead can match those rows before each client review. Ask for a [dashboard](/services/web-apps/) that opens the underlying tickets when several account managers need to check their own clients’ figures without rebuilding the list each day.
+
+## Sources and further reading
+
+Sources checked **29 December 2026**. Techsouq calculated both runs from the fictional tickets above. We didn’t test a live Freshdesk account.
+
+- [Freshdesk Helpdesk Performance and the first response SLA percentage](https://support.freshdesk.com/support/solutions/articles/50000000022-tickets-first-responded-within-sla-in-analytics-helpdesk-performance-)
+- [Freshdesk API v2 ticket fields](https://developers.freshdesk.com/api/#ticket_attributes) and [statistics for a single ticket](https://developers.freshdesk.com/api/#view_a_ticket)
+- [Freshdesk SLA policies and qualifying responses](https://support.freshdesk.com/support/solutions/articles/37626-understanding-sla-policies)
+- [Techsouq’s user acceptance testing checklist](/blog/user-acceptance-testing-checklist/)
