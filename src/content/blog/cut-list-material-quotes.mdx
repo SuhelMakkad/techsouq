@@ -1,0 +1,101 @@
+---
+title: 'The Extra Board on a Smaller Cut List'
+description: 'Should your quoting software add a board when two rails change length? See how to check the old layout, prove an increase and spot a cheaper arrangement.'
+pubDate: 2026-12-30
+category: 'Business systems'
+heroImage: '../../assets/blog/cut-list-material-quotes.svg'
+heroImageAlt: 'Six fictional rails take 3,800 mm including saw cuts as A shrinks and B grows. On 2,000 mm boards the minimum is two with the old grouping at B of 1,200 mm, three at 1,201–1,299 mm and two with a new grouping at 1,300 mm.'
+socialImage: '/images/blog/cut-list-material-quotes.png'
+---
+
+**Put the revised lengths into the old cutting plan.** Start there if your quoting software adds a board when a customer asks for less timber. If every piece still fits, you have a way to avoid that extra charge.
+
+If you bill for the fewest identical boards that can supply the order, let the material charge rise by one board only when you can show **why the old count is impossible** and **how the new count works**. If the old layout fails, try a different arrangement. Hold the quote for review if you still can't tell.
+
+## The board you can take off the quote
+
+A fictional workshop sells six rails cut from boards with **2,000 mm of usable length**. Each rail takes its finished length plus 3 mm for the material lost to the saw. That's the **kerf**. All the lengths in the plans below include it. A rail marked 400 finishes at 397 mm.
+
+The workshop saves this layout with the first quote. The two long rails are labelled A and B so the estimator can follow each one through a change.
+
+- **Board one** holds A at 1,100, plus 500 and 400. That's 2,000 mm.
+- **Board two** holds B at 1,100, plus 400 and 400. That's 1,900 mm.
+
+The customer shortens A by 200 mm and lengthens B by 100 mm. The job shrinks from 3,900 to 3,800 mm.
+
+In our local replay of [Board Cut Calc](https://boardcutcalc.com/) on 30 December 2026, the estimate for this fictional order went from two boards to **three**. The calculator's [longest-first method](https://boardcutcalc.com/guide/) puts each piece on the first board with room for it. Here B takes 1,200 and gets the 500. A takes 900 and gets two 400s. Each board has 300 mm left. Neither gap takes the last 400.
+
+**Give B the two 400s instead.** B now uses exactly 2,000 mm with its companions. A, the 500 and the last 400 use 1,800 mm. That's the original grouping with the revised sizes. Two boards suffice, and one can't hold 3,800 mm. Save that two-board plan with the new quote so the workshop knows how to fulfil it.
+
+## The millimetre that puts it back
+
+Move just 1 mm from A to B. Now B takes 1,201 mm. The shop needs a third board, even though the customer still needs the same total length.
+
+Here's how to check. To fit 3,800 mm on two 2,000 mm boards, **each board must carry at least 1,800 mm**. Anything less leaves more than 2,000 mm for the other board.
+
+B takes 1,201 mm, so the other pieces on its board must add up to **599 to 799 mm**. The pieces available are 899, 500, 400, 400 and 400. No single piece falls in that range. Even the smallest pair adds up to 800. For a three-board plan, put 1,201 with 500, put 899 with two 400s and give the last 400 its own board.
+
+Now keep moving a millimetre at a time. For this six-rail order, **every B from 1,201 through 1,299 mm needs three boards**. On each revision A and B together take 2,100 mm. A can't join B. One of the four fixed pieces adds at most 500, leaving B's board below 1,800. Two add at least 800, taking it over 2,000. Three boards always work here. Keep B with the 500, A with two 400s and the last 400 on its own.
+
+At **1,300 mm** B can finally take the 500 and reach 1,800. A has shrunk to 800 and fits with all three 400s. The original grouping still fails, but a new one brings the quote back to two boards.
+
+## Three revisions to try in your quoting software
+
+Keep the 500 and three 400s in every revision. The table shows millimetres including kerf. Each row starts from the same original quote for two boards.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Minimum board counts for six rails totalling 3,800 mm including kerf"
+>
+  <thead>
+    <tr>
+      <th scope="col">A and B (mm)</th>
+      <th scope="col">Board Cut Calc</th>
+      <th scope="col">What to quote</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">900 and 1,200</th>
+      <td>3 boards</td>
+      <td>2 with the old grouping</td>
+    </tr>
+    <tr>
+      <th scope="row">899 and 1,201</th>
+      <td>3 boards</td>
+      <td>3 after checking the fit</td>
+    </tr>
+    <tr>
+      <th scope="row">800 and 1,300</th>
+      <td>2 boards</td>
+      <td>2 with a new grouping</td>
+    </tr>
+  </tbody>
+</table>
+
+We tested a local copy of [Board Cut Calc](https://boardcutcalc.com/) with the original and all 101 whole-millimetre revisions between the first and last rows. It proposed three boards for B from 1,200 to 1,299 mm and two for the last. We checked the minimum separately by trying every assignment of six pieces to two boards, 64 choices per order. For each piece we chose board one or board two and ruled out any split that exceeded 2,000 mm on either board.
+
+To repeat the first row, select millimetres in Board Cut Calc, enter 2000 for stock and 3 for kerf, then add a fourth row. Enter one each at **897, 1197 and 497**, then three at **397**. For the next two rows change only the first two finished lengths to **896 and 1198**, then **797 and 1297**. The [calculator adds the loss](https://boardcutcalc.com/guide/) itself. To replay the original quote, change the first two lengths to 1097 each. We tested the estimate only. No timber was cut and no customer was billed.
+
+## What to change before the next quote goes out
+
+**Keep the planner** if an estimator can prove the count for each revision before customers see it. For a quick check, divide the total length including saw loss by the usable length of one board and round up. Any smaller count would give you too little timber. A complete layout that meets that number proves the minimum.
+
+For this job, 3,800 divided by 2,000 rounds up to two. To charge for three, the estimator must record why two won't work, as we did for 1,201 mm. Hold the quote until the estimator either finds a two-board layout or rules one out and supplies a three-board plan. Likewise, if the old grouping still works but the new total points to fewer boards, check whether you can drop another one.
+
+**Change the [connection between the planner and the quote](/services/custom-software/)** if prices go out automatically. Save the plan against the order version. Release the material line only when the system has checked every piece exactly once, checked capacity on each board and proved the count. Send unresolved jobs to an estimator.
+
+If you need instant prices even for disputed increases, give the developer a sample of disputed orders from a busy day and a response deadline. Ask them to demonstrate a [minimum board calculation](https://developers.google.com/optimization/pack/bin_packing) within that time. Test a timeout too. The customer should see that the quote is under review, with no unverified price.
+
+This check assumes straight cuts, interchangeable boards at one price, one cut loss per piece and no credit for leftovers. If stock has already been cut, or a customer needs particular pieces from the same board, give the estimator the actual constraints before reusing any layout. Labour and the rest of the quote are separate.
+
+Have the estimator run the three revisions on test orders with customer messages and purchasing turned off. Reopen all three quotes and compare each with its workshop plan. Expect **two, three, two**. Reject a change that simply caps the charge at two, or bills for two while sending three boards to the workshop. If someone changes the order during review, [check the saved version](/blog/concurrent-editing-requirements/) and run the comparison again before releasing the quote.
+
+## Sources and further reading
+
+Sources and calculator checked **30 December 2026**. We replayed calculator build `Calculator.DbeophCJ.js` in desktop Chrome 159.0.8154.113. The workshop, pricing rule and six-rail orders are illustrative. The layout comparison and fit proof are Techsouq's.
+
+- [Board Cut Calc](https://boardcutcalc.com/) supplied the calculator we replayed.
+- [Board Cut Calc's guide](https://boardcutcalc.com/guide/) explains the saw allowance and why its estimate can exceed the minimum.
+- [Google OR-Tools on bin packing](https://developers.google.com/optimization/pack/bin_packing) describes the assignment and capacity rules for finding the fewest containers.

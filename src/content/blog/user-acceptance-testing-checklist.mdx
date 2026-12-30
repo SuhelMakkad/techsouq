@@ -42,7 +42,7 @@ For example:
 
 > Given a saved booking for 10 attendees at USD 80 each with a 10% group discount, when the coordinator changes the quantity to 9 and saves, then the discount is removed and the booking total is USD 720. Reopening that booking must show 9 attendees and the same USD 720 total.
 
-Record expected values independently of the application. Copying its displayed total into the “expected” column would make a wrong calculation look correct. Reset test records between cases unless the case explicitly depends on a previous action; otherwise an old discount or a prior edit can change what you are testing.
+Record expected values independently of the application. Copying its displayed total into the “expected” column would make [a wrong calculation](/blog/cut-list-material-quotes/) look correct. Reset test records between cases unless the case explicitly depends on a previous action; otherwise an old discount or a prior edit can change what you are testing.
 
 Use synthetic customers and an isolated test environment with approved destinations for messages. Record where that environment differs from production. A simulated integration can establish the application's response to a test message; it cannot prove the real service delivered anything.
 
