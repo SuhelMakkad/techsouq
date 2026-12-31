@@ -1,0 +1,107 @@
+---
+title: 'We Deleted a Netlify Redirect Rule. The Local Test Still Passed.'
+description: 'A local Netlify test returned the expected path even after we removed a rule. See how to check old newsletter links before switching sites.'
+pubDate: 2026-12-31
+category: 'Websites & search'
+heroImage: '../../assets/blog/netlify-email-redirects.svg'
+heroImageAlt: 'In a local Netlify package test, the same fictional email link returned /classes/14 with or without the email rule. Changing that rule’s destination returned /marked/14.'
+socialImage: '/images/blog/netlify-email-redirects.png'
+---
+
+A pottery student following last month’s newsletter should land on Pottery, ready to book. **Hold the move to Netlify if the only proof is a working link on the developer’s laptop.** For a direct link to a class, ask for a rule that covers the tags in the email. Check the class page and its booking button on the hosted version you plan to launch.
+
+If you’re happy for everyone to choose again from a directory, one redirect to the list will do. Check that the same old links open the list on that build before you switch.
+
+## What we could delete without breaking the local test
+
+Techsouq tried a fictional studio’s newsletter link, `/class?id=14&utm_source=news`, in [Netlify’s local redirect package](https://github.com/netlify/primitives/tree/a09e389fa6eabbb80db23e011f25e3c2083dc480/packages/redirects). With the email rule in place, `@netlify/redirects` 4.1.7 returned a permanent redirect to the path `/classes/14`. **We deleted the email rule and got exactly the same redirect.** We checked the first address the package sent back. We didn’t run a hosted Netlify site or load a class page.
+
+The fictional studio uses `id=14` for Pottery and `id=29` for Drawing. In the old Pottery link, the tag `utm_source=news` labels the newsletter campaign. The student’s Pottery bookmark is simply `/class?id=14`.
+
+[Netlify’s matching instructions](https://docs.netlify.com/manage/routing/redirects/redirect-options/#query-parameters) say a rule that asks for just `id` won’t match a link with another parameter. By that account, deleting the email rule below would send the newsletter reader to the directory. **The local test gave us no warning that the file was missing the documented combination.**
+
+Here’s the original file, called `_redirects`. [Netlify takes the first matching rule](https://docs.netlify.com/manage/routing/redirects/overview/#rule-processing-order). The first line asks for both the number and the campaign tag, the second asks for the number and the last sends everyone left to the directory. The `:id` on the right puts the old class number into the new address. The [301 at the end](https://docs.netlify.com/manage/routing/redirects/redirect-options/#http-status-codes) tells the browser the move is permanent.
+
+```text
+/class id=:id utm_source=:source /classes/:id 301
+/class id=:id /classes/:id 301
+/class /classes 301
+```
+
+## Give the email rule a destination of its own
+
+In a private copy, we put the first line back and changed only its destination to `/marked/:id`. For the first redirect, Netlify’s local package now returned `/marked/14` for the Pottery newsletter link and `/classes/14` for the bookmark. Giving the email rule a unique path let us tell which link used it. With the original destinations, either class rule could produce the same address.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="First redirect paths from the local Netlify package for the fictional studio"
+>
+  <thead>
+    <tr>
+      <th scope="col">Old link after /class?</th>
+      <th scope="col">Both class rules</th>
+      <th scope="col">Email rule deleted</th>
+      <th scope="col">Email rule marked</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">id=14</th>
+      <td>/classes/14</td>
+      <td>/classes/14</td>
+      <td>/classes/14</td>
+    </tr>
+    <tr>
+      <th scope="row">id=14&amp;utm_source=news</th>
+      <td>/classes/14</td>
+      <td>/classes/14</td>
+      <td>/marked/14</td>
+    </tr>
+    <tr>
+      <th scope="row">id=29&amp;utm_source=news</th>
+      <td>/classes/29</td>
+      <td>/classes/29</td>
+      <td>/marked/29</td>
+    </tr>
+    <tr>
+      <th scope="row">utm_source=news</th>
+      <td>/classes</td>
+      <td>/classes</td>
+      <td>/classes</td>
+    </tr>
+  </tbody>
+</table>
+
+A fourth local run kept only the directory line. For the Pottery link, the package returned `/classes?id=14&utm_source=news`. The number and tag both survived. Yet our fictional directory ignores everything after the question mark, so a student would have to find Pottery again. **Check which class the page offers even when the address still says `id=14`.**
+
+## What to ask for before the switch
+
+Ask your developer for the old website address behind a sent newsletter link. If the email service wraps links for tracking, get the destination on your own site from the campaign settings. Keep the full path and every parameter.
+
+Use a separate sheet for these links. The planner in our [website redesign checklist](/blog/website-redesign-seo-checklist/) accepts paths only. Stripping the query from all four examples would leave you with four identical copies of `/class`.
+
+Give each full link a row. For `/class?id=14&utm_source=news`, enter “Pottery” as the expected page and “Book class 14” as the expected action. Leave space for the version tested, the page you saw, the class you could book and your decision to pass or hold.
+
+1. **Choose the rules.** For direct arrivals, keep the email line above the plain one. Have the developer cover each combination of parameter names you rely on. If a partner also adds `ref`, include that full address and its own matching rule. If everyone should browse the directory, keep only the last line in this example.
+2. **Pick the build.** Have the developer restore the real destinations and give you the [permalink for that Netlify deploy](https://docs.netlify.com/deploy/deploy-types/deploy-previews/). A preview address can change as fixes go in. Append each old path, including the question mark and everything after it, to the permalink’s site address.
+3. **Check the booking choice.** For direct links, open the Pottery link from the newsletter and the plain bookmark. Expect Pottery and a booking button that offers class 14. Repeat with the Drawing newsletter link for class 29, so a site that sends everyone to Pottery fails. Stop before making a reservation. A link with only the newsletter tag should open the directory. For a directory-only move, expect the list from all four links and check that you can select each class and reach its matching booking choice.
+
+If a page or booking choice is wrong, keep the old site serving those links. Have the developer fix the route or button and repeat the checks on the new build. Approve this part of the move when the agreed pages and booking choices match. After the switch, repeat from the original public links, including the click from the email itself.
+
+## How to repeat the local test
+
+Techsouq ran the four versions of `_redirects` on 31 December 2026 using macOS 27.2.1, Node.js 24.18.0, `@netlify/redirects` 4.1.7, `@netlify/redirect-parser` 16.1.1 and `@netlify/redirect-matcher` 0.8.0. This checks a local development component. The hosted site still needs its own test.
+
+Try the original file, then the file without its first line, then the original with the first destination marked, then the last line alone. Each time, create a fresh `RedirectsHandler` with the same folder for `projectDir` and `publicDir`, empty `configRedirects` and no file at `/class`. Make a GET request object for `https://demo.example/class?` plus each row’s query. Pass it to `match`, then pass the request, match result and a file lookup returning `undefined` to `handle`. Read the path from the response’s `Location` header.
+
+All four versions returned 301 and kept the original query for every link in the table.
+
+## Sources and further reading
+
+Sources checked 31 December 2026.
+
+- [Netlify redirect options](https://docs.netlify.com/manage/routing/redirects/redirect-options/#query-parameters) covers additional parameters and [redirect status codes](https://docs.netlify.com/manage/routing/redirects/redirect-options/#http-status-codes).
+- [Netlify redirect processing order](https://docs.netlify.com/manage/routing/redirects/overview/#rule-processing-order) explains which matching rule wins.
+- [Netlify’s local redirect component](https://github.com/netlify/primitives/tree/a09e389fa6eabbb80db23e011f25e3c2083dc480/packages/redirects) identifies the package we exercised.
+- [Netlify Deploy Previews](https://docs.netlify.com/deploy/deploy-types/deploy-previews/) distinguishes a changing preview address from a fixed deploy permalink.

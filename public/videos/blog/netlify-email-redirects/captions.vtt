@@ -1,0 +1,54 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.233
+Your newsletter promises
+a link to pottery.
+
+00:00:03.233 --> 00:00:04.767
+Can you switch sites?
+
+00:00:04.767 --> 00:00:08.433
+The link carries class number fourteen
+and a newsletter tag.
+
+00:00:08.433 --> 00:00:11.867
+We tried it in Netlify’s
+local redirect package.
+
+00:00:11.867 --> 00:00:15.167
+The address came back with the path
+for class fourteen.
+
+00:00:15.167 --> 00:00:16.667
+Delete the email rule.
+
+00:00:16.667 --> 00:00:19.800
+What path would you expect?
+
+00:00:19.800 --> 00:00:21.767
+We got the same path.
+
+00:00:21.767 --> 00:00:24.433
+So which rule ran the first time?
+
+00:00:24.433 --> 00:00:27.633
+We put the email rule back
+and pointed it somewhere different.
+
+00:00:27.633 --> 00:00:29.767
+Now the email got the marked path.
+
+00:00:29.767 --> 00:00:32.600
+The plain bookmark kept
+the original path.
+
+00:00:32.600 --> 00:00:36.300
+For direct links, keep the rule
+that covers both parts.
+
+00:00:36.300 --> 00:00:39.667
+On the hosted build, check the page
+and the booking button.
+
+00:00:39.667 --> 00:00:42.700
+Wrong class? Hold the switch.
