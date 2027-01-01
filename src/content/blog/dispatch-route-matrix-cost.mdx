@@ -1,0 +1,140 @@
+---
+title: 'Price the Spare Calls in a Dispatch Software Quote'
+description: 'See when extra connector calls cut Google route matrix costs. Two dispatch rosters need eight travel times each, but only one benefits from more calls.'
+pubDate: 2027-01-01
+category: 'Business systems'
+heroImage: '../../assets/blog/dispatch-route-matrix-cost.svg'
+heroImageAlt: 'In a fictional dispatch example, two calls return eight routes for paired lists and twelve for mixed lists. Both rosters need eight routes.'
+socialImage: '/images/blog/dispatch-route-matrix-cost.png'
+---
+
+I’d turn down a $25 dispatch software upgrade even if the supplier showed me $30 a month in Google Maps savings. In the quote below, **$10 of that saving is already available on the current plan**.
+
+A connector is the part of your dispatch system that asks Google for travel times. Ask your developer what it would cost to use the spare calls already included. Pay for more calls only if the upgrade beats the cheapest way of grouping requests on your current plan after setup and support, and dispatch still gets every time it needs on schedule.
+
+## Which vans could take each job?
+
+Take a fictional courier with four vans in different places and four separate pickup addresses. Each time the board refreshes, the dispatcher needs a fresh driving time from each van to each pickup it qualifies for. Each van qualifies for two jobs and each job has two possible vans. A list shows the jobs a van could take next, even if it can carry only one.
+
+Look at vans B and D. They swap eligibility for jobs 1 and 3. The dispatcher still needs eight travel times.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Eligible pickup numbers for each van on two fictional dispatch rosters"
+>
+  <thead>
+    <tr>
+      <th scope="col">Van</th>
+      <th scope="col">Paired lists</th>
+      <th scope="col">Mixed lists</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">A</th>
+      <td>1, 2</td>
+      <td>1, 2</td>
+    </tr>
+    <tr>
+      <th scope="row">B</th>
+      <td>1, 2</td>
+      <td>2, 3</td>
+    </tr>
+    <tr>
+      <th scope="row">C</th>
+      <td>3, 4</td>
+      <td>3, 4</td>
+    </tr>
+    <tr>
+      <th scope="row">D</th>
+      <td>3, 4</td>
+      <td>1, 4</td>
+    </tr>
+  </tbody>
+</table>
+
+One call to [Google’s Compute Route Matrix](https://developers.google.com/maps/documentation/routes/compute_route_matrix) pairs every start in that call with every destination in it. [Google bills each returned pair](https://developers.google.com/maps/documentation/routes/usage-and-billing), called an element. The connector supplier in this example counts the same call just once. Assume every call succeeds in full.
+
+**Paired lists.** Ask for A and B to pickups 1 and 2, then C and D to 3 and 4. Two calls return four elements each. All eight are useful.
+
+**Mixed lists.** A and B now need pickups 1, 2 and 3 between them. Ask for those together and you get six elements, including A to 3 and B to 1. Neither belongs on the board. C and D to 1, 3 and 4 add another six, including C to 1 and D to 3.
+
+## Could a better split get rid of the four extras?
+
+When each of four vans qualifies for two of four jobs and each job has two eligible vans, look for a repeated job list. With four different lists, **two route matrix calls need at least twelve elements** to cover all eight pairs. Three calls bring the minimum down to ten. In the table, keep A and B together and give C and D a call each. Give every van its own call for just its two pickups and you’re down to eight. For paired lists, grouping the vans with identical lists already achieves eight in two calls.
+
+Techsouq checked that limit with a local calculation. We tried all six possible two-job lists for each van and kept the 90 rosters where every job appeared twice. In 18, two vans had identical lists and the other two shared the remaining jobs. In 72, all four lists differed. Your dispatch log will tell you how often each pattern actually occurs.
+
+Your developer can repeat the calculation with eight records, one for each required van and job pair. Think of them as slips of paper. Put each slip into one of two piles, trying every allocation. In each pile multiply the number of distinct vans by the number of distinct jobs. Add the two products and keep the lowest sum. Repeat with three and four piles, allowing empty piles. This also covers calls that overlap. If two calls return the same required pair, you can assign its slip to either pile and count every route each pile generates. We made no live requests to Google.
+
+## What the $25 upgrade would save
+
+Suppose the courier refreshes the board **2,500 times a month**. Its connector includes 6,000 calls a month. Another $25 buys a limit of 10,000. Both plans let the developer vary the split on each refresh at no extra setup cost. All amounts are illustrative US dollars except the published Google rates.
+
+Assume [Compute Route Matrix Essentials](https://developers.google.com/maps/billing-and-pricing/sku-details/routes#compute-route-matrix-ess-sku) without higher-priced features. If dispatch needs [traffic-aware routing](https://developers.google.com/maps/billing-and-pricing/sku-details/routes#compute-route-matrix-pro-sku), ask for a new calculation using the applicable higher rate. For Essentials at [Google’s global pay-as-you-go rates](https://developers.google.com/maps/billing-and-pricing/pricing#routes-pricing) checked on 1 January 2027, the first 10,000 elements each month are free, then $5 per 1,000 through 100,000. Assume no other use of that service on the billing account, no retries, discounts or tax. Leave out costs common to both offers.
+
+At eight elements per refresh the month needs 20,000 elements. That costs **$50** after the allowance. The bigger plan can give every van its own call every time, so its total for comparison is **$75** including the upgrade.
+
+On the current plan, reserve two calls for every refresh. That uses 5,000 calls and leaves 1,000 spare. **Spend two extra calls on each of the first 500 mixed refreshes.** Each of those refreshes saves four elements worth two cents. Paired lists gain nothing from the extra calls. Cutting any refresh to one call would return all sixteen pairs, wasting at least four elements to free a call worth at most two elsewhere.
+
+With 1,500 mixed refreshes, a supplier comparing against two calls every time would count 1,500 × $0.02 = $30 in savings. Using the spare calls first leaves just 1,000 mixed refreshes with extras. That puts the current bill at $50 + $20 = **$70**. Keep the current plan.
+
+<table
+  role="table"
+  tabIndex={0}
+  aria-label="Monthly US dollars for Google route elements and any plan upgrade, at 2,500 refreshes"
+>
+  <thead>
+    <tr>
+      <th scope="col">Mixed refreshes</th>
+      <th scope="col">Current</th>
+      <th scope="col">Upgraded</th>
+      <th scope="col">Choice</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">1,500</th>
+      <td>$70</td>
+      <td>$75</td>
+      <td>Keep</td>
+    </tr>
+    <tr>
+      <th scope="row">1,750</th>
+      <td>$75</td>
+      <td>$75</td>
+      <td>Tie</td>
+    </tr>
+    <tr>
+      <th scope="row">2,000</th>
+      <td>$80</td>
+      <td>$75</td>
+      <td>Upgrade</td>
+    </tr>
+  </tbody>
+</table>
+
+For 2,500 refreshes with 6,000 connector calls included and the Essentials rate above, subtract 500 from the mixed count, stop at zero and multiply the remainder by $0.02. That’s the most the upgrade can save on Google charges. **Above 1,750 mixed refreshes, buy the $25 upgrade** if both plans meet the same dispatch deadline. At 1,750 they tie. Keep the current plan there.
+
+## Ask for one month of job lists
+
+Have dispatch pull the eligible job numbers per van at each refresh. For boards that follow the four-by-four rules above, sort each van’s list and count the refreshes with four different lists. You can do this with anonymous labels. A monthly job count alone won’t tell you how many times the same jobs appeared on the board.
+
+Give both rosters to the developer. For mixed lists, group a van with another that shares one of its jobs. The other two vans will also share one job. Pairing vans that share nothing would bring back all sixteen routes.
+
+Ask for a dry run showing the vans and jobs in each proposed call, the elements returned and the pairs displayed. For the two mixed calls shown above, expect twelve results and exactly the eight eligible pairs on screen. With one call per van expect the same eight from eight. Try the paired roster too. Group identical lists in two calls and expect eight from eight.
+
+If a required time is missing, the board should flag the refresh as incomplete so dispatch can check the job before assigning it. Reject a cheaper quote that silently drops a candidate or misses your deadline.
+
+If you can’t predict the final refresh count, reserve enough calls for a busy month before spending the surplus. If the connector can’t vary the split, get a price for that change. At 1,500 mixed refreshes, recovering the spare calls is worth only $10 a month. If the current plan is stuck at two calls per refresh and the upgrade alone permits four, the $25 upgrade beats the unchanged $80 bill by $5.
+
+For different rosters or volumes, ask for a replay of the actual month. Multiply starts by destinations in each successful call, sum across calls and price each plan against the account’s other usage. Include retries, setup and support over the same period in your [software cost comparison](/blog/custom-software-vs-off-the-shelf-cost/). Even $5 more a month in support for the upgrade would wipe out its lead at 2,000 mixed refreshes.
+
+## Sources and further reading
+
+- [Google’s route matrix guide](https://developers.google.com/maps/documentation/routes/compute_route_matrix) and [Routes API billing rules](https://developers.google.com/maps/documentation/routes/usage-and-billing) explain which pairs come back and what counts.
+- [Compute Route Matrix Essentials](https://developers.google.com/maps/billing-and-pricing/sku-details/routes#compute-route-matrix-ess-sku), [traffic-aware features](https://developers.google.com/maps/billing-and-pricing/sku-details/routes#compute-route-matrix-pro-sku) and [global pricing](https://developers.google.com/maps/billing-and-pricing/pricing#routes-pricing) define the service and price bands.
+- [Pruning and packing the cost matrix](https://altaher.dev/blog/pruning-and-packing-the-cost-matrix/) gives developers a way to group eligible journeys in larger routing systems.
+
+Sources checked on 1 January 2027. Techsouq calculated the rosters and bills using fictional connector terms.
